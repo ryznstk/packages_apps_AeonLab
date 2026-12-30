@@ -38,8 +38,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import org.synkaeon.settings.preferences.lunarisbar.CustomSeekBarPreference
-import org.synkaeon.settings.preferences.lunarisbar.colorpicker.ColorPickerPreference
+import org.synkaeon.settings.preferences.colorpicker.ColorPickerPreference
+import org.synkaeon.settings.preferences.lunarisbar.LunarisBarSeekBarPreference
 import org.synkaeon.settings.preferences.lunarisbar.colorpicker.LunarisBarColorPickerPreference
 
 /** Shared binding for the XML screens. All values belong to LunarisBarSettings, not SharedPreferences. */
@@ -200,7 +200,7 @@ abstract class LunarisBarPreferenceFragment : SettingsPreferenceFragment() {
                 preference.summary = if (description == 0) preference.entry
                     else "${preference.entry}\n${getString(description)}"
             }
-            is CustomSeekBarPreference -> {
+            is LunarisBarSeekBarPreference -> {
                 preference.setMax(option.max)
                 preference.setMin(option.min)
                 preference.setDefaultValue(option.default, false)

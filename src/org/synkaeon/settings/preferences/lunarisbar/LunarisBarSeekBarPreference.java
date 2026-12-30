@@ -8,10 +8,27 @@ package org.synkaeon.settings.preferences.lunarisbar;
 import android.content.Context;
 import android.util.AttributeSet;
 
-/** Uses the same seek bar and reset controls as the other settings pages. */
+import com.google.android.material.slider.LabelFormatter;
+
+import org.synkaeon.settings.preferences.CustomSeekBarPreference;
+
+/** Uses AeonLab's native CustomSeekBarPreference with Lunaris Bar value formatting. */
 public class LunarisBarSeekBarPreference extends CustomSeekBarPreference {
     public LunarisBarSeekBarPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
+        setLabelFormater(new LabelFormatter() {
+            @Override
+            public String getFormattedValue(float value) {
+                return formatLunarisValue((int) value);
+            }
+        });
+    }
+
+    public void setDefaultValue(int defaultValue, boolean update) {
+        setDefaultValue(Integer.valueOf(defaultValue));
+        if (update) {
+            setValue(defaultValue);
+        }
     }
 
     @Override
@@ -20,10 +37,9 @@ public class LunarisBarSeekBarPreference extends CustomSeekBarPreference {
         notifyChanged();
     }
 
-    @Override
-    protected String getTextValue(int value) {
+    protected String formatLunarisValue(int value) {
         String key = getKey();
-        if (key == null) return super.getTextValue(value);
+        if (key == null) return Integer.toString(value);
         if (key.equals("animation_speed")) return (value / 100f) + "×";
         if (key.equals("outline_width")) return (value / 10f) + " dp";
         if (key.contains("scale") || key.contains("opacity")) return value + "%";
