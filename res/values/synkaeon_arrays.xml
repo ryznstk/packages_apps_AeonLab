@@ -1155,6 +1155,7 @@
         <item>@string/qs_panel_style_myui</item>
         <item>@string/qs_panel_style_harmony</item>
         <item>@string/qs_panel_style_oneui</item>
+        <item>@string/qs_panel_style_axion</item>
     </string-array>
 
     <string-array name="qs_panel_style_values" translatable="false">
@@ -1165,6 +1166,7 @@
         <item>5</item>
         <item>6</item>
         <item>7</item>
+        <item>8</item>
     </string-array>
 
     <string-array name="qs_remix_style_entries" translatable="false">

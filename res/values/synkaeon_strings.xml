@@ -871,6 +871,9 @@
     <string name="qs_panel_style_myui" translatable="false">MyUI</string>
     <string name="qs_panel_style_harmony" translatable="false">Harmony</string>
     <string name="qs_panel_style_oneui" translatable="false">One UI</string>
+    <string name="qs_panel_style_axion" translatable="false">Axion</string>
+    <string name="modular_qs_miui_animation_title">MIUI shade animation</string>
+    <string name="modular_qs_miui_animation_summary">Animate Quick Settings tiles and notifications from the top corner when opening the shade</string>
     <string name="qs_remix_style_title">Remix style</string>
     <string name="qs_remix_style_stock" translatable="false">Stock</string>
     <string name="qs_remix_style_remix" translatable="false">Remix</string>

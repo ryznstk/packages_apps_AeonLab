@@ -45,6 +45,7 @@ public class QsStylePreviewView extends View {
     public static final int MYUI = 5;
     public static final int HARMONY = 6;
     public static final int ONEUI = 7;
+    public static final int AXION = 8;
 
     // The Remix looks, the values of "qs_remix_style" and QsStyle in SystemUI.
     // 7 belonged to RR's Catalyxx glass, which Liquid Glass replaces.
@@ -293,6 +294,7 @@ public class QsStylePreviewView extends View {
             case MYUI:
             case HARMONY:
             case ONEUI:
+            case AXION:
                 // The sliders are part of the panel itself.
                 return 0;
             case COLOROS:
@@ -328,12 +330,80 @@ public class QsStylePreviewView extends View {
             case ONEUI:
                 drawOneUi(canvas, top, bottom);
                 break;
+            case AXION:
+                drawAxion(canvas, top, bottom);
+                break;
             case NOTHING:
                 drawNothing(canvas, top, bottom);
                 break;
             default:
                 drawCard(canvas, top, bottom);
                 break;
+        }
+    }
+
+    // Axion: two wide dynamic-accent pills on top, a 2x2 media card beside two vertical
+    // M3 expressive sliders, then round icon tiles below.
+    private void drawAxion(Canvas canvas, float top, float bottom) {
+        final float gap = 12;
+        final float col = (WIDTH - gap * 3) / 4;
+        final float half = col * 2 + gap;
+        final float pillHeight = 64;
+        float y = top;
+
+        // Top row: Wi-Fi & Bluetooth pills.
+        for (int i = 0; i < 2; i++) {
+            final float x = i * (half + gap);
+            mRect.set(d(x), d(y), d(x + half), d(y + pillHeight));
+            fill(canvas, i == 0 ? mPrimary : SURFACE, pillHeight / 2);
+            icon(canvas, i, x + 28, y + pillHeight / 2, 20, i == 0 ? mOnPrimary : ON_SURFACE);
+            label(canvas, mLabels[i], x + 52, y + pillHeight / 2 + 4, half - 64, 12,
+                    true, i == 0 ? mOnPrimary : ON_SURFACE, false);
+        }
+        y += pillHeight + gap;
+
+        // Middle 2x2 row: Media card on the left, two vertical sliders on the right.
+        final float blockHeight = col * 2 + gap;
+        mRect.set(d(0), d(y), d(half), d(y + blockHeight));
+        fill(canvas, SURFACE, 24);
+        mRect.set(d(14), d(y + 14), d(48), d(y + 48));
+        fill(canvas, alpha(mPrimary, .85f), 10);
+        mRect.set(d(14), d(y + 64), d(half - 34), d(y + 72));
+        fill(canvas, ON_SURFACE, 4);
+        mRect.set(d(14), d(y + 80), d(half - 64), d(y + 86));
+        fill(canvas, MUTED, 3);
+        for (int k = 0; k < 3; k++) {
+            mPaint.setColor(k == 1 ? mPrimary : alpha(ON_SURFACE, .65f));
+            canvas.drawCircle(d(28 + k * (half - 56) / 2), d(y + blockHeight - 22),
+                    d(k == 1 ? 10 : 7), mPaint);
+        }
+        for (int s = 0; s < 2; s++) {
+            final float sx = half + gap + s * (col + gap);
+            mRect.set(d(sx), d(y), d(sx + col), d(y + blockHeight));
+            fill(canvas, SURFACE, 22);
+            final float fillRatio = s == 0 ? 0.68f : 0.52f;
+            final float fillTop = y + blockHeight * (1f - fillRatio);
+            mRect.set(d(sx), d(fillTop), d(sx + col), d(y + blockHeight));
+            fill(canvas, mPrimary, 22);
+            if (s == 0) {
+                sun(canvas, sx + col / 2, y + blockHeight - 22, mOnPrimary);
+            }
+        }
+        y += blockHeight + gap;
+
+        // Bottom rows: circular icon tiles.
+        for (int i = WIDE; i < ICONS.length; i++) {
+            final int c = (i - WIDE) % 4;
+            final int r = (i - WIDE) / 4;
+            final float ty = y + r * (col + gap);
+            if (ty >= bottom) {
+                return;
+            }
+            final float tx = c * (col + gap);
+            final boolean on = ON[i];
+            mRect.set(d(tx), d(ty), d(tx + col), d(ty + col));
+            fill(canvas, on ? mPrimary : SURFACE, col / 2);
+            icon(canvas, i, tx + col / 2, ty + col / 2, 20, on ? mOnPrimary : ON_SURFACE);
         }
     }
 

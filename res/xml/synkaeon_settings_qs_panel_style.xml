@@ -46,4 +46,10 @@
         android:entryValues="@array/qs_nothing_color_style_values"
         android:defaultValue="1" />
 
+    <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+        android:key="modular_qs_miui_animation"
+        android:title="@string/modular_qs_miui_animation_title"
+        android:summary="@string/modular_qs_miui_animation_summary"
+        android:defaultValue="false" />
+
 </PreferenceScreen>

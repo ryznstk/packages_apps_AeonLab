@@ -117,7 +117,17 @@
                 android:text="@string/qs_panel_style_oneui" />
         </LinearLayout>
 
-        <!-- Keeps the columns below those of the first row. -->
-        <Space style="@style/QsStylePreviewThumbItem" />
+        <LinearLayout
+            style="@style/QsStylePreviewThumbItem">
+
+            <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
+                android:id="@+id/qs_style_thumb_axion"
+                style="@style/QsStylePreviewThumb" />
+
+            <TextView
+                android:id="@+id/qs_style_thumb_axion_title"
+                style="@style/QsStylePreviewThumbTitle"
+                android:text="@string/qs_panel_style_axion" />
+        </LinearLayout>
     </LinearLayout>
 </LinearLayout>

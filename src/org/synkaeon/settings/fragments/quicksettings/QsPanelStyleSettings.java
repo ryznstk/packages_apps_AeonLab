@@ -53,10 +53,11 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
     private static final int PANEL_STYLE_MYUI = 5;
     private static final int PANEL_STYLE_HARMONY = 6;
     private static final int PANEL_STYLE_ONEUI = 7;
+    private static final int PANEL_STYLE_AXION = 8;
 
     private ListPreference mQsPanelStyle;
     private QsStylePreviewView mQsStylePreview;
-    private final QsStylePreviewView[] mQsStyleThumbs = new QsStylePreviewView[8];
+    private final QsStylePreviewView[] mQsStyleThumbs = new QsStylePreviewView[9];
     private Preference mQsColorOSMediaArtFill;
     private Preference mQsNothingColorStyle;
     private Preference mQsRemixStyle;
@@ -160,13 +161,14 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
             R.id.qs_style_thumb_card, 0 /* Classic, which is gone */,
             R.id.qs_style_thumb_coloros, R.id.qs_style_thumb_nothingos,
             R.id.qs_style_thumb_remix, R.id.qs_style_thumb_myui, R.id.qs_style_thumb_harmony,
-            R.id.qs_style_thumb_oneui,
+            R.id.qs_style_thumb_oneui, R.id.qs_style_thumb_axion,
         };
         final int[] titleIds = {
             R.id.qs_style_thumb_card_title, 0,
             R.id.qs_style_thumb_coloros_title, R.id.qs_style_thumb_nothingos_title,
             R.id.qs_style_thumb_remix_title, R.id.qs_style_thumb_myui_title,
             R.id.qs_style_thumb_harmony_title, R.id.qs_style_thumb_oneui_title,
+            R.id.qs_style_thumb_axion_title,
         };
         for (int i = 0; i < mQsStyleThumbs.length; i++) {
             if (thumbIds[i] == 0) {
