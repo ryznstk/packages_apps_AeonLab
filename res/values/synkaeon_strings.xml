@@ -2134,4 +2134,10 @@
     <string name="notification_icons_center_aligned_summary">Center lockscreen and shelf notification icons horizontally</string>
     <string name="lock_screen_moto_compact_notifications_title">Moto compact notifications</string>
     <string name="lock_screen_moto_compact_notifications_summary">Group lockscreen notifications into circular app icons with tap-to-preview</string>
+
+    <!-- ClockMaker & Dynamic clock -->
+    <string name="clockmaker_studio_title">ClockMaker Studio</string>
+    <string name="clockmaker_studio_summary">Design custom lockscreen clocks with fonts, depth, glass, and parallax</string>
+    <string name="lock_screen_dynamic_clock_title">Dynamic lockscreen clock</string>
+    <string name="lock_screen_dynamic_clock_summary">Automatically adapt clock layout when notifications appear</string>
 </resources>
