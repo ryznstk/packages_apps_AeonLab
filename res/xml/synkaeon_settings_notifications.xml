@@ -62,6 +62,39 @@
             android:max="10"
             android:dependency="heads_up_notifications_enabled" />
 
+        <!-- Liquid Island heads-up -->
+        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
+            android:key="heads_up_liquid_island"
+            android:title="@string/heads_up_liquid_island_title"
+            android:summary="@string/heads_up_liquid_island_summary"
+            android:defaultValue="false"
+            android:dependency="heads_up_notifications_enabled" />
+
+        <org.synkaeon.settings.preferences.SystemSettingListPreference
+            android:key="heads_up_liquid_island_style"
+            android:title="@string/heads_up_liquid_island_style_title"
+            android:entries="@array/heads_up_liquid_island_style_entries"
+            android:entryValues="@array/heads_up_liquid_island_style_values"
+            android:defaultValue="0"
+            android:dependency="heads_up_liquid_island" />
+
+        <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
+            android:key="heads_up_liquid_island_timeout"
+            android:title="@string/heads_up_liquid_island_timeout_title"
+            android:summary="@string/heads_up_liquid_island_timeout_summary"
+            settings:units="@string/unit_seconds"
+            android:defaultValue="5"
+            settings:min="2"
+            android:max="10"
+            android:dependency="heads_up_liquid_island" />
+
+        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
+            android:key="heads_up_liquid_island_hide_gaming"
+            android:title="@string/heads_up_liquid_island_hide_gaming_title"
+            android:summary="@string/heads_up_liquid_island_hide_gaming_summary"
+            android:defaultValue="true"
+            android:dependency="heads_up_liquid_island" />
+
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <org.synkaeon.settings.preferences.SectionPreferenceCategory
@@ -80,6 +113,27 @@
             android:title="@string/notification_row_transparency_lockscreen_title"
             android:summary="@string/notification_row_transparency_lockscreen_summary"
             android:defaultValue="true" />
+
+        <!-- Alternate notification background color -->
+        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
+            android:key="notification_bg_alternate_color"
+            android:title="@string/notification_bg_alternate_color_title"
+            android:summary="@string/notification_bg_alternate_color_summary"
+            android:defaultValue="false" />
+
+        <!-- Center-aligned notification icons -->
+        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
+            android:key="notification_icons_center_aligned"
+            android:title="@string/notification_icons_center_aligned_title"
+            android:summary="@string/notification_icons_center_aligned_summary"
+            android:defaultValue="false" />
+
+        <!-- Moto compact lockscreen notifications -->
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+            android:key="lock_screen_moto_compact_notifications"
+            android:title="@string/lock_screen_moto_compact_notifications_title"
+            android:summary="@string/lock_screen_moto_compact_notifications_summary"
+            android:defaultValue="false" />
 
         <!-- Notification app icon -->
         <!--<org.synkaeon.settings.preferences.SystemSettingSwitchPreference
