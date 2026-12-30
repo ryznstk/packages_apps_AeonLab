@@ -31,7 +31,8 @@
         <org.synkaeon.settings.widget.RomLogoView
             android:layout_width="match_parent"
             android:layout_height="124dp"
-            android:layout_marginBottom="8dp"
+            android:layout_gravity="center_vertical"
+            android:layout_marginBottom="4dp"
             android:scaleType="fitCenter" />
     </org.synkaeon.settings.widget.ExpressiveHeroCard>
 </FrameLayout>

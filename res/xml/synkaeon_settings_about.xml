@@ -152,6 +152,13 @@
             android:title="@string/about_current_maintainers_title"
             android:summary="@string/about_current_maintainers_tap_to_view"
             android:persistent="false" />
+
+        <!-- Donors, from the donor roles on Discord -->
+        <Preference
+            android:key="donors"
+            android:title="@string/about_donors_title"
+            android:summary="@string/about_donors_summary"
+            android:persistent="false" />
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
 </PreferenceScreen>

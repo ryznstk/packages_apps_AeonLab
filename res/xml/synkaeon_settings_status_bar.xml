@@ -28,6 +28,13 @@
             android:summary="@string/status_bar_triple_tap_freeform_summary"
             android:defaultValue="false" />
 
+        <!-- Triple tap the navigation handle to open the current app in a freeform window -->
+        <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
+            android:key="navigation_bar_triple_tap_freeform"
+            android:title="@string/navigation_bar_triple_tap_freeform_title"
+            android:summary="@string/navigation_bar_triple_tap_freeform_summary"
+            android:defaultValue="false" />
+
         <!-- Status bar brightness control -->
         <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
             android:key="status_bar_brightness_control"

@@ -29,7 +29,6 @@ import android.service.controls.ControlsProviderService;
 
 import androidx.preference.SwitchPreferenceCompat;
 import androidx.preference.Preference;
-import androidx.preference.PreferenceCategory;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.internal.widget.LockPatternUtils;
@@ -53,10 +52,6 @@ import static org.lineageos.internal.util.PowerMenuConstants.*;
 @SearchIndexable
 public class PowerMenuActions extends SettingsPreferenceFragment {
     final static String TAG = "PowerMenuActions";
-
-    private static final String CATEGORY_POWER_MENU_ITEMS = "power_menu_items";
-
-    private PreferenceCategory mPowerMenuItemsCategory;
 
     private SwitchPreferenceCompat mScreenshotPref;
     private SwitchPreferenceCompat mOnTheGoPref;
@@ -82,8 +77,6 @@ public class PowerMenuActions extends SettingsPreferenceFragment {
         mUserManager = UserManager.get(mContext);
         mLineageGlobalActions = LineageGlobalActions.getInstance(mContext);
 
-        mPowerMenuItemsCategory = findPreference(CATEGORY_POWER_MENU_ITEMS);
-
         for (String action : PowerMenuConstants.getAllActions()) {
             if (action.equals(GLOBAL_ACTION_KEY_SCREENSHOT)) {
                 mScreenshotPref = (SwitchPreferenceCompat) findPreference(GLOBAL_ACTION_KEY_SCREENSHOT);
@@ -102,8 +95,8 @@ public class PowerMenuActions extends SettingsPreferenceFragment {
             }
         }
 
-        if (!TelephonyUtils.isVoiceCapable(getActivity())) {
-            mPowerMenuItemsCategory.removePreference(mEmergencyPref);
+        if (mEmergencyPref != null && !TelephonyUtils.isVoiceCapable(getActivity())) {
+            getPreferenceScreen().removePreference(mEmergencyPref);
             mEmergencyPref = null;
         }
     }
@@ -213,7 +206,6 @@ public class PowerMenuActions extends SettingsPreferenceFragment {
     }
 
     private void updatePreferences() {
-        showCount();
         boolean isKeyguardSecure = mLockPatternUtils.isSecure(UserHandle.myUserId());
         if (mLockDownPref != null) {
             mLockDownPref.setEnabled(isKeyguardSecure);
@@ -227,7 +219,7 @@ public class PowerMenuActions extends SettingsPreferenceFragment {
         }
         if (mUsersPref != null) {
             if (!UserHandle.MU_ENABLED || !UserManager.supportsMultipleUsers()) {
-                mPowerMenuItemsCategory.removePreference(mUsersPref);
+                getPreferenceScreen().removePreference(mUsersPref);
                 mUsersPref = null;
             } else {
                 List<UserInfo> users = mUserManager.getUsers();
@@ -237,6 +229,7 @@ public class PowerMenuActions extends SettingsPreferenceFragment {
                 mUsersPref.setEnabled(enabled);
             }
         }
+        showCount();
     }
 
     @Override
@@ -245,5 +238,21 @@ public class PowerMenuActions extends SettingsPreferenceFragment {
     }
 
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
-            new BaseSearchIndexProvider(R.xml.power_menu_actions);
+            new BaseSearchIndexProvider(R.xml.power_menu_actions) {
+
+                @Override
+                public List<String> getNonIndexableKeys(Context context) {
+                    List<String> keys = super.getNonIndexableKeys(context);
+
+                    if (!TelephonyUtils.isVoiceCapable(context)) {
+                        keys.add(GLOBAL_ACTION_KEY_EMERGENCY);
+                    }
+
+                    if (!UserHandle.MU_ENABLED || !UserManager.supportsMultipleUsers()) {
+                        keys.add(GLOBAL_ACTION_KEY_USERS);
+                    }
+
+                    return keys;
+                }
+            };
 }

@@ -431,6 +431,8 @@
     <!-- Status bar -->
     <string name="status_bar_triple_tap_freeform_title">Triple tap to open in freeform</string>
     <string name="status_bar_triple_tap_freeform_summary">Triple-tap on the status bar to open the current app in a freeform window</string>
+    <string name="navigation_bar_triple_tap_freeform_title">Triple tap navigation bar to open in freeform</string>
+    <string name="navigation_bar_triple_tap_freeform_summary">Triple-tap the gesture handle to open the current app in a freeform window, also when the handle is hidden</string>
     <string name="status_bar_toggle_brightness_title">Brightness control</string>
     <string name="status_bar_toggle_brightness_summary">Adjust brightness by sliding across the status bar</string>
     <string name="status_bar_toggle_brightness_lockscreen_title">Brightness control on lock screen</string>
