@@ -1925,8 +1925,8 @@
     <string name="hide_screen_capture_status_summary">Hide screen capture/record status from apps and allow capturing protected content. Useful but may risk privacy.</string>
 
     <!-- Dynamic island -->
-    <string name="status_bar_dynamic_island_title">Dynamic island</string>
-    <string name="status_bar_dynamic_island_summary">Configure the island and choose which features can appear</string>
+    <string name="status_bar_dynamic_island_title">Lunaris Bar</string>
+    <string name="status_bar_dynamic_island_summary">Customize chips, cards, colors, and gestures</string>
     <string name="dynamic_island_footer_title">About Dynamic Island</string>
     <string name="dynamic_island_intro">Turn on Dynamic island and choose the features you want in the centered chip.</string>
     <string name="dynamic_island_features_title">Features</string>
