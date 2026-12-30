@@ -168,6 +168,84 @@
             android:summary="@string/lockscreen_custom_clock_aod_anim_summary"
             android:defaultValue="true" />
 
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+            android:key="lock_screen_custom_clock_hyper_blur"
+            android:title="@string/lockscreen_custom_clock_hyper_blur_title"
+            android:summary="@string/lockscreen_custom_clock_hyper_blur_summary"
+            android:defaultValue="false" />
+
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
+        android:key="lock_screen_custom_clock_shadow_category"
+        android:title="@string/lockscreen_custom_clock_shadow_category_title">
+
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+            android:key="lock_screen_custom_clock_shadow_enabled"
+            android:title="@string/lockscreen_custom_clock_shadow_enabled_title"
+            android:summary="@string/lockscreen_custom_clock_shadow_enabled_summary"
+            android:defaultValue="false" />
+
+        <Preference
+            android:key="lock_screen_custom_clock_shadow_color"
+            android:title="@string/lockscreen_custom_clock_shadow_color_title"
+            android:summary="@string/custom_color_summary"
+            android:persistent="false"
+            android:dependency="lock_screen_custom_clock_shadow_enabled" />
+
+        <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
+            android:key="lock_screen_custom_clock_shadow_softness"
+            android:title="@string/lockscreen_custom_clock_shadow_softness_title"
+            android:summary="@string/lockscreen_custom_clock_shadow_softness_summary"
+            android:defaultValue="8"
+            android:max="25"
+            settings:min="0"
+            settings:units="dp"
+            android:dependency="lock_screen_custom_clock_shadow_enabled" />
+
+        <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
+            android:key="lock_screen_custom_clock_shadow_opacity"
+            android:title="@string/lockscreen_custom_clock_shadow_opacity_title"
+            android:summary="@string/lockscreen_custom_clock_shadow_opacity_summary"
+            android:defaultValue="35"
+            android:max="100"
+            settings:min="0"
+            settings:units="%"
+            android:dependency="lock_screen_custom_clock_shadow_enabled" />
+
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
+        android:key="lock_screen_custom_clock_transform_category"
+        android:title="@string/lockscreen_custom_clock_transform_category_title">
+
+        <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
+            android:key="lock_screen_custom_clock_tilt_x"
+            android:title="@string/lockscreen_custom_clock_tilt_x_title"
+            android:summary="@string/lockscreen_custom_clock_tilt_x_summary"
+            android:defaultValue="0"
+            android:max="75"
+            settings:min="-75"
+            settings:units="°" />
+
+        <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
+            android:key="lock_screen_custom_clock_tilt_y"
+            android:title="@string/lockscreen_custom_clock_tilt_y_title"
+            android:summary="@string/lockscreen_custom_clock_tilt_y_summary"
+            android:defaultValue="0"
+            android:max="75"
+            settings:min="-75"
+            settings:units="°" />
+
+        <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
+            android:key="lock_screen_custom_clock_rotation"
+            android:title="@string/lockscreen_custom_clock_rotation_title"
+            android:summary="@string/lockscreen_custom_clock_rotation_summary"
+            android:defaultValue="0"
+            android:max="180"
+            settings:min="-180"
+            settings:units="°" />
+
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <com.android.settingslib.widget.FooterPreference

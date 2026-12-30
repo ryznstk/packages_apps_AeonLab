@@ -61,6 +61,7 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
     private static final String KEY_GRADIENT_ENABLED = "lock_screen_custom_clock_gradient_enabled";
     private static final String KEY_GRADIENT_COLOR_START = "lock_screen_custom_clock_gradient_color_start";
     private static final String KEY_GRADIENT_COLOR_END = "lock_screen_custom_clock_gradient_color_end";
+    private static final String KEY_SHADOW_COLOR = "lock_screen_custom_clock_shadow_color";
     private static final String KEY_CLOCK_FONT = "lock_clock_font";
 
     private static final String KEY_CLOCK_COLOR_MODE = "lock_screen_custom_clock_color_mode";
@@ -77,6 +78,7 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
     private SecureSettingListPreference mClockColorModePref;
     private Preference mGradientColorStartPref;
     private Preference mGradientColorEndPref;
+    private Preference mShadowColorPref;
 
     List<Preference> persistentPrefs = new ArrayList<>();
     List<Preference> customOnlyPrefs = new ArrayList<>();
@@ -132,6 +134,7 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
         setupClockPreview();
         setupClockColorPref();
         setupGradientPrefs();
+        setupShadowColorPref();
     }
 
     private void updateClockPrefs(Preference pref, Object value) {
@@ -201,6 +204,19 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
                 showGradientColorDialog(KEY_GRADIENT_COLOR_END, 0xFFFF2DAA,
                         getString(R.string.lockscreen_custom_clock_gradient_end_title),
                         mGradientColorEndPref);
+                return true;
+            });
+        }
+    }
+
+    private void setupShadowColorPref() {
+        mShadowColorPref = findPreference(KEY_SHADOW_COLOR);
+        updateGradientColorSummary(mShadowColorPref, KEY_SHADOW_COLOR, 0xFF000000);
+        if (mShadowColorPref != null) {
+            mShadowColorPref.setOnPreferenceClickListener(pref -> {
+                showGradientColorDialog(KEY_SHADOW_COLOR, 0xFF000000,
+                        getString(R.string.lockscreen_custom_clock_shadow_color_title),
+                        mShadowColorPref);
                 return true;
             });
         }

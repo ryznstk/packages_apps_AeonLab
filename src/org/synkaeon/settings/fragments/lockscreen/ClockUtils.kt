@@ -151,6 +151,16 @@ object ClockUtils {
         ClockDef(90, R.layout.keyguard_clock_space_age, "Space age"),
         ClockDef(91, R.layout.keyguard_clock_polyline, "Poly line"),
         ClockDef(92, R.layout.keyguard_clock_oppo, "Big clock"),
+        ClockDef(93, R.layout.keyguard_clock_hyperos_art2, "HyperOS Art 2"),
+        ClockDef(94, R.layout.keyguard_clock_hyperos_art4, "HyperOS Art 4"),
+        ClockDef(95, R.layout.keyguard_clock_hyperos_duo, "HyperOS Duo"),
+        ClockDef(96, R.layout.keyguard_clock_hyperos_tall, "HyperOS Tall"),
+        ClockDef(97, R.layout.keyguard_clock_hyperos_tall2, "HyperOS Tall 2"),
+        ClockDef(98, R.layout.keyguard_clock_hyperos_tall3, "HyperOS Tall 3"),
+        ClockDef(99, R.layout.keyguard_clock_hyperos_stack, "HyperOS Stack"),
+        ClockDef(100, R.layout.keyguard_clock_graffiti_art, "Graffiti Art"),
+        ClockDef(101, R.layout.keyguard_clock_graffiti_stack, "Graffiti Stack"),
+        ClockDef(102, R.layout.keyguard_clock_graffiti_compact, "Graffiti Compact"),
     )
 
     /** Position of the clock with this id in [CLOCKS], or -1 for an unknown or retired id. */
