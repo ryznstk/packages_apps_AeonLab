@@ -79,7 +79,7 @@ public class GithubAvatarLoader {
         }
 
         // 2) Revalidate when stale.
-        if (!cache.isStale()) return;
+        if (!needsFetch(cachedBitmap, cacheFile, cache)) return;
 
         mExecutor.execute(() -> revalidateAndUpdate(context, preference, user, userKey, cacheFile, prefs));
     }
@@ -147,7 +147,7 @@ public class GithubAvatarLoader {
         }
 
         // 2) Revalidate if stale
-        if (!cache.isStale()) return;
+        if (!needsFetch(cachedBitmap, cacheFile, cache)) return;
 
         mExecutor.execute(() -> {
             Bitmap bitmap = fetchAndCacheAvatar(user, userKey, cacheFile, prefs);
@@ -183,6 +183,18 @@ public class GithubAvatarLoader {
                 new ColorDrawable(Color.TRANSPARENT),
                 fg
         );
+    }
+
+    /**
+     * Without a usable picture on disk always fetch it again. A failed download or a cleared cache
+     * would otherwise hide it until the last check is a day old, or for as long as GitHub answers
+     * that nothing changed.
+     */
+    private boolean needsFetch(Bitmap cachedBitmap, File cacheFile, HttpCachePrefs cache) {
+        if (cachedBitmap != null) return cache.isStale();
+        cacheFile.delete();
+        cache.invalidate();
+        return true;
     }
 
     /** Pads (rather than crops) to a square so no part of the avatar is lost. */
