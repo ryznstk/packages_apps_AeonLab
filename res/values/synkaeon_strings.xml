@@ -2111,8 +2111,6 @@
     <string name="heads_up_liquid_island_timeout_summary">How long Liquid Island stays visible before dismissing</string>
     <string name="heads_up_liquid_island_hide_gaming_title">Hide while gaming</string>
     <string name="heads_up_liquid_island_hide_gaming_summary">Use regular heads-up notifications during full-screen games</string>
-    <string name="notification_bg_alternate_color_title">Alternate notification background</string>
-    <string name="notification_bg_alternate_color_summary">Use the secondary surface tint for notification cards</string>
     <string name="notification_icons_center_aligned_title">Center-aligned notification icons</string>
     <string name="notification_icons_center_aligned_summary">Center lockscreen and shelf notification icons horizontally</string>
     <string name="lock_screen_moto_compact_notifications_title">Moto compact notifications</string>
