@@ -247,6 +247,13 @@
             android:summary="@string/separate_app_sound_summary"
             android:fragment="org.synkaeon.settings.fragments.sound.SeparateAppSoundSettings" />
 
+        <!-- Play Store Detach -->
+        <Preference
+            android:key="play_store_detach"
+            android:title="@string/play_store_detach_title"
+            android:summary="@string/play_store_detach_summary"
+            android:fragment="org.synkaeon.settings.fragments.miscellaneous.PlayStoreDetachSettings" />
+
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
 </PreferenceScreen>
