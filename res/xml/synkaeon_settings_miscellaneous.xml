@@ -240,6 +240,13 @@
             android:summary="@string/edgego_summary"
             android:fragment="org.synkaeon.settings.fragments.buttons.EdgeGoSettings" />
 
+        <!-- Separate App Sound -->
+        <Preference
+            android:key="separate_app_sound_settings"
+            android:title="@string/separate_app_sound_title"
+            android:summary="@string/separate_app_sound_summary"
+            android:fragment="org.synkaeon.settings.fragments.sound.SeparateAppSoundSettings" />
+
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
 </PreferenceScreen>
