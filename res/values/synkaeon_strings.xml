@@ -893,6 +893,10 @@
     <string name="qs_panel_style_axion" translatable="false">Axion</string>
     <string name="modular_qs_miui_animation_title">MIUI shade animation</string>
     <string name="modular_qs_miui_animation_summary">Animate Quick Settings tiles and notifications from the top corner when opening the shade</string>
+    <string name="modular_qs_animation_style_title">Shade animation style</string>
+    <string name="modular_qs_animation_style_default">Default</string>
+    <string name="modular_qs_animation_style_miui" translatable="false">MIUI</string>
+    <string name="modular_qs_animation_style_reveal">Reveal</string>
     <string name="qs_remix_style_title">Remix style</string>
     <string name="qs_remix_style_stock" translatable="false">Stock</string>
     <string name="qs_remix_style_remix" translatable="false">Remix</string>

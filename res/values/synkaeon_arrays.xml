@@ -1798,4 +1798,16 @@
         <item>1</item>
         <item>2</item>
     </string-array>
+
+    <!-- Modular QS panel animation style -->
+    <string-array name="modular_qs_animation_style_entries" translatable="false">
+        <item>@string/modular_qs_animation_style_default</item>
+        <item>@string/modular_qs_animation_style_miui</item>
+        <item>@string/modular_qs_animation_style_reveal</item>
+    </string-array>
+    <string-array name="modular_qs_animation_style_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
 </resources>
