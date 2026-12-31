@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:xliff="urn:oasis:names:tc:xliff:document:1.2">
+    <string name="link_cleaner_title">Link Cleaner</string>
+    <string name="link_cleaner_summary">Copy links without shorteners, trackers and redirections</string>
+    <string name="link_cleaner_intro">When you select text that contains a link, Copy (clean) appears next to Copy. When you copy a link in any app, Clean link appears in the clipboard pop-up. Links are cleaned with the modules below.</string>
+    <string name="link_cleaner_main_switch_title">Use Link Cleaner</string>
+    <string name="link_cleaner_tool_title">Clean a link</string>
+    <string name="link_cleaner_tool_hint">Paste a link</string>
+    <string name="link_cleaner_tool_paste">Paste</string>
+    <string name="link_cleaner_tool_clean">Clean</string>
+    <string name="link_cleaner_tool_copy">Copy</string>
+    <string name="link_cleaner_tool_no_links">No valid links found</string>
+    <string name="link_cleaner_modules_title">Modules</string>
+    <string name="link_cleaner_shorteners_title">Shorteners remover</string>
+    <string name="link_cleaner_shorteners_summary">Remove parameters added by link shorteners and marketing tools</string>
+    <string name="link_cleaner_trackers_title">Trackers remover</string>
+    <string name="link_cleaner_trackers_summary">Remove known tracking parameters</string>
+    <string name="link_cleaner_redirection_title">Redirection handler</string>
+    <string name="link_cleaner_redirection_summary">Follow redirections over the network and copy the link they lead to</string>
+    <string name="link_cleaner_builtin_rules_title">Built-in rules</string>
+    <string name="link_cleaner_builtin_rules_summary">Keep only what each supported site needs in its links</string>
+    <string name="link_cleaner_behavior_title">Behavior</string>
+    <string name="link_cleaner_clipboard_action_title">Clipboard pop-up button</string>
+    <string name="link_cleaner_clipboard_action_summary">Show Clean link in the clipboard pop-up when you copy a link</string>
+    <string name="link_cleaner_open_in_browser_title">Open in browser</string>
+    <string name="link_cleaner_open_in_browser_summary">Open the link in the browser after copying it to the clipboard</string>
+    <string name="link_cleaner_clear_clipboard_title">Clear clipboard</string>
+    <string name="link_cleaner_clipboard_cleared">Clipboard cleared successfully</string>
+    <string name="link_cleaner_footer">Redirection handler is off by default because it opens links over the network to find where they lead, which can take a few seconds.\n\nSome apps, such as browsers, use their own text selection menu. In those apps, copy the link and tap Clean link in the clipboard pop-up, or paste it above.</string>
+
+    <!-- Unlock animations -->
+    <string name="lockscreen_unlock_animation_title">Unlock animation</string>
+    <string name="lockscreen_unlock_animation_default">Default</string>
+    <string name="lockscreen_unlock_animation_glow_wave">Glow wave</string>
+    <string name="lockscreen_unlock_animation_rainbow_glow">Rainbow glow</string>
+    <string name="lockscreen_unlock_effect_hfr_title">High refresh rate unlock effect</string>
+    <string name="lockscreen_unlock_effect_hfr_summary">Render unlock glow effects at full display refresh rate</string>
+
+    <string-array name="lockscreen_unlock_animation_entries" translatable="false">
+        <item>@string/lockscreen_unlock_animation_default</item>
+        <item>@string/lockscreen_unlock_animation_glow_wave</item>
+        <item>@string/lockscreen_unlock_animation_rainbow_glow</item>
+    </string-array>
+    <string-array name="lockscreen_unlock_animation_values" translatable="false">
+        <item>0</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+</resources>

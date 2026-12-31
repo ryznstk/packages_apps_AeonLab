@@ -219,6 +219,13 @@
             android:summary="@string/miscellaneous_screenshot_flash_summary"
             android:defaultValue="true" />
 
+        <!-- Link Cleaner -->
+        <Preference
+            android:key="link_cleaner_settings"
+            android:title="@string/link_cleaner_title"
+            android:summary="@string/link_cleaner_summary"
+            android:fragment="org.synkaeon.settings.fragments.miscellaneous.LinkCleanerSettings" />
+
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
 </PreferenceScreen>

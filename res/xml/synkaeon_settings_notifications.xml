@@ -157,6 +157,13 @@
             android:summary="@string/notifications_kill_app_button_summary"
             android:defaultValue="false" />
 
+        <!-- Edge Aurora -->
+        <Preference
+            android:key="edge_aurora_settings"
+            android:title="@string/edge_aurora_title"
+            android:summary="@string/edge_aurora_summary"
+            android:fragment="org.synkaeon.settings.fragments.themes.EdgeAuroraSettings" />
+
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
     <org.synkaeon.settings.preferences.SectionPreferenceCategory
