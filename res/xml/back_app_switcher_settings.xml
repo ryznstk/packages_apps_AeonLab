@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/back_app_switcher_title">
+
+    <org.synkaeon.settings.fragments.miscellaneous.BackAppSwitcherPreference />
+
+</PreferenceScreen>

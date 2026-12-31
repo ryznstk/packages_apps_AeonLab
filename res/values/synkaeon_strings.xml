@@ -42,6 +42,29 @@
     <string name="about_summary">About our ROM</string>
     <string name="gestures_category_title">Gestures</string>
 
+    <!-- App switcher of the back gesture -->
+    <string name="back_app_switcher_title">Hold back gesture to switch apps</string>
+    <string name="back_app_switcher_summary">Hold a back swipe, slide up or down and let go to open one of the last apps</string>
+    <string name="back_app_switcher_delay_title">Hold time</string>
+    <string name="back_app_switcher_delay_summary">How long to hold until the apps show</string>
+    <string name="back_app_switcher_count_title">Number of apps</string>
+    <string name="back_app_switcher_count_summary">How many of the last apps to show</string>
+    <string name="back_app_switcher_all_title">Show all apps</string>
+    <string name="back_app_switcher_all_summary">Every app in recents, the list scrolls with your finger</string>
+    <string name="back_app_switcher_all">All</string>
+    <string name="unit_milliseconds_short" translatable="false">ms</string>
+    <string name="back_app_switcher_style_header">Style</string>
+    <string name="back_app_switcher_faster">Faster</string>
+    <string name="back_app_switcher_slower">Slower</string>
+    <string name="back_app_switcher_cards_title">Cards</string>
+    <string name="back_app_switcher_cards_summary">Icon and name in rows</string>
+    <string name="back_app_switcher_capsule_title">Capsule</string>
+    <string name="back_app_switcher_capsule_summary">A slim strip of icons, the name comes out beside it</string>
+    <string name="back_app_switcher_fan_title">Fan</string>
+    <string name="back_app_switcher_fan_summary">Icons in an arc around your finger</string>
+    <string name="back_app_switcher_previews_title">Previews</string>
+    <string name="back_app_switcher_previews_summary">What you left open in each app</string>
+
     <!-- Reorganized categories -->
     <string name="themes_monet_colors_category">Monet and colors</string>
     <string name="themes_visual_effects_category">Visual effects</string>

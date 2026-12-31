@@ -40,6 +40,13 @@
             android:summary="@string/status_bar_double_tap_to_sleep_summary"
             android:defaultValue="true" />
 
+        <!-- Last apps when the back gesture is held -->
+        <org.synkaeon.settings.preferences.FeatureTilePreference
+            android:key="back_app_switcher"
+            android:title="@string/back_app_switcher_title"
+            android:summary="@string/back_app_switcher_summary"
+            android:fragment="org.synkaeon.settings.fragments.miscellaneous.BackAppSwitcherSettings" />
+
         <!-- Three fingers swipe action -->
         <org.synkaeon.settings.preferences.PickerListPreference
             android:key="three_fingers_swipe"
