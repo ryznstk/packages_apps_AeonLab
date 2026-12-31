@@ -138,21 +138,20 @@ public class LockScreen extends TilePageFragment implements
     }
 
     private void updateWeatherSettings() {
-        // Smartspace only works with the AOSP clocks; custom clock styles show OmniJaws weather.
-        final boolean customClock = Settings.Secure.getIntForUser(
-                getContext().getContentResolver(),
-                Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE, 0, UserHandle.USER_CURRENT) != 0;
-        mSmartspace.setEnabled(!customClock);
-        mSmartspace.setSummary(customClock
-                ? R.string.lockscreen_smartspace_custom_clock_info
-                : R.string.lockscreen_smartspace_summary);
+        mSmartspace.setEnabled(true);
+        mSmartspace.setSummary(R.string.lockscreen_smartspace_summary);
 
         final boolean weatherEnabled = OmniJawsClient.get().isOmniJawsEnabled(getContext());
-        final boolean weatherAvailable = weatherEnabled && (customClock || !mSmartspace.isChecked());
+        final boolean smartspaceEnabled = mSmartspace.isChecked();
+        final boolean weatherAvailable = weatherEnabled && !smartspaceEnabled;
         mWeather.setEnabled(weatherAvailable);
-        mWeather.setSummary(weatherAvailable
-                ? R.string.lockscreen_weather_summary
-                : R.string.lockscreen_weather_enabled_info);
+        if (!weatherEnabled) {
+            mWeather.setSummary(R.string.lockscreen_weather_enabled_info);
+        } else if (smartspaceEnabled) {
+            mWeather.setSummary(R.string.lockscreen_weather_smartspace_info);
+        } else {
+            mWeather.setSummary(R.string.lockscreen_weather_summary);
+        }
     }
 
     @Override

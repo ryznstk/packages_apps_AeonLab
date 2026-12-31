@@ -365,6 +365,7 @@
     <string name="lockscreen_weather_title">Weather</string>
     <string name="lockscreen_weather_summary">Display current weather on the lock screen</string>
     <string name="lockscreen_weather_enabled_info">Requires a weather service to be enabled</string>
+    <string name="lockscreen_weather_smartspace_info">Disable Smartspace to use custom weather</string>
     <string name="lockscreen_weather_location_title">Show location</string>
     <string name="lockscreen_weather_location_summary">Display the current weather location</string>
     <string name="lockscreen_weather_text_title">Show condition</string>
