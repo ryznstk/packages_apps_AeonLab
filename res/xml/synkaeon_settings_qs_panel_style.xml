@@ -33,6 +33,12 @@
         android:entryValues="@array/quick_settings_tile_shape_values"
         android:defaultValue="0" />
 
+    <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+        android:key="cos_shade"
+        android:title="@string/coloros_experience_shade_title"
+        android:summary="@string/coloros_experience_shade_summary"
+        android:defaultValue="false" />
+
     <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
         android:key="qs_coloros_media_art_fill"
         android:title="@string/qs_coloros_media_art_fill_title"

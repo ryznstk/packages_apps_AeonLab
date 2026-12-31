@@ -767,9 +767,6 @@
     <string name="qs_style_preview_on">Açık</string>
     <string name="qs_style_preview_off">Kapalı</string>
     <string name="qs_panel_style_card">Kart</string>
-    <string name="qs_panel_style_coloros_shade_title">ColorOS gölgesi de kullanılsın mı?</string>
-    <string name="qs_panel_style_coloros_shade_message">ColorOS paneli her gölgede çalışır. ColorOS gölgesi, gölgenin ve bildirim kartlarının arkasına cam efekti ekler. Bunu daha sonra Temalar, ColorOS deneyimi bölümünden değiştirebilirsiniz.</string>
-    <string name="qs_panel_style_coloros_shade_use">Kullan</string>
     <string name="qs_remix_style_title">Remiks stili</string>
     <string name="quick_settings_layout_category_title">Düzen</string>
     <!-- Shade blur -->

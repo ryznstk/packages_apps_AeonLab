@@ -775,9 +775,6 @@
     <string name="qs_style_preview_on">Activado</string>
     <string name="qs_style_preview_off">Desactivado</string>
     <string name="qs_panel_style_card">Tarjeta</string>
-    <string name="qs_panel_style_coloros_shade_title">¿Usar también la cortina de ColorOS?</string>
-    <string name="qs_panel_style_coloros_shade_message">El panel de ColorOS funciona en cualquier cortina. La cortina de ColorOS añade su efecto cristal detrás de la cortina y sus tarjetas de notificación. Puedes cambiar esto más tarde en Temas, experiencia ColorOS.</string>
-    <string name="qs_panel_style_coloros_shade_use">Usar</string>
     <string name="qs_remix_style_title">Estilo Remix</string>
     <string name="quick_settings_layout_category_title">Distribución de ajustes rápidos</string>
     <!-- Shade blur -->

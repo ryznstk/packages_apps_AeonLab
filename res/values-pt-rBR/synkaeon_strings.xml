@@ -762,9 +762,6 @@
     <string name="qs_style_preview_on">Ativado</string>
     <string name="qs_style_preview_off">Desativado</string>
     <string name="qs_panel_style_card">Cartão</string>
-    <string name="qs_panel_style_coloros_shade_title">Usar também o painel de notificações do ColorOS?</string>
-    <string name="qs_panel_style_coloros_shade_message">O painel de Configurações rápidas do ColorOS funciona com qualquer painel de notificações. O painel de notificações do ColorOS adiciona o vidro atrás dele e dos cartões de notificação. Você pode mudar isso depois em Temas, Experiência ColorOS.</string>
-    <string name="qs_panel_style_coloros_shade_use">Usar</string>
     <string name="qs_remix_style_title">Estilo Remix</string>
     <string name="quick_settings_layout_category_title">Layout</string>
     <!-- Shade blur -->

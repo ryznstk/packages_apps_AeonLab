@@ -77,7 +77,7 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
             requireContext().contentResolver, key, value, UserHandle.USER_CURRENT)
 
     // The parts of the COS experience that exist in SystemUI. Keys and defaults match the
-    // CosFeature enum and CosShade there.
+    // CosFeature enum there. The shade has a switch of its own on the QS panel style page.
     private class Part(
         val key: String,
         val defaultOn: Boolean = false,
@@ -93,7 +93,6 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
             Part("cos_volume"),
             Part("cos_mobile_icons"),
             Part("cos_lockscreen_glass"),
-            Part("cos_shade"),
         )
     }
 

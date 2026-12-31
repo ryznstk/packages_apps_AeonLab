@@ -762,9 +762,6 @@
     <string name="qs_style_preview_on">Bật</string>
     <string name="qs_style_preview_off">Tắt</string>
     <string name="qs_panel_style_card">Kiểu thẻ</string>
-    <string name="qs_panel_style_coloros_shade_title">Dùng cả bảng thông báo ColorOS?</string>
-    <string name="qs_panel_style_coloros_shade_message">Bảng ColorOS hoạt động trên mọi bảng thông báo. Bảng thông báo ColorOS bổ sung hiệu ứng kính mờ phía sau bảng và các thẻ thông báo. Bạn có thể thay đổi sau trong Chủ đề, Trải nghiệm ColorOS.</string>
-    <string name="qs_panel_style_coloros_shade_use">Sử dụng</string>
     <string name="qs_remix_style_title">Kiểu Remix</string>
     <string name="quick_settings_layout_category_title">Bố cục các ô</string>
     <!-- Shade blur -->

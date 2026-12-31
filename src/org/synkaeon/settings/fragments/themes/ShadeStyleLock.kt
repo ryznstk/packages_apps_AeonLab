@@ -13,11 +13,10 @@ import com.android.settings.R
 
 /**
  * Who draws the shade instead of the shade style, as SystemUI's ShadeColors reads it: on the blur
- * path the ColorOS shade, the ColorOS QS panel with the Shade part of the COS experience, then
+ * path the ColorOS shade, the ColorOS QS panel with its Shade switch on, then
  * Liquid Glass, which follows the shade blur; without blur, and otherwise, the shade style.
  */
 object ShadeStyleLock {
-    private const val KEY_COS_MASTER = "cos_experience"
     private const val KEY_COS_SHADE = "cos_shade"
     private const val KEY_LIQUID_GLASS = "liquid_glass"
     private const val KEY_SHADE_BLUR = "qs_blur_enabled"
@@ -56,9 +55,8 @@ object ShadeStyleLock {
         ) {
             return false
         }
-        // The Shade part follows the master switch until it is set, and is off until either is.
-        val all = Settings.Secure.getInt(resolver, KEY_COS_MASTER, 0)
-        return Settings.Secure.getInt(resolver, KEY_COS_SHADE, all) == 1
+        // The ColorOS shade has a switch of its own and is off until that is set.
+        return Settings.Secure.getInt(resolver, KEY_COS_SHADE, 0) == 1
     }
 
     // Liquid Glass is off without the shade blur, whatever surface asks.

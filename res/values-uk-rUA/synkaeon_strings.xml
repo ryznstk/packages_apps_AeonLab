@@ -775,9 +775,6 @@
     <string name="qs_style_preview_on">Увімкнути</string>
     <string name="qs_style_preview_off">Вимкнути</string>
     <string name="qs_panel_style_card">Картка</string>
-    <string name="qs_panel_style_coloros_shade_title">Використовувати також шторку ColorOS?</string>
-    <string name="qs_panel_style_coloros_shade_message">Панель ColorOS працює з будь-якою темою оформлення. Вона додає ефект скла під панеллю та картками сповіщень. Згодом це можна змінити в розділі «Теми» — «ColorOS experience».</string>
-    <string name="qs_panel_style_coloros_shade_use">Використовуй це</string>
     <string name="qs_remix_style_title">Стиль «ремікс»</string>
     <string name="quick_settings_layout_category_title">Макет</string>
     <!-- Shade blur -->
