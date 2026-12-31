@@ -226,6 +226,20 @@
             android:summary="@string/link_cleaner_summary"
             android:fragment="org.synkaeon.settings.fragments.miscellaneous.LinkCleanerSettings" />
 
+        <!-- File Dock -->
+        <Preference
+            android:key="file_dock_settings"
+            android:title="@string/file_dock_title"
+            android:summary="@string/file_dock_summary"
+            android:fragment="org.synkaeon.settings.fragments.miscellaneous.FileDockSettings" />
+
+        <!-- EdgeGo -->
+        <Preference
+            android:key="edgego_settings"
+            android:title="@string/edgego_title"
+            android:summary="@string/edgego_summary"
+            android:fragment="org.synkaeon.settings.fragments.buttons.EdgeGoSettings" />
+
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
 </PreferenceScreen>
