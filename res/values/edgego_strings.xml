@@ -6,6 +6,7 @@
  */
 -->
 <resources>
+    <string name="edgego_summary">Customizable edge gestures, quick access pie, and side panels</string>
     <string name="edgego_action">Action</string>
     <string name="edgego_action_unavailable">This action is unavailable on the current screen.</string>
     <string name="edgego_actions">Actions</string>
