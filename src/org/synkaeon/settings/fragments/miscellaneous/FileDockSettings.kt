@@ -19,7 +19,7 @@ class FileDockSettings : SettingsPreferenceFragment() {
         addPreferencesFromResource(R.xml.file_dock_settings)
     }
 
-    override fun getMetricsCategory() = MetricsEvent.LUNARIS
+    override fun getMetricsCategory() = MetricsEvent.AEONLAB
 
     companion object {
         @JvmField

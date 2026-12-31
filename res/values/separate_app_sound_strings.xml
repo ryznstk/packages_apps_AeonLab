@@ -9,4 +9,8 @@
     <string name="separate_app_sound_footer">While a Bluetooth or wired audio device is connected, the selected apps play on the phone speaker and all other apps keep playing on the connected device. Both can play at the same time.</string>
     <string name="hybrid_rendering_save_failed">Failed to save changes</string>
     <string name="no_apps_selected">No apps selected</string>
+    <plurals name="hybrid_rendering_selection">
+        <item quantity="one">%d app selected</item>
+        <item quantity="other">%d apps selected</item>
+    </plurals>
 </resources>

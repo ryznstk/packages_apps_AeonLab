@@ -24,7 +24,6 @@ class EdgeAuroraSliderPreference(context: Context, attrs: AttributeSet) :
     CustomSeekBarPreference(context, attrs) {
     fun bindValue(value: Int) {
         setValue(value)
-        updateValueViews()
         notifyChanged()
     }
 }

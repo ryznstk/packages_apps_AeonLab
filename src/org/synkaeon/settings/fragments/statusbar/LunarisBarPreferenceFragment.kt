@@ -67,7 +67,7 @@ abstract class LunarisBarPreferenceFragment : SettingsPreferenceFragment() {
         override fun onReceive(context: Context, intent: Intent) = onUserChanged()
     }
 
-    override fun getMetricsCategory() = MetricsProto.MetricsEvent.LUNARIS
+    override fun getMetricsCategory() = MetricsProto.MetricsEvent.AEONLAB
 
     override fun onResume() {
         super.onResume()
@@ -203,7 +203,7 @@ abstract class LunarisBarPreferenceFragment : SettingsPreferenceFragment() {
             is CustomSeekBarPreference -> {
                 preference.setMax(option.max)
                 preference.setMin(option.min)
-                preference.setDefaultValue(option.default, false)
+                preference.setDefaultValue(option.default)
                 preference.setValue(value)
             }
         }

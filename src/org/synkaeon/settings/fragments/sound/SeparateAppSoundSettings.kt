@@ -96,7 +96,7 @@ class SeparateAppSoundSettings : SettingsPreferenceFragment() {
         Settings.Secure.getStringForUser(resolver, Settings.Secure.SEPARATE_APP_SOUND_APPS,
             UserHandle.USER_CURRENT).orEmpty().split(':').filter(String::isNotEmpty).toSet()
 
-    override fun getMetricsCategory() = MetricsEvent.LUNARIS
+    override fun getMetricsCategory() = MetricsEvent.AEONLAB
 
     companion object {
         @JvmField

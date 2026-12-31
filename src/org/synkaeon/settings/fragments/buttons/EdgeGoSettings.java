@@ -749,7 +749,7 @@ public final class EdgeGoSettings extends SettingsPreferenceFragment {
         if (guidePreview != null) guidePreview.stop();
         super.onPause();
     }
-    @Override public int getMetricsCategory() { return MetricsProto.MetricsEvent.LUNARIS; }
+    @Override public int getMetricsCategory() { return MetricsProto.MetricsEvent.AEONLAB; }
     private static final class LocaleHolder { static final java.util.Locale ROOT = java.util.Locale.ROOT; }
     public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER = new BaseSearchIndexProvider(R.xml.edgego_settings) {
         @Override public List<SearchIndexableRaw> getRawDataToIndex(Context context, boolean enabled) {

@@ -85,7 +85,7 @@ public class LinkCleanerSettings extends SettingsPreferenceFragment {
 
     @Override
     public int getMetricsCategory() {
-        return MetricsProto.MetricsEvent.LUNARIS;
+        return MetricsProto.MetricsEvent.AEONLAB;
     }
 
     private void bindToolPreference() {

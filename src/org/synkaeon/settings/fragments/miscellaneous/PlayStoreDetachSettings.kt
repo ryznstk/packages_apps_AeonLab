@@ -24,7 +24,7 @@ import androidx.preference.PreferenceCategory
 import androidx.preference.SwitchPreferenceCompat
 import androidx.recyclerview.widget.SimpleItemAnimator
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent
-import com.android.internal.util.lunaris.VibrationUtils
+import com.android.internal.util.synkaeon.VibrationUtils
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.search.BaseSearchIndexProvider
@@ -109,7 +109,7 @@ class PlayStoreDetachSettings : SettingsPreferenceFragment() {
         val searchView = searchItem?.actionView as? SearchView
         searchView?.apply {
             maxWidth = Integer.MAX_VALUE
-            queryHint = getString(R.string.search)
+            queryHint = getString(R.string.play_store_detach_search)
             if (searchQuery.isNotEmpty()) {
                 searchItem.expandActionView()
                 setQuery(searchQuery, false)
@@ -329,7 +329,7 @@ class PlayStoreDetachSettings : SettingsPreferenceFragment() {
         }
     }
 
-    override fun getMetricsCategory() = MetricsEvent.LUNARIS
+    override fun getMetricsCategory() = MetricsEvent.AEONLAB
 
     companion object {
         private const val KEY_APPS_CATEGORY = "play_store_detach_apps_category"

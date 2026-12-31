@@ -318,7 +318,7 @@ class EdgeAuroraSettings : SettingsPreferenceFragment() {
             }
     }
 
-    override fun getMetricsCategory() = MetricsEvent.LUNARIS
+    override fun getMetricsCategory() = MetricsEvent.AEONLAB
 
     companion object {
         @JvmField
