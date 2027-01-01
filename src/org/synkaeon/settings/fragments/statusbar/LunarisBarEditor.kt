@@ -176,6 +176,11 @@ internal class LunarisBarEditor(val context: Context) {
                 putAlternative(LunarisBarSettings.ALTERNATIVE_MEDIA, original)
         }
         if (option.system) {
+            if (option.key == "status_bar_show_dynamic_island" && value != 0) {
+                Settings.Secure.putIntForUser(
+                    context.contentResolver, Settings.Secure.AX_DYNAMIC_BAR_ENABLED, 0, userId,
+                )
+            }
             return Settings.System.putIntForUser(
                 context.contentResolver, option.key, value, userId,
             ).also { reload() }

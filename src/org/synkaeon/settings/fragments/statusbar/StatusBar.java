@@ -37,6 +37,8 @@ import org.synkaeon.settings.fragments.TilePageFragment;
 import org.synkaeon.settings.preferences.SystemSettingListPreference;
 import org.synkaeon.settings.preferences.ExpressiveDialogs;
 import org.synkaeon.settings.preferences.SecureSettingListPreference;
+import org.synkaeon.settings.preferences.SecureSettingPrimarySwitchPreference;
+import org.synkaeon.settings.preferences.SystemSettingPrimarySwitchPreference;
 import org.synkaeon.settings.preferences.SystemSettingSeekBarPreference;
 import org.synkaeon.settings.preferences.SystemSettingSwitchPreference;
 import org.synkaeon.settings.preferences.colorpicker.SystemSettingColorPickerPreference;
@@ -52,6 +54,8 @@ public class StatusBar extends TilePageFragment implements
 
     private static final String TAG = "StatusBar";
 
+    private static final String KEY_DYNAMIC_BAR = Settings.Secure.AX_DYNAMIC_BAR_ENABLED;
+    private static final String KEY_LUNARIS_BAR = "status_bar_show_dynamic_island";
     private static final String KEY_BLUETOOTH_BATTERY_STATUS = "bluetooth_show_battery";
     private static final String KEY_CLOCK_CHIP = "statusbar_clock_chip";
     private static final String KEY_ICONS_CATEGORY = "status_bar_icons_category";
@@ -100,6 +104,8 @@ public class StatusBar extends TilePageFragment implements
     private static final int PULLDOWN_DIR_LEFT = 2;
     private static final int PULLDOWN_DIR_ALWAYS = 3;
 
+    private SecureSettingPrimarySwitchPreference mDynamicBar;
+    private SystemSettingPrimarySwitchPreference mLunarisBar;
     private LineageSystemSettingListPreference mQuickPulldown;
     private LineageSystemSettingListPreference mStatusBarClock;
     private PreferenceCategory mIconsCategory;
@@ -247,13 +253,40 @@ public class StatusBar extends TilePageFragment implements
 
         mLogoCustomImage = findPreference(LOGO_CUSTOM_IMAGE);
 
+        mDynamicBar = findPreference(KEY_DYNAMIC_BAR);
+        if (mDynamicBar != null) {
+            mDynamicBar.setOnPreferenceChangeListener(this);
+        }
+        mLunarisBar = findPreference(KEY_LUNARIS_BAR);
+        if (mLunarisBar != null) {
+            mLunarisBar.setOnPreferenceChangeListener(this);
+        }
+
         updateLogoPrefsVisibility(mLogo.isChecked());
     }
 
     @Override
     public boolean onPreferenceChange(Preference preference, Object newValue) {
         ContentResolver resolver = getActivity().getContentResolver();
-        if (preference == mQuickPulldown) {
+        if (preference == mDynamicBar) {
+            if (Boolean.TRUE.equals(newValue)) {
+                Settings.System.putIntForUser(
+                        resolver, KEY_LUNARIS_BAR, 0, UserHandle.USER_CURRENT);
+                if (mLunarisBar != null) {
+                    mLunarisBar.setChecked(false);
+                }
+            }
+            return true;
+        } else if (preference == mLunarisBar) {
+            if (Boolean.TRUE.equals(newValue)) {
+                Settings.Secure.putIntForUser(
+                        resolver, KEY_DYNAMIC_BAR, 0, UserHandle.USER_CURRENT);
+                if (mDynamicBar != null) {
+                    mDynamicBar.setChecked(false);
+                }
+            }
+            return true;
+        } else if (preference == mQuickPulldown) {
             Integer value = parseIntegerValue(newValue);
             if (value == null) {
                 return false;

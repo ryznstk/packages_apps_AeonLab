@@ -73,6 +73,15 @@ class DynamicBar : SettingsPreferenceFragment() {
             }
         }
 
+        findPreference<Preference>(SETTINGS_KEY_ENABLED)?.setOnPreferenceChangeListener { _, newValue ->
+            if (newValue as? Boolean == true) {
+                Settings.System.putIntForUser(
+                    resolver, "status_bar_show_dynamic_island", 0, UserHandle.USER_CURRENT
+                )
+            }
+            true
+        }
+
         setupKeyguardSubPrefs()
         setupCardStyle()
         setupEventToggles()
