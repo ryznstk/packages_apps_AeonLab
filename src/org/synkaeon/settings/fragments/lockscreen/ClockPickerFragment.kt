@@ -6,14 +6,14 @@
 package org.synkaeon.settings.fragments.lockscreen
 
 import android.app.WallpaperManager
-import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.drawable.Drawable
 import android.os.Bundle
 import android.os.UserHandle
 import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.FrameLayout
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -85,7 +85,6 @@ import com.android.settings.R
 import com.android.settings.widget.scrollbar
 import com.android.settingslib.spa.framework.theme.SettingsTheme
 import com.google.android.material.appbar.AppBarLayout
-import kotlin.math.min
 import kotlin.math.roundToInt
 import org.synkaeon.settings.fragments.miscellaneous.ExpressiveCorners
 
@@ -159,6 +158,26 @@ class ClockPickerFragment : Fragment() {
     }
 }
 
+/** The shorter side of the wallpaper behind the clocks, in pixels. */
+private const val PREVIEW_WALLPAPER_SIZE = 480
+private const val PREVIEW_WALLPAPER_MAX = 1920
+
+/** A small bitmap of a wallpaper in its own ratio. A plain color has no size. */
+private fun Drawable.toPreviewBitmap(): Bitmap {
+    val shorter = minOf(intrinsicWidth, intrinsicHeight)
+    if (shorter <= 0) return toBitmap(PREVIEW_WALLPAPER_SIZE, PREVIEW_WALLPAPER_SIZE)
+    val longer = maxOf(intrinsicWidth, intrinsicHeight)
+    val scale =
+        minOf(
+            PREVIEW_WALLPAPER_SIZE / shorter.toFloat(),
+            PREVIEW_WALLPAPER_MAX / longer.toFloat(),
+        )
+    return toBitmap(
+        (intrinsicWidth * scale).roundToInt().coerceAtLeast(1),
+        (intrinsicHeight * scale).roundToInt().coerceAtLeast(1),
+    )
+}
+
 @Composable
 fun ClockPickerScreen(
     initialClock: Int,
@@ -175,7 +194,7 @@ fun ClockPickerScreen(
             val wm = WallpaperManager.getInstance(context)
             (wm.getDrawable(WallpaperManager.FLAG_LOCK)
                 ?: wm.getDrawable(WallpaperManager.FLAG_SYSTEM))
-                ?.toBitmap(240, 480)
+                ?.toPreviewBitmap()
                 ?.asImageBitmap()
         }.getOrNull()
     }
@@ -215,8 +234,7 @@ fun ClockPickerScreen(
             ) { index ->
                 val clock = clocks[index]
                 ClockItem(
-                    name = clock.name,
-                    layoutRes = clock.layout,
+                    clock = clock,
                     isSelected = clock.id == selectedClock,
                     wallpaper = wallpaperBitmap,
                     onClick = { selectedClock = clock.id }
@@ -244,8 +262,7 @@ fun ClockPickerScreen(
 
 @Composable
 private fun ClockItem(
-    name: String,
-    layoutRes: Int,
+    clock: ClockUtils.ClockDef,
     isSelected: Boolean,
     wallpaper: ImageBitmap?,
     onClick: () -> Unit
@@ -283,12 +300,10 @@ private fun ClockItem(
 
                 AndroidView(
                     factory = { ctx ->
-                        ClockPreviewFrame(ctx).apply {
+                        LockScreenClockView(ctx, clock, isCropped = true).apply {
                             isClickable = false
                             isFocusable = false
                             descendantFocusability = ViewGroup.FOCUS_BLOCK_DESCENDANTS
-
-                            LayoutInflater.from(ctx).inflate(layoutRes, this, true)
                         }
                     },
                     modifier = Modifier.fillMaxSize()
@@ -313,7 +328,7 @@ private fun ClockItem(
             )
 
             Text(
-                text = name,
+                text = clock.name,
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(MaterialTheme.colorScheme.surfaceVariant)
@@ -325,53 +340,6 @@ private fun ClockItem(
                 overflow = TextOverflow.Ellipsis
             )
         }
-    }
-}
-
-private class ClockPreviewFrame(context: Context) : FrameLayout(context) {
-
-    private val density = context.resources.displayMetrics.density
-    private val previewWidthPx = (PREVIEW_WIDTH_DP * density).roundToInt()
-    private val previewTopPx = PREVIEW_TOP_DP * density
-    private var previewScale = 1f
-
-    init {
-        clipChildren = true
-        clipToPadding = true
-    }
-
-    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        val width = MeasureSpec.getSize(widthMeasureSpec)
-        val height = MeasureSpec.getSize(heightMeasureSpec)
-        previewScale = if (width > 0) min(1f, width.toFloat() / previewWidthPx) else 1f
-        val childWidthSpec = MeasureSpec.makeMeasureSpec(previewWidthPx, MeasureSpec.EXACTLY)
-        val childHeightSpec = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
-        for (i in 0 until childCount) {
-            getChildAt(i).measure(childWidthSpec, childHeightSpec)
-        }
-        setMeasuredDimension(width, height)
-    }
-
-    override fun onLayout(changed: Boolean, left: Int, top: Int, right: Int, bottom: Int) {
-        val width = right - left
-        val childLeft = (width - previewWidthPx) / 2
-        val childTop = (previewTopPx * previewScale).roundToInt()
-        for (i in 0 until childCount) {
-            val child = getChildAt(i)
-            child.layout(
-                childLeft, childTop,
-                childLeft + child.measuredWidth, childTop + child.measuredHeight
-            )
-            child.pivotX = child.measuredWidth / 2f
-            child.pivotY = 0f
-            child.scaleX = previewScale
-            child.scaleY = previewScale
-        }
-    }
-
-    private companion object {
-        const val PREVIEW_WIDTH_DP = 170
-        const val PREVIEW_TOP_DP = 30f
     }
 }
 

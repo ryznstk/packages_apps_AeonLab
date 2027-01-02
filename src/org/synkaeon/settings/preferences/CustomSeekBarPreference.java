@@ -40,6 +40,8 @@ import com.google.android.material.slider.Slider;
 
 import org.synkaeon.settings.utils.AeonLabStyle;
 
+import java.util.function.IntConsumer;
+
 public class CustomSeekBarPreference extends SliderPreference {
 
     private static final String SETTINGS_NS = "http://schemas.android.com/apk/res/com.android.settings";
@@ -60,6 +62,10 @@ public class CustomSeekBarPreference extends SliderPreference {
 
     private boolean mInUserDrag = false;
     private boolean mExpressive;
+    private boolean mLoading;
+
+    @Nullable private IntConsumer mOnDragListener;
+    @Nullable private Runnable mOnDragEndListener;
 
     public CustomSeekBarPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -147,6 +153,19 @@ public class CustomSeekBarPreference extends SliderPreference {
     public void setSummary(CharSequence summary) {
         mUserSummary = summary;
         updateSummaryNow();
+    }
+
+    /** Shows the default of an absent setting without storing it. */
+    @Override
+    protected void onSetInitialValue(@Nullable Object defaultValue) {
+        mLoading = true;
+        super.onSetInitialValue(defaultValue);
+        mLoading = false;
+    }
+
+    @Override
+    protected boolean persistInt(int value) {
+        return mLoading || super.persistInt(value);
     }
 
     /**
@@ -286,6 +305,9 @@ public class CustomSeekBarPreference extends SliderPreference {
         if (slider != null) {
             slider.addOnChangeListener((s, value, fromUser) -> {
                 if (fromUser) {
+                    if (mInUserDrag && mOnDragListener != null) {
+                        mOnDragListener.accept((int) value);
+                    }
                     bindValue(holder, (int) value);
                     updatePlusMinusEnabledStates(holder);
                 }
@@ -300,6 +322,7 @@ public class CustomSeekBarPreference extends SliderPreference {
                 public void onStopTrackingTouch(@NonNull Slider s) {
                     mInUserDrag = false;
                     applyUserValue(Math.round(s.getValue()), s);
+                    if (mOnDragEndListener != null) mOnDragEndListener.run();
                     updatePlusMinusEnabledStates(holder);
                 }
             });
@@ -310,6 +333,15 @@ public class CustomSeekBarPreference extends SliderPreference {
     public void onDependencyChanged(@NonNull Preference dependency, boolean disableDependent) {
         super.onDependencyChanged(dependency, disableDependent);
         notifyChanged();
+    }
+
+    /**
+     * Sets what gets the values that the slider passes while it is dragged, which are not stored,
+     * and what is called after the drag, once the value it ended at is stored or refused.
+     */
+    public void setOnDragListener(@Nullable IntConsumer onDrag, @Nullable Runnable onEnd) {
+        mOnDragListener = onDrag;
+        mOnDragEndListener = onEnd;
     }
 
     private void applyUserValue(int newVal, @Nullable Slider slider) {

@@ -207,31 +207,22 @@ public class PulseSettings extends SettingsPreferenceFragment implements
     }
 
     private String getCurrentRenderer() {
-        return Settings.Secure.getStringForUser(
-                getContentResolver(),
-                KEY_PULSE_RENDERER,
-                UserHandle.USER_CURRENT);
+        return mPulseRenderer.getValue();
     }
 
     private String getCurrentColorMode() {
-        return Settings.Secure.getStringForUser(
-                getContentResolver(),
-                KEY_PULSE_COLOR,
-                UserHandle.USER_CURRENT);
+        return mPulseColor.getValue();
     }
 
     private String getCurrentCaptureMode() {
-        return Settings.Secure.getStringForUser(
-                getContentResolver(),
-                KEY_PULSE_CAPTURE_MODE,
-                UserHandle.USER_CURRENT);
+        return mPulseCaptureMode.getValue();
     }
 
     private boolean willShowOnMediaPlayer() {
         return Settings.Secure.getIntForUser(
                 getContentResolver(),
-                KEY_PULSE_SHOW_ON_MEDIA_PLAYER,
-                UserHandle.USER_CURRENT, 0) == 1;
+                KEY_PULSE_SHOW_ON_MEDIA_PLAYER, 0,
+                UserHandle.USER_CURRENT) == 1;
     }
 
 

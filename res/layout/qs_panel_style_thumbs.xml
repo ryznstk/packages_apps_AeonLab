@@ -23,7 +23,8 @@
 
             <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
                 android:id="@+id/qs_style_thumb_card"
-                style="@style/QsStylePreviewThumb" />
+                style="@style/QsStylePreviewThumb"
+                android:layout_height="@dimen/qs_style_preview_thumb_height" />
 
             <TextView
                 android:id="@+id/qs_style_thumb_card_title"
@@ -36,7 +37,8 @@
 
             <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
                 android:id="@+id/qs_style_thumb_coloros"
-                style="@style/QsStylePreviewThumb" />
+                style="@style/QsStylePreviewThumb"
+                android:layout_height="@dimen/qs_style_preview_thumb_height" />
 
             <TextView
                 android:id="@+id/qs_style_thumb_coloros_title"
@@ -49,7 +51,8 @@
 
             <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
                 android:id="@+id/qs_style_thumb_nothingos"
-                style="@style/QsStylePreviewThumb" />
+                style="@style/QsStylePreviewThumb"
+                android:layout_height="@dimen/qs_style_preview_thumb_height" />
 
             <TextView
                 android:id="@+id/qs_style_thumb_nothingos_title"
@@ -62,7 +65,8 @@
 
             <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
                 android:id="@+id/qs_style_thumb_remix"
-                style="@style/QsStylePreviewThumb" />
+                style="@style/QsStylePreviewThumb"
+                android:layout_height="@dimen/qs_style_preview_thumb_height" />
 
             <TextView
                 android:id="@+id/qs_style_thumb_remix_title"
@@ -83,7 +87,8 @@
 
             <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
                 android:id="@+id/qs_style_thumb_myui"
-                style="@style/QsStylePreviewThumb" />
+                style="@style/QsStylePreviewThumb"
+                android:layout_height="@dimen/qs_style_preview_thumb_height" />
 
             <TextView
                 android:id="@+id/qs_style_thumb_myui_title"
@@ -96,7 +101,8 @@
 
             <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
                 android:id="@+id/qs_style_thumb_harmony"
-                style="@style/QsStylePreviewThumb" />
+                style="@style/QsStylePreviewThumb"
+                android:layout_height="@dimen/qs_style_preview_thumb_height" />
 
             <TextView
                 android:id="@+id/qs_style_thumb_harmony_title"
@@ -109,7 +115,8 @@
 
             <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
                 android:id="@+id/qs_style_thumb_oneui"
-                style="@style/QsStylePreviewThumb" />
+                style="@style/QsStylePreviewThumb"
+                android:layout_height="@dimen/qs_style_preview_thumb_height" />
 
             <TextView
                 android:id="@+id/qs_style_thumb_oneui_title"

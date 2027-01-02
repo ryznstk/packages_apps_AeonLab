@@ -19,7 +19,7 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     xmlns:lineage="http://schemas.android.com/apk/res-auto">
 
-    <com.android.settingslib.widget.LayoutPreference
+    <org.synkaeon.settings.preferences.DevicePicturePreference
         android:key="clock_preview"
         android:layout="@layout/lockscreen_clock_preview"
         android:selectable="false"

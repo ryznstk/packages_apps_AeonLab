@@ -9,14 +9,16 @@
     android:orientation="vertical">
 
     <TextClock
+        android:id="@+id/default_clock"
         android:textColor="@*android:color/system_accent1_100"
-        android:textSize="18sp"
-        android:gravity="start|center_vertical"
-        android:fontFamily="@*android:string/config_clockFontFamily"
+        android:textSize="40sp"
+        android:gravity="center_horizontal"
+        android:fontFamily="google-sans-flex-clock"
+        android:fontVariationSettings="'wght' 500, 'wdth' 100, 'ROND' 100"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:textAlignment="viewStart"
-        android:format12Hour="hh:mm"
-        android:format24Hour="hh:mm" />
+        android:lineHeight="44sp"
+        android:format12Hour="hh&#10;mm"
+        android:format24Hour="HH&#10;mm" />
 </LinearLayout>
 

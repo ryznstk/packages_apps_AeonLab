@@ -18,6 +18,9 @@
     <dimen name="preview_stage_height_compact">112dp</dimen>
     <dimen name="preview_stage_height_regular">200dp</dimen>
     <dimen name="preview_stage_height_tall">240dp</dimen>
+    <!-- The QS panel style preview, which shows a panel that is taller than it is wide -->
+    <dimen name="qs_style_preview_height">240dp</dimen>
+    <dimen name="qs_style_preview_thumb_height">112dp</dimen>
     <!-- The corner radius of the smaller previews drawn inside a list or a card -->
     <dimen name="preview_card_corner_radius">14dp</dimen>
 
@@ -41,6 +44,9 @@
     <!-- The card with the ROM's name -->
     <dimen name="synk_hero_corner_radius">32dp</dimen>
 
+    <!-- Lock screen clock -->
+    <dimen name="lock_screen_picture_height">380dp</dimen>
+
     <!-- Edge light -->
     <dimen name="phone_preview_hardware_corner_radius">1.0999756dip</dimen>
     <dimen name="phone_preview_hardware_power_above_volume_dy">-48.0dip</dimen>
@@ -54,6 +60,5 @@
     <dimen name="edge_light_preview_punchhole_size">9.0dip</dimen>
     <dimen name="phone_preview_shell_content_inset">6.0dip</dimen>
     <dimen name="phone_preview_shell_stroke_width">3.0dip</dimen>
-    <dimen name="phone_preview_shell_stroke_inset">1.5dip</dimen>
     <dimen name="phone_preview_shell_corner_radius">@dimen/preview_stage_corner_radius</dimen>
 </resources>

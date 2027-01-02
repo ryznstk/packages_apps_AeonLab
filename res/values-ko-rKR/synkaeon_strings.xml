@@ -726,8 +726,6 @@
     <!-- Quick settings -->
     <string name="quick_settings_interface_category">인터페이스</string>
     <string name="qs_panel_style_title">QS 패널 스타일</string>
-    <string name="qs_style_preview_on">켜기</string>
-    <string name="qs_style_preview_off">끄기</string>
     <string name="qs_panel_style_card">카드</string>
     <string name="qs_remix_style_title">리믹스 스타일</string>
     <string name="quick_settings_layout_category_title">레이아웃</string>

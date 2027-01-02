@@ -772,8 +772,6 @@
     <!-- Quick settings -->
     <string name="quick_settings_interface_category">インターフェース</string>
     <string name="qs_panel_style_title">クイック設定パネルのスタイル</string>
-    <string name="qs_style_preview_on">オン</string>
-    <string name="qs_style_preview_off">OFF</string>
     <string name="qs_panel_style_card">カード</string>
     <string name="qs_remix_style_title">リミックススタイル</string>
     <string name="quick_settings_layout_category_title">レイアウト</string>

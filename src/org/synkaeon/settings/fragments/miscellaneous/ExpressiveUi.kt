@@ -49,6 +49,7 @@ import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.material.icons.rounded.History
 import androidx.compose.material.icons.rounded.RemoveDone
 import androidx.compose.material.icons.rounded.PhoneAndroid
+import androidx.compose.material.icons.rounded.Tablet
 import androidx.compose.ui.text.input.VisualTransformation
 import android.graphics.Typeface
 import android.provider.Settings
@@ -116,6 +117,7 @@ import com.android.settingslib.spa.framework.theme.SettingsSpace
 import com.android.settingslib.spa.widget.dialog.getDialogWidth
 import com.android.settingslib.spa.widget.ui.CategoryTitle
 import org.synkaeon.settings.utils.AeonLabStyle
+import org.synkaeon.settings.utils.WholeScreen
 
 // ---------------------------------------------------------------------------
 // Shared Material 3 Expressive building blocks for every AeonLab screen.
@@ -984,6 +986,8 @@ fun AppPickerActions(
     enabled: Boolean = true,
     onDeselectUnnecessary: (() -> Unit)? = null,
 ) {
+    val context = LocalContext.current
+    val largeScreen = remember(context) { WholeScreen.isLarge(context) }
     Column(
         modifier = modifier,
         verticalArrangement = Arrangement.spacedBy(SettingsSpace.extraSmall4),
@@ -992,7 +996,11 @@ fun AppPickerActions(
             actions = listOf(
                 ExpressiveAction(
                     text = stringResource(R.string.battery_usage_system_apps),
-                    icon = Icons.Rounded.PhoneAndroid,
+                    icon = if (largeScreen) {
+                        Icons.Rounded.Tablet
+                    } else {
+                        Icons.Rounded.PhoneAndroid
+                    },
                     enabled = enabled,
                     selected = showSystemApps,
                     onClick = onToggleSystemApps,

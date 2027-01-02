@@ -759,8 +759,6 @@
     <!-- Quick settings -->
     <string name="quick_settings_interface_category">Giao diện</string>
     <string name="qs_panel_style_title">Kiểu bảng QS</string>
-    <string name="qs_style_preview_on">Bật</string>
-    <string name="qs_style_preview_off">Tắt</string>
     <string name="qs_panel_style_card">Kiểu thẻ</string>
     <string name="qs_remix_style_title">Kiểu Remix</string>
     <string name="quick_settings_layout_category_title">Bố cục các ô</string>

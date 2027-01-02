@@ -902,8 +902,6 @@
     <!-- Quick settings -->
     <string name="quick_settings_interface_category">Interface</string>
     <string name="qs_panel_style_title">QS panel style</string>
-    <string name="qs_style_preview_on">On</string>
-    <string name="qs_style_preview_off">Off</string>
     <string name="qs_panel_style_card">Card</string>
     <string name="qs_panel_style_coloros" translatable="false">ColorOS</string>
     <string name="qs_panel_style_nothingos" translatable="false">NothingOS</string>
@@ -1546,8 +1544,12 @@
     <string name="liquid_glass_style_ios">iOS</string>
     <string name="liquid_glass_style_coloros">ColorOS</string>
     <string name="liquid_glass_style_summary">%s look for the glass surfaces. The ColorOS shade is its own switch, under ColorOS experience</string>
+    <string name="liquid_glass_reset_title">Reset Liquid Glass settings?</string>
+    <string name="liquid_glass_reset_message">Tab bar apps are reset too. Whether Liquid Glass is on and its style are kept.</string>
     <string name="liquid_glass_refraction_title">Refraction</string>
-    <string name="liquid_glass_refraction_summary">How far the rim of the glass bends in what lies just beyond it</string>
+    <string name="liquid_glass_refraction_summary">How far the rim of the glass bends what lies behind it</string>
+    <string name="liquid_glass_dispersion_title">Dispersion</string>
+    <string name="liquid_glass_dispersion_summary">How far the colors split at the rim of the glass</string>
     <string name="liquid_glass_slider_style_title">Slider colors</string>
     <string name="liquid_glass_slider_style_theme">Theme</string>
     <string name="liquid_glass_slider_style_ios">iOS</string>
@@ -2134,7 +2136,8 @@
 
     <!-- Live values at the top of a page -->
     <string name="clock_hero_title">Clock in the status bar</string>
-    <string name="qs_layout_hero_title">Tiles in quick settings</string>
+    <string name="qs_layout_hero_portrait">Portrait</string>
+    <string name="qs_layout_hero_landscape">Landscape</string>
     <string name="qs_layout_hero_summary">Columns and rows of the opened panel</string>
     <string name="qs_layout_hero_value">%1$d × %2$d</string>
     <string name="power_menu_actions_hero_title">Actions in the power menu</string>
@@ -2165,4 +2168,58 @@
     <string name="clockmaker_studio_summary">Design custom lockscreen clocks with fonts, depth, glass, and parallax</string>
     <string name="lock_screen_dynamic_clock_title">Dynamic lockscreen clock</string>
     <string name="lock_screen_dynamic_clock_summary">Automatically adapt clock layout when notifications appear</string>
+
+    <!-- Backup and restore -->
+    <string name="backup_restore_title">Backup &amp; restore</string>
+    <string name="backup_restore_summary">Save or restore Aeon Lab settings</string>
+    <string name="backup_restore_options_category">Options</string>
+    <string name="backup_settings_title">Back up settings</string>
+    <string name="backup_settings_summary">Export your Aeon Lab settings to a JSON file</string>
+    <string name="backup_settings_last_summary">Last backup: %1$s (%2$d settings)</string>
+    <string name="restore_settings_title">Restore settings</string>
+    <string name="restore_settings_summary">Import Aeon Lab settings from a backup file</string>
+    <string name="restore_settings_last_summary">Last restore: %1$s (%2$d settings)</string>
+    <string name="backup_include_spoofing_title">Include spoofing settings</string>
+    <string name="backup_include_spoofing_summary">Include PIF, TrickyStore, and per-app spoofing</string>
+    <string name="backup_restore_footer">Local files and temporary caches are not included.</string>
+    <string name="backup_success">Backed up %1$d settings</string>
+    <string name="backup_failed">Backup failed: %1$s</string>
+    <string name="backup_no_settings">No Aeon Lab settings to back up yet</string>
+    <string name="restore_confirm_title">Restore settings?</string>
+    <string name="restore_confirm_message">This will restore %1$d Aeon Lab settings from %2$s (device: %3$s). Existing matching settings will be replaced.</string>
+    <string name="restore_confirm_message_with_spoofing">This will restore %1$d Aeon Lab settings (including spoofing settings) from %2$s (device: %3$s). Existing matching settings will be replaced.</string>
+    <string name="restore_confirm_action">Restore</string>
+    <string name="restore_success">Restored %1$d settings</string>
+    <string name="restore_partial">Restored %1$d settings (%2$d failed)</string>
+    <string name="restore_failed">Restore failed: %1$s</string>
+    <string name="restore_invalid_file">Selected file is not a valid Aeon Lab backup</string>
+    <string name="restore_file_too_large">Selected backup file is too large</string>
+    <string name="restore_unsupported_version">Backup version is not supported</string>
+    <string name="restore_no_settings">No Aeon Lab settings found in this backup</string>
+    <string name="backup_unknown_device">Unknown</string>
+
+    <!-- Default launcher & recents provider -->
+    <string name="default_launcher_title">Default launcher</string>
+    <string name="default_launcher_summary">Switch home app and recents provider without root</string>
+    <string name="default_launcher_none">None</string>
+    <string name="default_launcher_empty">No home apps found</string>
+    <string name="default_launcher_status_home">Home: %1$s</string>
+    <string name="default_launcher_status_recents">Recents provider: %1$s</string>
+    <string name="default_launcher_badge_quickstep">Quickstep</string>
+    <string name="default_launcher_badge_home_only">Home only</string>
+    <string name="default_launcher_badge_recents_provider">Recents</string>
+    <string name="default_launcher_badge_disabled">Disabled</string>
+    <string name="default_launcher_confirm_title">Use %1$s?</string>
+    <string name="default_launcher_confirm_quickstep_system">This sets %1$s as both your default home app and the system recents &amp; gesture provider. A reboot is required to apply the recents change.</string>
+    <string name="default_launcher_confirm_quickstep_user">This sets %1$s as both your default home app and the system recents &amp; gesture provider. Because it is a user-installed app, it will receive recents/Quickstep system permissions and hidden API access after reboot. Only select launchers you trust.</string>
+    <string name="default_launcher_apply_action">Switch</string>
+    <string name="default_launcher_apply_failed">Couldn\'t change the default home app</string>
+    <string name="default_launcher_reset_recents">Reset recents</string>
+    <string name="default_launcher_keep_current">Keep current</string>
+    <string name="default_launcher_reset_prompt_title">Reset recents provider?</string>
+    <string name="default_launcher_reset_prompt_message">This launcher doesn\'t include Quickstep recents. Reset the recents &amp; gesture provider back to the ROM default?</string>
+    <string name="default_launcher_reboot_title">Reboot to apply</string>
+    <string name="default_launcher_reboot_message">The recents provider and permissions update on the next boot. Reboot now?</string>
+    <string name="default_launcher_reboot_now">Reboot now</string>
+    <string name="default_launcher_footer">Launchers marked Quickstep expose TouchInteractionService and RecentsActivity and can fully replace recents and gesture animations without root modules. On Android 17 (API 37), make sure your launcher build supports API 37 QuickSwitch (e.g. Lawnchair PR #7668).</string>
 </resources>

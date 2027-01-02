@@ -132,7 +132,7 @@
             android:key="doze_always_on_wallpaper_enabled"
             android:title="@string/ambient_wallpaper_title"
             android:summary="@string/doze_always_on_wallpaper_summary"
-            android:defaultValue="@*android:bool/config_dozeSupportsAodWallpaper" />
+            android:defaultValue="false" />
 
         <!-- Face unlock animation -->
         <org.synkaeon.settings.preferences.SystemSettingSwitchPreference

@@ -23,6 +23,7 @@ import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.widget.LayoutPreference;
 
+import org.synkaeon.settings.utils.PreviewStage;
 import org.synkaeon.settings.widget.StyleThumbs;
 
 /**
@@ -60,6 +61,9 @@ public class VolumePanelStyleSettings extends SettingsPreferenceFragment impleme
     @Override
     public void onViewCreated(View view, Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
+        if (!PreviewStage.hasRoomAboveThumbs(getContext())) {
+            return;
+        }
         // The pinned header sits above the list, so the preview stays in view while the options
         // below it scroll.
         final View header = setPinnedHeaderView(R.layout.volume_panel_style_preview_pinned);

@@ -18,6 +18,7 @@ public class SecureSettingListPreference extends ListPreference {
     private int mDialogLayout;
 
     private boolean mAutoSummary = false;
+    private boolean mLoading;
 
     public SecureSettingListPreference(Context context, AttributeSet attrs, int defStyle) {
         super(context, attrs, defStyle);
@@ -61,7 +62,15 @@ public class SecureSettingListPreference extends ListPreference {
         // real default value:
         //setValue(restoreValue ? getPersistedString(mValue) : (String) defaultValue);
         // Instead, we better do
+        // Setting it here only shows the value, so the default of an absent setting is not stored.
+        mLoading = true;
         setValue(restoreValue ? getPersistedString((String) defaultValue) : (String) defaultValue);
+        mLoading = false;
+    }
+
+    @Override
+    protected boolean persistString(String value) {
+        return mLoading || super.persistString(value);
     }
 
     public int getIntValue(int defValue) {

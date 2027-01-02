@@ -28,32 +28,32 @@
             android:persistent="false" />
 
         <!-- Media lights -->
-        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+        <androidx.preference.SwitchPreferenceCompat
             android:key="cos_media"
             android:title="@string/coloros_experience_media_title"
             android:summary="@string/coloros_experience_media_summary"
-            android:defaultValue="true" />
+            android:persistent="false" />
 
         <!-- Volume panel -->
-        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+        <androidx.preference.SwitchPreferenceCompat
             android:key="cos_volume"
             android:title="@string/coloros_experience_volume_title"
             android:summary="@string/coloros_experience_volume_summary"
-            android:defaultValue="false" />
+            android:persistent="false" />
 
         <!-- Mobile icons -->
-        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+        <androidx.preference.SwitchPreferenceCompat
             android:key="cos_mobile_icons"
             android:title="@string/coloros_experience_mobile_icons_title"
             android:summary="@string/coloros_experience_mobile_icons_summary"
-            android:defaultValue="false" />
+            android:persistent="false" />
 
         <!-- Lock screen glass -->
-        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+        <androidx.preference.SwitchPreferenceCompat
             android:key="cos_lockscreen_glass"
             android:title="@string/coloros_experience_lockscreen_glass_title"
             android:summary="@string/coloros_experience_lockscreen_glass_summary"
-            android:defaultValue="false" />
+            android:persistent="false" />
 
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 

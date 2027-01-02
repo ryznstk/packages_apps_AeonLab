@@ -755,8 +755,6 @@
     <!-- Quick settings -->
     <string name="quick_settings_interface_category">واجهة</string>
     <string name="qs_panel_style_title">نمط لوحة الإعدادات السريعة</string>
-    <string name="qs_style_preview_on">مفعل</string>
-    <string name="qs_style_preview_off">متوقف</string>
     <string name="qs_panel_style_card">بطاقة</string>
     <string name="qs_remix_style_title">نمط Remix</string>
     <string name="quick_settings_layout_category_title">تخطيط</string>

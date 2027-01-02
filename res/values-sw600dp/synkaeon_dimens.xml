@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Evolution X
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <!-- A tablet lying on its side. The content inset is the whole bezel. The edge light layout
+         places the camera itself. -->
+    <dimen name="phone_preview_screen_height">240.0dip</dimen>
+    <dimen name="phone_preview_screen_width">384.0dip</dimen>
+    <dimen name="edge_light_preview_punchhole_margin_top">0.0dip</dimen>
+    <dimen name="edge_light_preview_punchhole_size">0.0dip</dimen>
+    <dimen name="phone_preview_shell_content_inset">4.0dip</dimen>
+    <dimen name="phone_preview_shell_corner_radius">20.0dip</dimen>
+
+    <dimen name="lock_screen_picture_height">320dp</dimen>
+
+    <dimen name="qs_style_preview_height">280dp</dimen>
+    <dimen name="qs_style_preview_thumb_height">168dp</dimen>
+</resources>

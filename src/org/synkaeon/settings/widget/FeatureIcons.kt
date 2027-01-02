@@ -32,6 +32,7 @@ import androidx.compose.material.icons.rounded.Gradient
 import androidx.compose.material.icons.rounded.Grain
 import androidx.compose.material.icons.rounded.GraphicEq
 import androidx.compose.material.icons.rounded.GridView
+import androidx.compose.material.icons.rounded.Home
 import androidx.compose.material.icons.rounded.Image
 import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material.icons.rounded.Layers
@@ -117,6 +118,7 @@ internal fun featureIcon(key: String?): ImageVector = when (key) {
     "spoofing" -> Icons.Rounded.Shield
     "smart_pixel_filter_enabled" -> Icons.Rounded.Grain
     "default_usb_configuration" -> Icons.Rounded.Usb
+    "default_launcher_settings" -> Icons.Rounded.Home
     else -> Icons.Rounded.Tune
 }
 

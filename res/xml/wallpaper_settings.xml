@@ -63,7 +63,7 @@
             android:entries="@array/wallpaper_effect_target_entries"
             android:entryValues="@array/wallpaper_effect_target_values"
             android:summary="%s"
-            android:defaultValue="1" />
+            android:defaultValue="0" />
             
         <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
             android:key="persist.sys.wallpaper.saturation_level"

@@ -37,13 +37,10 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
         }
         PARTS.forEach { part ->
             val pref = findPreference<SwitchPreferenceCompat>(part.key) ?: return@forEach
-            // A part that is not persisted by its preference is read and written here: one that
-            // follows the master switch until it is set, or one also switched from another page.
-            if (!pref.isPersistent) pref.isChecked = readPart(part)
+            // Read and written here, as a part follows the master switch until it is set.
+            pref.isChecked = readPart(part)
             pref.setOnPreferenceChangeListener { _, newValue ->
-                if (!pref.isPersistent) {
-                    putInt(part.key, if (newValue == true) 1 else 0)
-                }
+                putInt(part.key, if (newValue == true) 1 else 0)
                 // Read the other parts as they are and this one as it is about to be.
                 master.isChecked = PARTS.any { if (it == part) newValue == true else readPart(it) }
                 true
@@ -55,33 +52,28 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
         super.onResume()
         // The island part can be switched from the Dynamic Island page too.
         PARTS.forEach { part ->
-            val pref = findPreference<SwitchPreferenceCompat>(part.key) ?: return@forEach
-            if (!pref.isPersistent) pref.isChecked = readPart(part)
+            findPreference<SwitchPreferenceCompat>(part.key)?.isChecked = readPart(part)
         }
         master.isChecked = PARTS.any { readPart(it) }
     }
 
-    // The part if it was set, else the master switch if it was set, else the default. This is
-    // the order SystemUI reads them in.
+    // The part if it was set, else the master switch, else off. This is the order SystemUI
+    // reads them in.
     private fun readPart(part: Part): Boolean {
         val resolver = requireContext().contentResolver
         val own = Settings.Secure.getIntForUser(resolver, part.key, UNSET, UserHandle.USER_CURRENT)
         if (own != UNSET) return own == 1
-        val all = Settings.Secure.getIntForUser(resolver, KEY_MASTER, UNSET, UserHandle.USER_CURRENT)
-        if (all != UNSET) return all == 1
-        return part.defaultOn
+        return Settings.Secure.getIntForUser(
+            resolver, KEY_MASTER, 0, UserHandle.USER_CURRENT) == 1
     }
 
     private fun putInt(key: String, value: Int) =
         Settings.Secure.putIntForUser(
             requireContext().contentResolver, key, value, UserHandle.USER_CURRENT)
 
-    // The parts of the COS experience that exist in SystemUI. Keys and defaults match the
-    // CosFeature enum there. The shade has a switch of its own on the QS panel style page.
-    private class Part(
-        val key: String,
-        val defaultOn: Boolean = false,
-    )
+    // The parts of the COS experience that exist in SystemUI. Keys match the CosFeature enum
+    // there. The shade has a switch of its own on the QS panel style page.
+    private class Part(val key: String)
 
     private companion object {
         const val KEY_MASTER = "cos_experience"
@@ -89,7 +81,7 @@ class ColorOSExperienceSettings : SettingsPreferenceFragment() {
 
 
         val PARTS = listOf(
-            Part("cos_media", defaultOn = true),
+            Part("cos_media"),
             Part("cos_volume"),
             Part("cos_mobile_icons"),
             Part("cos_lockscreen_glass"),

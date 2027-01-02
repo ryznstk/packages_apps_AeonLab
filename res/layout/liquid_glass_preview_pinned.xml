@@ -10,12 +10,12 @@
 
     <org.synkaeon.settings.utils.PreviewStage
         android:layout_width="match_parent"
-        android:layout_height="@dimen/preview_stage_height_tall">
+        android:layout_height="wrap_content">
 
         <org.synkaeon.settings.fragments.themes.LiquidGlassPreviewView
             android:id="@+id/liquid_glass_preview"
             android:layout_width="match_parent"
-            android:layout_height="match_parent" />
+            android:layout_height="wrap_content" />
 
     </org.synkaeon.settings.utils.PreviewStage>
 </FrameLayout>

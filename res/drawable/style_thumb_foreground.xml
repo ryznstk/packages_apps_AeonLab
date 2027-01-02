@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<!-- The constant size keeps the check in the middle when it appears later. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:constantSize="true"
+    android:enterFadeDuration="200"
+    android:exitFadeDuration="200">
+    <item
+        android:drawable="@drawable/ic_style_thumb_check"
+        android:state_selected="true" />
+</selector>

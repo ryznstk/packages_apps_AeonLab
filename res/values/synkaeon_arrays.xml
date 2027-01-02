@@ -1027,9 +1027,10 @@
     <string-array name="charging_plug_animation_entries" translatable="false">
         <item>@string/default_value</item>
         <item>One UI capsule</item>
-        <item>HyperOS bubbles</item>
+        <item>Liquid bubbles</item>
         <item>OriginOS orb</item>
         <item>SuperCharge bolt</item>
+        <item>HyperOS rings</item>
     </string-array>
 
     <string-array name="charging_plug_animation_values" translatable="false">
@@ -1038,6 +1039,7 @@
         <item>2</item>
         <item>3</item>
         <item>4</item>
+        <item>5</item>
     </string-array>
 
     <!-- Charging Animation Color Mode Options -->
@@ -1131,22 +1133,6 @@
     </string-array>
 
     <!-- QS Panel style -->
-    <!-- QS panel style preview tile names -->
-    <string-array name="qs_style_preview_labels" translatable="false">
-        <item>Internet</item>
-        <item>Bluetooth</item>
-        <item>Flashlight</item>
-        <item>Do Not Disturb</item>
-        <item>Auto-rotate</item>
-        <item>Dark theme</item>
-        <item>Hotspot</item>
-        <item>Airplane mode</item>
-        <item>Data Saver</item>
-        <item>NFC</item>
-        <item>Sync</item>
-        <item>Scan QR code</item>
-    </string-array>
-
     <string-array name="qs_panel_style_entries" translatable="false">
         <item>@string/qs_panel_style_card</item>
         <item>@string/qs_panel_style_coloros</item>

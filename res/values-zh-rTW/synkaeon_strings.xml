@@ -748,8 +748,6 @@
     <!-- Quick settings -->
     <string name="quick_settings_interface_category">介面</string>
     <string name="qs_panel_style_title">快速設定面板樣式</string>
-    <string name="qs_style_preview_on">開啟</string>
-    <string name="qs_style_preview_off">關閉</string>
     <string name="qs_panel_style_card">卡片</string>
     <string name="qs_remix_style_title">Remix 樣式</string>
     <string name="quick_settings_layout_category_title">版面配置</string>

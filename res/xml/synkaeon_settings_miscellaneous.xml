@@ -47,6 +47,13 @@
             android:summary="@string/back_app_switcher_summary"
             android:fragment="org.synkaeon.settings.fragments.miscellaneous.BackAppSwitcherSettings" />
 
+        <!-- Default launcher and Quickstep recents provider -->
+        <org.synkaeon.settings.preferences.FeatureTilePreference
+            android:key="default_launcher_settings"
+            android:title="@string/default_launcher_title"
+            android:summary="@string/default_launcher_summary"
+            android:fragment="org.synkaeon.settings.fragments.miscellaneous.DefaultLauncherSettings" />
+
         <!-- Three fingers swipe action -->
         <org.synkaeon.settings.preferences.PickerListPreference
             android:key="three_fingers_swipe"

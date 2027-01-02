@@ -759,8 +759,6 @@
     <!-- Quick settings -->
     <string name="quick_settings_interface_category">Interface</string>
     <string name="qs_panel_style_title">Estilo do painel de Configurações rápidas</string>
-    <string name="qs_style_preview_on">Ativado</string>
-    <string name="qs_style_preview_off">Desativado</string>
     <string name="qs_panel_style_card">Cartão</string>
     <string name="qs_remix_style_title">Estilo Remix</string>
     <string name="quick_settings_layout_category_title">Layout</string>

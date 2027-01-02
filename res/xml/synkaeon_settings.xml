@@ -98,7 +98,17 @@
             settings:accentColor="@color/homepage_yellow_bg"
             settings:onAccentColor="@color/homepage_yellow_fg"
             settings:morphShape="cookie12"
-            settings:wide="true"
             android:fragment="org.synkaeon.settings.fragments.miscellaneous.Miscellaneous"/>
+
+        <!-- Backup and restore -->
+        <org.synkaeon.settings.preferences.CategoryCardPreference
+            android:key="backup_restore"
+            android:title="@string/backup_restore_title"
+            android:summary="@string/backup_restore_summary"
+            android:icon="@drawable/ic_settings_backup_restore"
+            settings:accentColor="@color/homepage_green_bg"
+            settings:onAccentColor="@color/homepage_green_fg"
+            settings:morphShape="pentagon"
+            android:fragment="org.synkaeon.settings.fragments.BackupRestoreFragment"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 </PreferenceScreen>

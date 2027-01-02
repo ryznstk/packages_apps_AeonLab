@@ -17,6 +17,7 @@ import com.android.settings.R
 import com.android.settingslib.widget.GroupSectionDividerMixin
 import com.android.settingslib.widget.theme.R as ThemeR
 import org.synkaeon.settings.utils.AeonLabStyle
+import org.synkaeon.settings.utils.WholeScreen
 import org.synkaeon.settings.widget.CategoryCardView
 import org.synkaeon.settings.widget.EntranceMotion
 import org.synkaeon.settings.widget.ImageVectorDrawable
@@ -44,6 +45,12 @@ abstract class CategoryAccentPreference(
         onAccent = a.getColor(R.styleable.CategoryAccentPreference_onAccentColor, 0)
         shape = a.getInt(R.styleable.CategoryAccentPreference_morphShape, 0)
         a.recycle()
+        // The pane is too narrow for the icons that show a tablet.
+        val wholeScreen = WholeScreen.wrap(context)
+        if (wholeScreen !== context) {
+            val iconRes = attrs?.getAttributeResourceValue(ANDROID_NS, "icon", 0) ?: 0
+            if (iconRes != 0) icon = wholeScreen.getDrawable(iconRes)
+        }
     }
 
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
@@ -68,6 +75,7 @@ abstract class CategoryAccentPreference(
 }
 
 private const val HEADER_SUFFIX = "_header"
+private const val ANDROID_NS = "http://schemas.android.com/apk/res/android"
 
 /** A category on the main page of Aeon Lab, as a large card. */
 class CategoryCardPreference(context: Context, attrs: AttributeSet?) :
@@ -95,6 +103,7 @@ class CategoryCardPreference(context: Context, attrs: AttributeSet?) :
         "notifications" -> R.drawable.ic_aeonlab_notifications
         "power_menu" -> R.drawable.ic_aeonlab_power_menu
         "miscellaneous" -> R.drawable.ic_aeonlab_miscellaneous
+        "backup_restore" -> R.drawable.ic_aeonlab_backup_restore
         else -> null
     }
 

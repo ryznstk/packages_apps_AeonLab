@@ -21,12 +21,12 @@
 
     <org.synkaeon.settings.preferences.PageHeroPreference
         android:key="qs_layout_hero"
-        android:title="@string/qs_layout_hero_title"
+        android:title="@string/qs_layout_hero_portrait"
         android:summary="@string/qs_layout_hero_summary"
         settings:searchable="false" />
 
     <!-- Columns (portrait) -->
-    <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
+    <org.synkaeon.settings.fragments.quicksettings.QsTileColumnsPreference
         android:key="qs_tiles_columns"
         android:title="@string/quick_settings_columns_portrait_title"
         android:max="6"
@@ -35,7 +35,7 @@
         android:defaultValue="4" />
 
     <!-- Columns (landscape) -->
-    <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
+    <org.synkaeon.settings.fragments.quicksettings.QsTileColumnsPreference
         android:key="qs_tiles_columns_landscape"
         android:title="@string/quick_settings_columns_landscape_title"
         android:max="6"

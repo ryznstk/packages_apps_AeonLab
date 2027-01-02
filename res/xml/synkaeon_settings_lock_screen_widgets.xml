@@ -64,7 +64,7 @@
             android:title="@string/lockscreen_widgets_transparency_title"
             android:summary="@string/lockscreen_widgets_transparency_summary"
             android:dependency="lockscreen_info_widgets_enabled"
-            android:defaultValue="100"
+            android:defaultValue="30"
             settings:interval="1"
             settings:units="%"
             android:max="100"

@@ -26,6 +26,7 @@ import com.android.settingslib.development.SystemPropPoker;
 import lineageos.preference.SelfRemovingListPreference;
 
 public class SystemPropertyListPreference extends SelfRemovingListPreference {
+    private boolean mLoading;
     private ComposeDialogHandle mPickerDialog;
     // The layout of the theme, used when the entries do not fit in the row.
     private int mDialogLayout;
@@ -43,6 +44,19 @@ public class SystemPropertyListPreference extends SelfRemovingListPreference {
     public SystemPropertyListPreference(Context context) {
         super(context);
         initLayout();
+    }
+
+    /** Shows the default of an absent setting without storing it. */
+    @Override
+    protected void onSetInitialValue(boolean restorePersistedValue, Object defaultValue) {
+        mLoading = true;
+        super.onSetInitialValue(restorePersistedValue, defaultValue);
+        mLoading = false;
+    }
+
+    @Override
+    protected boolean persistString(String value) {
+        return mLoading || super.persistString(value);
     }
 
     @Override

@@ -767,8 +767,6 @@
     <!-- Quick settings -->
     <string name="quick_settings_interface_category">Interfejs</string>
     <string name="qs_panel_style_title">Styl panelu szybkich ustawień</string>
-    <string name="qs_style_preview_on">Włącz</string>
-    <string name="qs_style_preview_off">Wyłącz</string>
     <string name="qs_panel_style_card">Karta</string>
     <string name="qs_remix_style_title">Styl remiksu</string>
     <string name="quick_settings_layout_category_title">Układ</string>

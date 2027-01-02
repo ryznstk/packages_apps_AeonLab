@@ -23,7 +23,6 @@ import android.os.Bundle;
 import android.os.Handler;
 import android.os.UserHandle;
 import android.provider.Settings;
-import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.TextView;
@@ -371,8 +370,7 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
         @NonNull
         @Override
         public Object instantiateItem(@NonNull ViewGroup container, int position) {
-            LayoutInflater inflater = LayoutInflater.from(getActivity());
-            View layout = inflater.inflate(CLOCKS.get(position).getLayout(), container, false);
+            View layout = new LockScreenClockView(container.getContext(), CLOCKS.get(position));
             container.addView(layout);
             return layout;
         }

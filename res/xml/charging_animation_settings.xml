@@ -33,7 +33,7 @@
         android:summary="%s"
         android:entries="@array/charging_animation_style_entries"
         android:entryValues="@array/charging_animation_style_values"
-        android:defaultValue="3"
+        android:defaultValue="0"
         android:dependency="charging_animation_enabled" />
 
     <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference

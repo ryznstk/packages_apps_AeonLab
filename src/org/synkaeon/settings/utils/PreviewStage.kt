@@ -11,6 +11,7 @@ import android.util.AttributeSet
 import android.view.View
 import android.view.ViewGroup
 import android.view.ViewOutlineProvider
+import android.view.WindowManager
 import android.widget.FrameLayout
 import android.widget.ImageView
 import com.android.settings.R
@@ -58,8 +59,20 @@ class PreviewStage @JvmOverloads constructor(
         }
     }
 
-    private companion object {
-        const val BACKDROP_NONE = 0
-        const val BACKDROP_WALLPAPER = 1
+    companion object {
+        private const val BACKDROP_NONE = 0
+        private const val BACKDROP_WALLPAPER = 1
+
+        /**
+         * Whether to pin a stage above options that have small previews of their own. In landscape
+         * it leaves too little room for them. The window can be one pane of two, so it is the
+         * display that counts.
+         */
+        @JvmStatic
+        fun hasRoomAboveThumbs(context: Context): Boolean {
+            val display = context.getSystemService(WindowManager::class.java)!!
+                .maximumWindowMetrics.bounds
+            return display.height() >= display.width()
+        }
     }
 }

@@ -16,6 +16,7 @@ import lineageos.preference.LineageSecureSettingListPreference;
  * instead of the stock list dialog.
  */
 public class LineageSecureSettingPickerListPreference extends LineageSecureSettingListPreference {
+    private boolean mLoading;
     private ComposeDialogHandle mPickerDialog;
     // The layout of the theme, used when the entries do not fit in the row.
     private int mDialogLayout;
@@ -56,6 +57,19 @@ public class LineageSecureSettingPickerListPreference extends LineageSecureSetti
     public void onBindViewHolder(PreferenceViewHolder holder) {
         super.onBindViewHolder(holder);
         ListPreferenceChoices.bindListRow(this, holder);
+    }
+
+    /** Shows the default of an absent setting without storing it. */
+    @Override
+    protected void onSetInitialValue(boolean restorePersistedValue, Object defaultValue) {
+        mLoading = true;
+        super.onSetInitialValue(restorePersistedValue, defaultValue);
+        mLoading = false;
+    }
+
+    @Override
+    protected boolean persistString(String value) {
+        return mLoading || super.persistString(value);
     }
 
     @Override

@@ -23,6 +23,7 @@ import android.widget.FrameLayout
 import com.android.internal.graphics.EdgeLightRenderer
 import com.android.settings.R
 import com.android.settingslib.Utils
+import org.synkaeon.settings.utils.WholeScreen
 
 class EdgeLightPreviewView @JvmOverloads constructor(
     context: Context,
@@ -55,6 +56,9 @@ class EdgeLightPreviewView @JvmOverloads constructor(
     private var effect = "none"
     private var rainbow = false
     private var color = Color.WHITE
+    // The tablet lies on its side, whichever way the real one is held.
+    private val tabletWidth =
+        if (WholeScreen.isLarge(context)) WholeScreen.longSide(context) else null
     private val cornerRadii = FloatArray(8) {
         (resources.getDimension(R.dimen.phone_preview_shell_corner_radius) -
             resources.getDimension(R.dimen.phone_preview_shell_content_inset)).coerceAtLeast(0f)
@@ -157,7 +161,8 @@ class EdgeLightPreviewView @JvmOverloads constructor(
 
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
-        val scale = width.toFloat() / resources.displayMetrics.widthPixels.coerceAtLeast(1)
+        val screenWidth = tabletWidth ?: resources.displayMetrics.widthPixels
+        val scale = width.toFloat() / screenWidth.coerceAtLeast(1)
         renderer.configure(
             style, effect, strokeWidth * resources.displayMetrics.density * scale,
             length, size, density, direction, spread, intensity,

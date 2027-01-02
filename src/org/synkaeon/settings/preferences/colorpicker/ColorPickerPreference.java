@@ -85,8 +85,7 @@ public class ColorPickerPreference extends Preference {
             // no android:defaultValue: fall back to the value resolved in init()
             defaultValue = mDefaultValue;
         }
-        mCurrentValue = getPersistedInt((Integer) defaultValue);
-        onColorChanged(mCurrentValue);
+        setColor(getPersistedInt((Integer) defaultValue));
     }
 
     private void init(Context context, AttributeSet attrs) {

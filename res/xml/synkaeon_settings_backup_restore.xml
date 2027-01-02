@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
+    android:title="@string/backup_restore_title">
+
+    <org.synkaeon.settings.preferences.CategoryHeaderPreference
+        android:key="backup_restore_header"
+        android:title="@string/backup_restore_summary"
+        android:icon="@drawable/ic_settings_backup_restore"
+        settings:accentColor="@color/homepage_green_bg"
+        settings:onAccentColor="@color/homepage_green_fg"
+        settings:morphShape="pentagon"
+        settings:searchable="false" />
+
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
+        android:key="backup_restore_actions_category"
+        android:title="@string/backup_restore_title">
+
+        <Preference
+            android:key="backup_settings"
+            android:title="@string/backup_settings_title"
+            android:summary="@string/backup_settings_summary" />
+
+        <Preference
+            android:key="restore_settings"
+            android:title="@string/restore_settings_title"
+            android:summary="@string/restore_settings_summary" />
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
+        android:key="backup_restore_options_category"
+        android:title="@string/backup_restore_options_category">
+
+        <SwitchPreferenceCompat
+            android:key="include_spoofing"
+            android:title="@string/backup_include_spoofing_title"
+            android:summary="@string/backup_include_spoofing_summary"
+            android:defaultValue="false" />
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="backup_restore_footer"
+        android:title="@string/backup_restore_footer"
+        android:selectable="false"
+        settings:searchable="false" />
+</PreferenceScreen>

@@ -7,6 +7,8 @@
 package org.synkaeon.settings.fragments.quicksettings;
 
 import android.content.Context;
+import android.content.pm.PackageManager.NameNotFoundException;
+import android.content.res.Configuration;
 import android.graphics.BlurMaskFilter;
 import android.graphics.Canvas;
 import android.graphics.Color;
@@ -20,7 +22,10 @@ import android.graphics.RadialGradient;
 import android.graphics.RectF;
 import android.graphics.Shader;
 import android.graphics.Typeface;
+import android.graphics.drawable.AnimatedVectorDrawable;
 import android.graphics.drawable.Drawable;
+import android.os.UserHandle;
+import android.provider.Settings;
 import android.text.TextPaint;
 import android.text.TextUtils;
 import android.util.AttributeSet;
@@ -29,11 +34,14 @@ import android.view.ViewOutlineProvider;
 
 import com.android.settings.R;
 
+import java.util.Arrays;
+
 /**
  * A Quick settings mock in one of the SystemUI QS panel styles, the values of
- * Settings.System.QS_PANEL_STYLE. Sizes are SystemUI dp on a 340 wide panel, scaled to the
- * view. Mini mode drops the text for thumbnails. The drawing follows the tile code in
- * SystemUI's Tile.kt and the Nothing palette in NothingQsColors.kt, keep them in step.
+ * Settings.System.QS_PANEL_STYLE. Sizes are SystemUI dp, scaled to the view. Mini mode drops
+ * the text for thumbnails. The icons and names of the tiles are those of SystemUI. The drawing
+ * follows the looks in ModularQsTheme.kt and the tile code in RemixTile.kt there, keep them in
+ * step.
  *
  * Based on Remixer's QsStylePreviewView.
  */
@@ -69,47 +77,80 @@ public class QsStylePreviewView extends View {
     public static final int NOTHING_COLORS_FLAT = 1;
     public static final int NOTHING_COLORS_TRANSLUCENT = 2;
 
-    private static final float WIDTH = 340f;
+    // The width of the tiles in the Card and Remix panels, and what the slider leaves for the
+    // button beside it.
+    private static final float WIDTH = 380f;
+    private static final float SLIDER_WIDTH = WIDTH - 62f;
+    // The width of the panels of the other styles, with the space at their sides.
+    private static final float PANEL_WIDTH = 412f;
+    // How much of a panel there is to see, as its height by its width.
+    private static final float PANEL_ASPECT = 1.1f;
+    private static final float TILES_ASPECT = 1f;
     // The tiles fade out over this much dp at the bottom instead of being cut off.
     private static final float FADE = 36f;
-    private static final int[] ICONS = {
-        R.drawable.qs_style_preview_wifi, R.drawable.qs_style_preview_bluetooth,
-        R.drawable.qs_style_preview_flashlight, R.drawable.qs_style_preview_dnd,
-        R.drawable.qs_style_preview_rotate, R.drawable.qs_style_preview_dark,
-        R.drawable.qs_style_preview_hotspot, R.drawable.qs_style_preview_airplane,
-        R.drawable.qs_style_preview_data_saver, R.drawable.qs_style_preview_nfc,
-        R.drawable.qs_style_preview_sync, R.drawable.qs_style_preview_qr,
+
+    private static final String SYSTEMUI = "com.android.systemui";
+    // The tiles, by their icons and names in SystemUI, then the icons of other controls.
+    private static final int WIFI = 0;
+    private static final int BLUETOOTH = 1;
+    private static final int MODES = 2;
+    private static final int CAST = 3;
+    private static final int AIRPLANE = 4;
+    private static final int ROTATE = 5;
+    private static final int FLASHLIGHT = 6;
+    private static final int BATTERY = 7;
+    private static final int ALARM = 8;
+    private static final int RECORD = 9;
+    private static final int HOTSPOT = 10;
+    private static final int DARK = 11;
+    private static final int BRIGHTNESS = 12;
+    private static final int VOLUME = 13;
+    private static final int COLOROS_BRIGHTNESS = 14;
+    private static final int COLOROS_VOLUME = 15;
+    private static final int RING = 16;
+    private static final int VIBRATE = 17;
+    private static final int SILENT = 18;
+    private static final int NOTE = 19;
+    private static final String[] ICONS = {
+        null, "qs_bluetooth_icon_on", "qs_dnd_icon_off", "ic_cast", "qs_airplane_icon_off",
+        "qs_auto_rotate_icon_on", "qs_flashlight_icon_off", "qs_battery_saver_icon_off",
+        "ic_alarm", "qs_screen_record_icon_off", "qs_hotspot_icon_off",
+        "qs_light_dark_theme_icon_off", "ic_qs_brightness_auto_on", "ic_volume_media",
+        "ic_coloros_brightness", "ic_coloros_volume", "ic_speaker_on",
+        "ic_volume_ringer_vibrate", "ic_speaker_mute", "ic_music_note",
     };
+    private static final String[] LABELS = {
+        "quick_settings_wifi_label", "quick_settings_bluetooth_label",
+        "quick_settings_modes_label", "quick_settings_cast_title", "airplane_mode",
+        "quick_settings_rotation_unlocked_label", "quick_settings_flashlight_label",
+        "battery_detail_switch_title", "status_bar_alarm", "quick_settings_screen_record_label",
+        "quick_settings_hotspot_label", "quick_settings_ui_mode_night_label",
+    };
+    private static final int TILES = LABELS.length;
     private static final boolean[] ON = {
-        true, true, false, false, true, true, false, false, false, true, true, false,
+        true, true, false, false, false, true, false, false, false, false, false, false,
     };
-    // Internet and Bluetooth are the wide tiles of the Card and ColorOS styles.
-    private static final int WIDE = 2;
+    // These are the wide tiles of the Card style and of most Remix looks.
+    private static final int WIDE = 4;
 
     private static final Typeface MEDIUM = Typeface.create("sans-serif-medium", Typeface.NORMAL);
     private static final int SURFACE = 0x1AFFFFFF;
     private static final int ON_SURFACE = 0xFFEDEEF0;
     private static final int MUTED = 0xFFB4B8BE;
-    private static final int SOFT_SURFACE = 0xFF1C1716;
     private static final int ORIGIN_ON = 0xF2FFFFFF;
     private static final int ORIGIN_VEIL = 0x40EBEBEB;
     // Lobes an on tile grows in Shapes, and how deep, as SystemUI picks them.
     private static final int[] LOBES = {8, 4, 6, 12, 5};
     private static final float[] DEPTHS = {.07f, .13f, .09f, .045f, .1f};
 
-    // Nothing OS 5.0 dark palette, nothing_os_* in SystemUI, and the classic dark grey one,
-    // nothing_qs_*.
-    private static final int NOTHING_PANEL = 0xFF0D0D0D;
-    private static final int NOTHING_OS_SURFACE = 0xFF1B1B1B;
-    private static final int NOTHING_OS_ACTIVE = 0xFFE1E1E1;
-    private static final int NOTHING_OS_CIRCLE = 0xFF303030;
-    private static final int NOTHING_OS_SLIDER_FILL = 0xFFE2E2E2;
-    private static final int NOTHING_OS_SLIDER_INK = 0xFF1A1A1A;
-    private static final int NOTHING_QS_SURFACE = 0xFF262626;
-    private static final int NOTHING_QS_ACTIVE = 0xFFFFFFFF;
-    private static final int NOTHING_QS_CIRCLE = 0xFF383838;
-    private static final int NOTHING_QS_SLIDER_INK = 0xFF1E1E1E;
-    private static final int NOTHING_DIVIDER_ON_ACTIVE = 0x33000000;
+    private static final int SHADE_PLAIN = 0;
+    private static final int SHADE_GLASS = 1;
+    private static final int SHADE_GLASS_COLOROS = 2;
+    private static final int SHADE_COLOROS = 3;
+    private static final int COLOROS_BLUE = 0xFF0068FF;
+    private static final int COLOROS_RED = 0xFFDB382C;
+    private static final int HARMONY_BLUE = 0xFF0A59F7;
+    private static final int DARK_INK = 0xFF1A1A1A;
 
     private final Paint mPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint mGlow = new Paint(Paint.ANTI_ALIAS_FLAG);
@@ -118,15 +159,19 @@ public class QsStylePreviewView extends View {
     private final RectF mRect = new RectF();
     private final Path mPath = new Path();
     private final Drawable[] mIcons = new Drawable[ICONS.length];
-    private final String[] mLabels;
-    private final String mOn;
-    private final String mOff;
+    private final boolean[] mIconsLoaded = new boolean[ICONS.length];
+    private final String[] mLabels = new String[TILES];
+    private final Context mSystemUi;
     private final int mPrimary;
     private final int mOnPrimary;
     private final int mAccent500;
     private final int mAccent600;
     private final int mAccent700;
     private final int mAccent900;
+    private final int mSoftSurface;
+    private final int mSoftLight;
+    private final int mShadeLight;
+    private final int mShadeDark;
     // The bright accent the newer Remix looks fill with, and the ink on it.
     private final int mVivid;
     private final int mVividInk;
@@ -138,6 +183,20 @@ public class QsStylePreviewView extends View {
     private int mRemixLook = LOOK_STOCK;
     private boolean mMini;
     private float mScale;
+
+    // The colors of a panel that is not Card or Remix, set by setPanelColors().
+    private int mSurface;
+    private int mRim;
+    private int mActive;
+    private int mInk;
+    private int mInkOff;
+    private int mInkOnActive;
+    private boolean mColorOSAccents;
+    private boolean mWhiteCircles;
+    private int mChip;
+    private int mTrack;
+    private int mFill;
+    private int mFillInk;
 
     public QsStylePreviewView(Context context) {
         this(context, null);
@@ -156,13 +215,17 @@ public class QsStylePreviewView extends View {
         mAccent900 = context.getColor(android.R.color.system_accent1_900);
         mVivid = context.getColor(android.R.color.system_primary_dark);
         mVividInk = context.getColor(android.R.color.system_on_primary_dark);
-        mLabels = getResources().getStringArray(R.array.qs_style_preview_labels);
-        mOn = getResources().getString(R.string.qs_style_preview_on);
-        mOff = getResources().getString(R.string.qs_style_preview_off);
-        for (int i = 0; i < ICONS.length; i++) {
-            final Drawable icon = context.getDrawable(ICONS[i]);
-            mIcons[i] = icon != null ? icon.mutate() : null;
+        mSoftSurface = context.getColor(android.R.color.system_neutral1_900);
+        mSoftLight = context.getColor(android.R.color.system_neutral1_800);
+        mShadeLight = context.getColor(android.R.color.system_accent2_200);
+        mShadeDark = context.getColor(android.R.color.system_accent2_800);
+        Context systemUi = null;
+        try {
+            systemUi = context.createPackageContext(SYSTEMUI, 0);
+        } catch (NameNotFoundException e) {
+            // The tiles go without icons and names.
         }
+        mSystemUi = systemUi;
         // The thumbnails round themselves; the full preview is clipped by its PreviewStage.
         setOutlineProvider(new ViewOutlineProvider() {
             @Override
@@ -176,6 +239,8 @@ public class QsStylePreviewView extends View {
     public void setStyle(int style) {
         if (mStyle != style) {
             mStyle = style;
+            // Some styles have icons of their own.
+            Arrays.fill(mIconsLoaded, false);
             invalidate();
         }
     }
@@ -214,14 +279,23 @@ public class QsStylePreviewView extends View {
         drawBackdrop(canvas, w, h);
 
         final float pad = (mMini ? 6 : 14) * mDensity;
-        mScale = (w - pad * 2) / WIDTH;
+        final boolean isPanel = mStyle != CARD && mStyle != REMIX;
+        final float side = isPanel ? panelSide() : 0;
+        // The thumbnails fill their width instead.
+        final float room = mMini ? w - pad * 2 : Math.min(w - pad * 2,
+                (h - pad) / (isPanel ? PANEL_ASPECT : TILES_ASPECT));
+        mScale = room / (isPanel ? PANEL_WIDTH - side * 2 : WIDTH);
         if (!mMini) {
             canvas.saveLayer(0, 0, w, h, null);
         }
         canvas.save();
-        canvas.translate(pad, pad);
-        final float top = drawSlider(canvas) + 12;
-        drawTiles(canvas, top, (h - pad) / mScale);
+        canvas.translate((w - room) / 2 - d(side), pad);
+        if (isPanel) {
+            drawPanel(canvas);
+        } else {
+            final float top = drawRemixSlider(canvas) + 14;
+            drawRemixTiles(canvas, top, (h - pad) / mScale);
+        }
         canvas.restore();
         if (!mMini) {
             // Tiles fade out at the bottom instead of being cut off.
@@ -245,600 +319,565 @@ public class QsStylePreviewView extends View {
         }
     }
 
-    /** What is behind the panel: a wallpaper under the glass and the translucent panels. */
+    /** The look of the tiles of Card, which is the one that Remix starts from, or of Remix. */
+    private int look() {
+        return mStyle == REMIX ? mRemixLook : LOOK_STOCK;
+    }
+
+    private boolean isNight() {
+        return (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
+                == Configuration.UI_MODE_NIGHT_YES;
+    }
+
+    /** What is behind the panel of ColorOS: its own shade if that is on, or the one in use. */
+    private int colorOSShade() {
+        if (secure("cos_shade", secure("cos_experience", 0)) == 1) return SHADE_COLOROS;
+        if (secure("liquid_glass", 0) == 0) return SHADE_PLAIN;
+        return secure("liquid_glass_style", 0) == 1 ? SHADE_GLASS_COLOROS : SHADE_GLASS;
+    }
+
+    /** The panel of ColorOS is light in the light theme only without the glass of ColorOS. */
+    private boolean isColorOSLight() {
+        final int shade = colorOSShade();
+        return !isNight() && (shade == SHADE_PLAIN || shade == SHADE_GLASS);
+    }
+
+    private int colorOSScrim() {
+        final boolean night = isNight();
+        switch (colorOSShade()) {
+            case SHADE_COLOROS: return night ? 0xA2000000 : 0x8A000000;
+            case SHADE_GLASS_COLOROS: return 0xD9000000;
+            case SHADE_GLASS: return night ? 0x96000000 : 0xAFF5F6F9;
+            default: return alpha(night ? mShadeDark : mShadeLight, night ? .83f : .87f);
+        }
+    }
+
+    private int secure(String key, int def) {
+        return Settings.Secure.getIntForUser(getContext().getContentResolver(), key, def,
+                UserHandle.USER_CURRENT);
+    }
+
+    /** What is behind the panel: the wallpaper under its scrim, or the color of the panel. */
     private void drawBackdrop(Canvas canvas, int w, int h) {
         mPaint.setStyle(Paint.Style.FILL);
         mPaint.setShader(null);
-        final boolean wallpaper = mStyle == COLOROS || mStyle == MYUI || mStyle == HARMONY
-                || mStyle == ONEUI
-                || (mStyle == NOTHING && mNothingColors == NOTHING_COLORS_TRANSLUCENT);
-        if (wallpaper) {
-            mPaint.setShader(new LinearGradient(0, 0, w * .4f, h, 0xFF3B2440, 0xFF101527,
-                    Shader.TileMode.CLAMP));
-            canvas.drawRect(0, 0, w, h, mPaint);
-            mPaint.setShader(new RadialGradient(w * .25f, h * .15f, Math.max(w, h) * .8f,
-                    alpha(mAccent500, .75f), Color.TRANSPARENT, Shader.TileMode.CLAMP));
-            canvas.drawRect(0, 0, w, h, mPaint);
-            mPaint.setShader(new RadialGradient(w * .85f, h * .9f, Math.max(w, h) * .7f,
-                    0xCC2E5BD8, Color.TRANSPARENT, Shader.TileMode.CLAMP));
-            canvas.drawRect(0, 0, w, h, mPaint);
-            mPaint.setShader(null);
+        mPaint.setColor(Color.BLACK);
+        if (mStyle == NOTHING && mNothingColors == NOTHING_COLORS_FLAT) {
+            canvas.drawColor(isNight() ? 0xFF0D0D0D : 0xFFE2E2E2);
+            return;
         }
-        if (mStyle == NOTHING) {
-            mPaint.setColor(mNothingColors == NOTHING_COLORS_TRANSLUCENT
-                    ? alpha(NOTHING_PANEL, .7f) : NOTHING_PANEL);
-            canvas.drawRect(0, 0, w, h, mPaint);
-        } else if (mStyle == COLOROS || mStyle == MYUI || mStyle == HARMONY
-                || mStyle == ONEUI) {
-            mPaint.setColor(0x33000000);
-            canvas.drawRect(0, 0, w, h, mPaint);
-        } else if (mStyle == REMIX && mRemixLook == LOOK_SOFT) {
+        if (mStyle == CARD || mStyle == REMIX) {
             // Soft stays flat; its tiles need the panel's own color around them.
-            mPaint.setColor(SOFT_SURFACE);
-            canvas.drawRect(0, 0, w, h, mPaint);
-        } else {
-            mPaint.setColor(0xFF0A0B0D);
-            canvas.drawRect(0, 0, w, h, mPaint);
-            mPaint.setShader(new RadialGradient(w * .2f, h * .08f, Math.max(w, h) * .7f,
-                    alpha(mAccent500, .4f), Color.TRANSPARENT, Shader.TileMode.CLAMP));
-            canvas.drawRect(0, 0, w, h, mPaint);
-            mPaint.setShader(null);
+            canvas.drawColor(look() == LOOK_SOFT ? mSoftSurface : 0xFF0A0B0D);
+            if (look() != LOOK_SOFT) {
+                mPaint.setShader(new RadialGradient(w * .2f, h * .08f, Math.max(w, h) * .7f,
+                        alpha(mAccent500, .4f), Color.TRANSPARENT, Shader.TileMode.CLAMP));
+                canvas.drawRect(0, 0, w, h, mPaint);
+                mPaint.setShader(null);
+            }
+            return;
+        }
+        // Light enough for ColorOS to tell its glass from the panels that cover the wallpaper.
+        final boolean isColorOS = mStyle == COLOROS;
+        mPaint.setShader(new LinearGradient(0, 0, w * .4f, h, isColorOS ? 0xFFD9A9C4 : 0xFF3B2440,
+                isColorOS ? 0xFF8FA6E8 : 0xFF101527, Shader.TileMode.CLAMP));
+        canvas.drawRect(0, 0, w, h, mPaint);
+        mPaint.setShader(new RadialGradient(w * .25f, h * .15f, Math.max(w, h) * .8f,
+                alpha(mAccent500, .75f), Color.TRANSPARENT, Shader.TileMode.CLAMP));
+        canvas.drawRect(0, 0, w, h, mPaint);
+        mPaint.setShader(new RadialGradient(w * .85f, h * .9f, Math.max(w, h) * .7f,
+                0xCC2E5BD8, Color.TRANSPARENT, Shader.TileMode.CLAMP));
+        canvas.drawRect(0, 0, w, h, mPaint);
+        mPaint.setShader(null);
+        canvas.drawColor(isColorOS ? colorOSScrim() : 0x66000000);
+    }
+
+    /** The space beside the tiles of a panel, which its picture leaves out as the header above. */
+    private float panelSide() {
+        switch (mStyle) {
+            case COLOROS: return 24.7f;
+            case NOTHING: return 32;
+            case MYUI: return 20.6f;
+            case HARMONY: return 18.5f;
+            default: return 16.5f;
         }
     }
 
-    /** Draws the brightness slider and returns its height in dp. */
-    private float drawSlider(Canvas canvas) {
+    private void drawPanel(Canvas canvas) {
+        setPanelColors();
         switch (mStyle) {
-            case REMIX:
-                return drawRemixSlider(canvas);
-            case MYUI:
-            case HARMONY:
-            case ONEUI:
-            case AXION:
-                // The sliders are part of the panel itself.
-                return 0;
             case COLOROS:
-                pill(canvas, 0, 0, WIDTH, 40, 20, 0x26FFFFFF, 0x66FFFFFF);
-                outline(canvas, 0, 0, WIDTH, 40, 20, 0x40FFFFFF);
-                sun(canvas, 22, 20, Color.WHITE);
-                return 40;
-            case NOTHING:
-                pill(canvas, 0, 0, WIDTH, 52, 26, nothingSliderTrack(), nothingSliderFill());
-                sun(canvas, 26, 26, nothingSliderInk());
-                return 52;
-            default:
-                pill(canvas, 0, 0, WIDTH, 44, 22, SURFACE, mPrimary);
-                sun(canvas, 22, 22, mOnPrimary);
-                return 44;
-        }
-    }
-
-    private void drawTiles(Canvas canvas, float top, float bottom) {
-        switch (mStyle) {
-            case REMIX:
-                drawRemixTiles(canvas, top, bottom);
-                break;
-            case COLOROS:
-                drawColorOS(canvas, top, bottom);
-                break;
-            case MYUI:
-                drawMyUi(canvas, top, bottom);
-                break;
-            case HARMONY:
-                drawHarmony(canvas, top, bottom);
-                break;
-            case ONEUI:
-                drawOneUi(canvas, top, bottom);
+                drawColorOS(canvas);
                 break;
             case AXION:
-                drawAxion(canvas, top, bottom);
+                drawAxion(canvas);
                 break;
             case NOTHING:
-                drawNothing(canvas, top, bottom);
+                drawNothing(canvas);
+                break;
+            case MYUI:
+                drawMyUi(canvas);
+                break;
+            case HARMONY:
+                drawHarmony(canvas);
                 break;
             default:
-                drawCard(canvas, top, bottom);
+                drawOneUi(canvas);
                 break;
         }
     }
 
-    // Axion: two wide dynamic-accent pills on top, a 2x2 media card beside two vertical
-    // M3 expressive sliders, then round icon tiles below.
-    private void drawAxion(Canvas canvas, float top, float bottom) {
-        final float gap = 12;
-        final float col = (WIDTH - gap * 3) / 4;
-        final float half = col * 2 + gap;
-        final float pillHeight = 64;
-        float y = top;
+    // Axion: two wide pills on top, a 2x2 media card beside two vertical sliders,
+    // then round icon tiles below.
+    private void drawAxion(Canvas canvas) {
+        final float side = panelSide();
+        final float cell = 77.9f;
+        final float step = cell + 17;
+        final float wide = cell + step;
+        final float right = side + step * 2;
 
-        // Top row: Wi-Fi & Bluetooth pills.
-        for (int i = 0; i < 2; i++) {
-            final float x = i * (half + gap);
-            mRect.set(d(x), d(y), d(x + half), d(y + pillHeight));
-            fill(canvas, i == 0 ? mPrimary : SURFACE, pillHeight / 2);
-            icon(canvas, i, x + 28, y + pillHeight / 2, 20, i == 0 ? mOnPrimary : ON_SURFACE);
-            label(canvas, mLabels[i], x + 52, y + pillHeight / 2 + 4, half - 64, 12,
-                    true, i == 0 ? mOnPrimary : ON_SURFACE, false);
-        }
-        y += pillHeight + gap;
+        wideTile(canvas, WIFI, side, 0, wide, cell, 53, 30);
+        wideTile(canvas, BLUETOOTH, right, 0, wide, cell, 53, 30);
 
-        // Middle 2x2 row: Media card on the left, two vertical sliders on the right.
-        final float blockHeight = col * 2 + gap;
-        mRect.set(d(0), d(y), d(half), d(y + blockHeight));
-        fill(canvas, SURFACE, 24);
-        mRect.set(d(14), d(y + 14), d(48), d(y + 48));
-        fill(canvas, alpha(mPrimary, .85f), 10);
-        mRect.set(d(14), d(y + 64), d(half - 34), d(y + 72));
-        fill(canvas, ON_SURFACE, 4);
-        mRect.set(d(14), d(y + 80), d(half - 64), d(y + 86));
-        fill(canvas, MUTED, 3);
-        for (int k = 0; k < 3; k++) {
-            mPaint.setColor(k == 1 ? mPrimary : alpha(ON_SURFACE, .65f));
-            canvas.drawCircle(d(28 + k * (half - 56) / 2), d(y + blockHeight - 22),
-                    d(k == 1 ? 10 : 7), mPaint);
-        }
-        for (int s = 0; s < 2; s++) {
-            final float sx = half + gap + s * (col + gap);
-            mRect.set(d(sx), d(y), d(sx + col), d(y + blockHeight));
-            fill(canvas, SURFACE, 22);
-            final float fillRatio = s == 0 ? 0.68f : 0.52f;
-            final float fillTop = y + blockHeight * (1f - fillRatio);
-            mRect.set(d(sx), d(fillTop), d(sx + col), d(y + blockHeight));
-            fill(canvas, mPrimary, 22);
-            if (s == 0) {
-                sun(canvas, sx + col / 2, y + blockHeight - 22, mOnPrimary);
-            }
-        }
-        y += blockHeight + gap;
+        float y = step;
+        mediaCard(canvas, side, y, wide, 28);
+        slider(canvas, BRIGHTNESS, right, y, cell, wide, .70f, mFillInk);
+        slider(canvas, VOLUME, right + step, y, cell, wide, .55f, mFillInk);
 
-        // Bottom rows: circular icon tiles.
-        for (int i = WIDE; i < ICONS.length; i++) {
-            final int c = (i - WIDE) % 4;
-            final int r = (i - WIDE) / 4;
-            final float ty = y + r * (col + gap);
-            if (ty >= bottom) {
-                return;
-            }
-            final float tx = c * (col + gap);
-            final boolean on = ON[i];
-            mRect.set(d(tx), d(ty), d(tx + col), d(ty + col));
-            fill(canvas, on ? mPrimary : SURFACE, col / 2);
-            icon(canvas, i, tx + col / 2, ty + col / 2, 20, on ? mOnPrimary : ON_SURFACE);
+        y += step * 2;
+        for (int k = 0; k < 8; k++) {
+            final int i = MODES + k;
+            final float x = side + (k % 4) * step;
+            final float cy = y + (k / 4) * step;
+            roundTile(canvas, i, x + cell / 2, cy + cell / 2, cell / 2, 32);
         }
     }
 
-    // Card: the wide Internet and Bluetooth tiles, then icon tiles that are rounded squares
-    // when on and pills when off.
-    private void drawCard(Canvas canvas, float top, float bottom) {
-        final float gap = 8;
-        final float height = 64;
-        final float colWidth = (WIDTH - gap * 3) / 4;
-        float y = top;
-        int col = 0;
-        for (int i = 0; i < ICONS.length; i++) {
-            final int span = i < WIDE ? 2 : 1;
-            if (col + span > 4) {
-                col = 0;
-                y += height + gap;
-            }
-            if (y >= bottom) {
-                return;
-            }
-            final float x = col * (colWidth + gap);
-            final float w = span * colWidth + (span - 1) * gap;
-            final boolean on = ON[i];
-            mRect.set(d(x), d(y), d(x + w), d(y + height));
-            fill(canvas, on ? mPrimary : SURFACE, on ? 24 : height / 2);
-            final int ink = on ? mOnPrimary : ON_SURFACE;
-            if (span == 1) {
-                icon(canvas, i, x + w / 2, y + height / 2, 24, ink);
-            } else {
-                wide(canvas, i, x, y, w, height, 52, on ? alpha(mOnPrimary, .14f) : 0x1FFFFFFF,
-                        ink, on ? alpha(mOnPrimary, .8f) : MUTED);
-            }
-            col += span;
+    private void setPanelColors() {
+        final boolean night = isNight();
+        mSurface = 0x29FFFFFF;
+        mRim = 0x4DFFFFFF;
+        mActive = Color.WHITE;
+        mInk = ON_SURFACE;
+        mInkOnActive = DARK_INK;
+        mChip = 0x26FFFFFF;
+        mTrack = 0x29FFFFFF;
+        mFill = 0xF2FFFFFF;
+        mFillInk = DARK_INK;
+        switch (mStyle) {
+            case COLOROS:
+                final int shade = colorOSShade();
+                final boolean light = isColorOSLight();
+                // What is on has a color of its own in Dual Shade, on a white circle if dark.
+                mColorOSAccents = secure(Settings.Secure.DUAL_SHADE, 1) != 0;
+                mWhiteCircles = mColorOSAccents && !light;
+                mActive = mWhiteCircles ? Color.WHITE : COLOROS_BLUE;
+                mInkOnActive = mWhiteCircles ? COLOROS_BLUE : Color.WHITE;
+                if (light) {
+                    mSurface = 0x8CFFFFFF;
+                    mRim = 0x80FFFFFF;
+                    mInk = DARK_INK;
+                    mChip = 0x1A000000;
+                    mTrack = 0x59FFFFFF;
+                    if (shade == SHADE_GLASS) mRim = 0x40000000;
+                } else if (shade == SHADE_GLASS_COLOROS) {
+                    mSurface = 0x0AFFFFFF;
+                    mRim = 0x1FFFFFFF;
+                    mTrack = mSurface;
+                } else if (shade == SHADE_GLASS) {
+                    mSurface = 0xAB555555;
+                    mTrack = mSurface;
+                } else if (shade == SHADE_COLOROS) {
+                    mSurface = 0x1AFFFFFF;
+                    mTrack = mSurface;
+                } else {
+                    mRim = 0x33FFFFFF;
+                }
+                break;
+            case NOTHING:
+                setNothingColors(night);
+                break;
+            case MYUI:
+                mInkOnActive = mAccent600;
+                mFillInk = mAccent600;
+                break;
+            case HARMONY:
+                mActive = HARMONY_BLUE;
+                mInkOnActive = Color.WHITE;
+                mFill = HARMONY_BLUE;
+                mFillInk = Color.WHITE;
+                break;
+            default:
+                mChip = 0x40000000;
+                break;
+        }
+        mInkOff = mStyle == ONEUI ? alpha(mInk, .6f) : mInk;
+    }
+
+    /** The palettes of NothingQsColors.kt. */
+    private void setNothingColors(boolean night) {
+        mRim = Color.TRANSPARENT;
+        if (mNothingColors == NOTHING_COLORS_CLASSIC) {
+            mSurface = 0xFF262626;
+            mChip = 0xFF383838;
+            mTrack = 0xFF262626;
+            mFill = 0xFFE2E2E2;
+            mFillInk = 0xFF1E1E1E;
+            return;
+        }
+        mSurface = night ? 0xFF1B1B1B : 0xFFD1D1D1;
+        mActive = night ? 0xFFE1E1E1 : Color.WHITE;
+        mInk = night ? Color.WHITE : DARK_INK;
+        mChip = night ? 0xFF303030 : 0xFFE2E2E2;
+        mTrack = night ? 0xFF1B1B1B : 0xFFF1F1F1;
+        mFill = night ? 0xFFE2E2E2 : Color.WHITE;
+        if (mNothingColors == NOTHING_COLORS_TRANSLUCENT) {
+            mSurface = alpha(mSurface, .7f);
+            mTrack = alpha(mTrack, .7f);
         }
     }
 
-    // ColorOS: the wide tiles are glass pills, the icon tiles glass circles that light up with
-    // the accent, labels below.
-    private void drawColorOS(Canvas canvas, float top, float bottom) {
-        final float gap = 17;
-        final float colWidth = (WIDTH - gap * 3) / 4;
-        float y = top;
-        for (int i = 0; i < WIDE; i++) {
-            final float w = 2 * colWidth + gap;
-            final float x = i * (w + gap);
-            final boolean on = ON[i];
-            mRect.set(d(x), d(y), d(x + w), d(y + 66));
-            fill(canvas, on ? alpha(mPrimary, .4f) : 0x26FFFFFF, 33);
-            outline(canvas, x, y, w, 66, 33, on ? alpha(mPrimary, .9f) : 0x55FFFFFF);
-            wide(canvas, i, x, y, w, 66, 46, on ? mPrimary : 0x26FFFFFF,
-                    on ? mOnPrimary : Color.WHITE, on ? Color.WHITE : MUTED);
+    // ColorOS: the network pills, the media card beside two tall sliders, the devices and the
+    // sound mode, then round tiles with their names below.
+    private void drawColorOS(Canvas canvas) {
+        final float side = panelSide();
+        final float cell = 77.9f;
+        final float step = cell + 17;
+        final float wide = cell + step;
+        final float right = side + step * 2;
+
+        wideTile(canvas, WIFI, side, 0, wide, cell, 53, 30);
+        wideTile(canvas, BLUETOOTH, right, 0, wide, cell, 53, 30);
+
+        float y = step;
+        mediaCard(canvas, side, y, wide, 32);
+        slider(canvas, COLOROS_BRIGHTNESS, right, y, cell, wide, .73f, 0xFF4D4D4D);
+        slider(canvas, COLOROS_VOLUME, right + step, y, cell, wide, .66f, COLOROS_BLUE);
+
+        y += step * 2;
+        surface(canvas, side, y, wide, cell, cell / 2);
+        mPaint.setColor(mChip);
+        canvas.drawCircle(d(side + 39), d(y + cell / 2), d(26.5f), mPaint);
+        ring(canvas, side + 39, y + cell / 2, 13, mInk);
+        ring(canvas, side + 39, y + cell / 2, 6, mInk);
+        label(canvas, text("modular_qs_devices"), side + 75, y + cell / 2 + 5, wide - 85, 14, true,
+                mInk, false);
+        surface(canvas, right, y, wide, cell, cell / 2);
+        mPaint.setColor(mActive);
+        canvas.drawCircle(d(right + wide / 2), d(y + cell / 2), d(31), mPaint);
+        icon(canvas, RING, right + 38, y + cell / 2, 26, mInk);
+        icon(canvas, VIBRATE, right + wide / 2, y + cell / 2, 26,
+                mWhiteCircles ? COLOROS_RED : Color.WHITE);
+        icon(canvas, SILENT, right + wide - 38, y + cell / 2, 26, mInk);
+
+        y += step;
+        for (int k = 0; k < 8; k++) {
+            final int i = MODES + k;
+            final float x = side + (k % 4) * step;
+            final float cy = y + (k / 4) * 110;
+            if (i == ROTATE && mColorOSAccents) {
+                if (mWhiteCircles) mInkOnActive = COLOROS_RED; else mActive = COLOROS_RED;
+            }
+            roundTile(canvas, i, x + cell / 2, cy + cell / 2, cell / 2, 35);
+            label(canvas, label(i), x + cell / 2, cy + cell + 16, step - 4, 12, false, mInk, true);
         }
-        y += 66 + 14;
-        int col = 0;
-        for (int i = WIDE; i < ICONS.length; i++) {
-            if (col == 4) {
-                col = 0;
-                y += 96;
-            }
-            if (y >= bottom) {
-                return;
-            }
-            final float cx = col * (colWidth + gap) + colWidth / 2;
-            final boolean on = ON[i];
-            if (on) {
-                mGlow.setColor(alpha(mPrimary, .45f));
-                mGlow.setMaskFilter(new BlurMaskFilter(d(12), BlurMaskFilter.Blur.NORMAL));
-                canvas.drawCircle(d(cx), d(y + 30), d(30), mGlow);
-            }
-            mPaint.setColor(on ? alpha(mPrimary, .95f) : 0x26FFFFFF);
-            canvas.drawCircle(d(cx), d(y + 30), d(30), mPaint);
-            if (!on) {
-                mPaint.setStyle(Paint.Style.STROKE);
-                mPaint.setStrokeWidth(d(1.2f));
-                mPaint.setColor(0x55FFFFFF);
-                canvas.drawCircle(d(cx), d(y + 30), d(29.4f), mPaint);
-                mPaint.setStyle(Paint.Style.FILL);
-            }
-            icon(canvas, i, cx, y + 30, 24, on ? mOnPrimary : Color.WHITE);
-            label(canvas, mLabels[i], cx, y + 78, colWidth + gap, 11.5f, false, Color.WHITE,
-                    true);
-            col++;
+    }
+
+    // Nothing: a grid of circles, pills and one square card, with tall sliders and the sound mode
+    // among them.
+    private void drawNothing(Canvas canvas) {
+        final float side = panelSide();
+        final float cell = 70.5f;
+        final float step = cell + 22;
+        final float wide = cell + step;
+        final float right = side + step * 2;
+
+        wideTile(canvas, WIFI, side, 0, wide, cell, 55, 26);
+        wideTile(canvas, MODES, side, step, wide, cell, 55, 26);
+        surface(canvas, right, 0, wide, wide, 20);
+        chip(canvas, BLUETOOTH, right + 38, 38, 24, 28);
+        label(canvas, label(BLUETOOTH), right + 14, wide - 18, wide - 28, 14, true, mInk,
+                false);
+
+        final int[] tiles = {FLASHLIGHT, ROTATE, AIRPLANE, RECORD, BATTERY, CAST, ALARM, HOTSPOT};
+        for (int k = 0; k < tiles.length; k++) {
+            roundTile(canvas, tiles[k], side + (k % 2) * step + cell / 2,
+                    (2 + k / 2) * step + cell / 2, cell / 2, 26);
         }
+        slider(canvas, VOLUME, right, step * 2, cell, wide, .67f, mFillInk);
+        slider(canvas, BRIGHTNESS, right + step, step * 2, cell, wide, .73f, mFillInk);
+        float y = step * 4;
+        surface(canvas, right, y, wide, cell, cell / 2);
+        mPaint.setColor(alpha(mInk, .5f));
+        canvas.drawCircle(d(right + 36), d(y + cell / 2), d(3.5f), mPaint);
+        canvas.drawCircle(d(right + wide - 36), d(y + cell / 2), d(3.5f), mPaint);
+        mPaint.setColor(mActive);
+        canvas.drawCircle(d(right + wide / 2), d(y + cell / 2), d(27.5f), mPaint);
+        icon(canvas, VIBRATE, right + wide / 2, y + cell / 2, 26, mInkOnActive);
+        y += step;
+        roundTile(canvas, DARK, right + cell / 2, y + cell / 2, cell / 2, 26);
     }
 
     // MyUI: the connectivity card next to two tall sliders, the media card, then upright tiles
-    // on four columns.
-    private void drawMyUi(Canvas canvas, float top, float bottom) {
-        final float gap = 12;
-        final float colWidth = (WIDTH - gap * 3) / 4;
-        final float tileHeight = colWidth * 188f / 166f;
-        final float headHeight = tileHeight * 2 + gap;
-        final float half = (WIDTH - gap) / 2;
-        float y = top;
+    // with their names inside.
+    private void drawMyUi(Canvas canvas) {
+        final float side = panelSide();
+        final float cell = 79.2f;
+        final float height = 89.7f;
+        final float step = cell + 18;
+        final float wide = cell + step;
+        final float tall = height * 2 + 18;
+        final float right = side + step * 2;
+        float y = 0;
 
-        // The connectivity card, three rows of an icon and a label.
-        mRect.set(d(0), d(y), d(half), d(y + headHeight));
-        fill(canvas, 0x26FFFFFF, 22);
-        outline(canvas, 0, y, half, headHeight, 22, 0x40FFFFFF);
-        final float rowHeight = headHeight / 3;
-        for (int i = 0; i < 3; i++) {
-            final float cy = y + rowHeight * i + rowHeight / 2;
-            final boolean on = ON[i];
-            mPaint.setColor(on ? 0xE6FFFFFF : 0x29FFFFFF);
-            canvas.drawCircle(d(26), d(cy), d(15), mPaint);
-            icon(canvas, i, 26, cy, 18, on ? 0xFF1A1A1A : Color.WHITE);
-            label(canvas, mLabels[i], 50, cy + 4, half - 58, 11.5f, true, Color.WHITE, false);
+        surface(canvas, side, y, wide, tall, 22);
+        for (int i = WIFI; i <= BLUETOOTH; i++) {
+            final float cy = y + 52 + i * 93;
+            chip(canvas, i, side + 31, cy, 20, 24);
+            label(canvas, label(i), side + 64, cy + 5, wide - 74, 14, true, mInk, false);
         }
+        slider(canvas, VOLUME, right, y, cell, tall, .67f, mFillInk);
+        slider(canvas, BRIGHTNESS, right + step, y, cell, tall, .73f, mFillInk);
 
-        // Brightness and volume, filled from the bottom.
-        final float sliderWidth = (half - gap) / 2;
-        for (int k = 0; k < 2; k++) {
-            final float x = half + gap + k * (sliderWidth + gap);
-            final float level = k == 0 ? .6f : .45f;
-            mRect.set(d(x), d(y), d(x + sliderWidth), d(y + headHeight));
-            fill(canvas, 0x26FFFFFF, 22);
-            mRect.set(d(x), d(y + headHeight * (1 - level)), d(x + sliderWidth),
-                    d(y + headHeight));
-            fill(canvas, 0xE6FFFFFF, 22);
-            if (k == 0) {
-                sun(canvas, x + sliderWidth / 2, y + headHeight - 20, 0xFF1A1A1A);
-            } else {
-                mPaint.setColor(0xFF1A1A1A);
-                canvas.drawCircle(d(x + sliderWidth / 2), d(y + headHeight - 20), d(4), mPaint);
-            }
-        }
-        y += headHeight + gap;
+        y += tall + 18;
+        final float width = step * 3 + cell;
+        mediaRow(canvas, side, y, width, height, 22);
 
-        // The media card: dark, with the art, two lines of text and the controls.
-        final float mediaHeight = 64;
-        mRect.set(d(0), d(y), d(WIDTH), d(y + mediaHeight));
-        fill(canvas, 0xFF1E1F22, 30);
-        mRect.set(d(16), d(y + 12), d(56), d(y + 52));
-        fill(canvas, alpha(mPrimary, .8f), 10);
-        mRect.set(d(68), d(y + 18), d(150), d(y + 26));
-        fill(canvas, 0xCCFFFFFF, 4);
-        mRect.set(d(68), d(y + 33), d(120), d(y + 39));
-        fill(canvas, 0x66FFFFFF, 3);
-        for (int k = 0; k < 3; k++) {
-            mPaint.setColor(k == 1 ? Color.WHITE : 0x99FFFFFF);
-            canvas.drawCircle(d(WIDTH - 26 - k * 30), d(y + mediaHeight / 2), d(k == 1 ? 8 : 6),
-                    mPaint);
-        }
-        y += mediaHeight + gap;
-
-        // The rest of the tiles.
-        int col = 0;
-        for (int i = 3; i < ICONS.length; i++) {
-            if (col == 4) {
-                col = 0;
-                y += tileHeight + gap;
-            }
-            if (y >= bottom) {
-                return;
-            }
-            final float x = col * (colWidth + gap);
-            final boolean on = ON[i];
-            mRect.set(d(x), d(y), d(x + colWidth), d(y + tileHeight));
-            fill(canvas, on ? 0xE6FFFFFF : 0x26FFFFFF, 22);
-            if (!on) {
-                outline(canvas, x, y, colWidth, tileHeight, 22, 0x40FFFFFF);
-            }
-            icon(canvas, i, x + colWidth / 2, y + tileHeight * .4f, 24,
-                    on ? 0xFF1A1A1A : Color.WHITE);
-            label(canvas, mLabels[i], x + colWidth / 2, y + tileHeight - 14, colWidth - 4, 10.5f,
-                    false, on ? 0xFF1A1A1A : Color.WHITE, true);
-            col++;
-        }
-    }
-
-    // Harmony: the media card beside the two network cards, a card of round toggles with a
-    // brightness slider, then a wide card for casting.
-    private void drawHarmony(Canvas canvas, float top, float bottom) {
-        final float gap = 12;
-        final float half = (WIDTH - gap) / 2;
-        final float moduleHeight = 132;
-        float y = top;
-
-        // The title.
-        mRect.set(d(4), d(y + 2), d(120), d(y + 12));
-        fill(canvas, 0xCCFFFFFF, 5);
-        y += 24;
-
-        // The media card, square, with the art, two lines and the controls.
-        mRect.set(d(0), d(y), d(half), d(y + moduleHeight));
-        fill(canvas, 0x26FFFFFF, 24);
-        outline(canvas, 0, y, half, moduleHeight, 24, 0x40FFFFFF);
-        mRect.set(d(14), d(y + 14), d(48), d(y + 48));
-        fill(canvas, alpha(mPrimary, .8f), 9);
-        mRect.set(d(14), d(y + 66), d(half - 40), d(y + 73));
-        fill(canvas, 0xCCFFFFFF, 3.5f);
-        mRect.set(d(14), d(y + 79), d(half - 70), d(y + 84));
-        fill(canvas, 0x66FFFFFF, 2.5f);
-        for (int k = 0; k < 3; k++) {
-            mPaint.setColor(k == 1 ? Color.WHITE : 0x99FFFFFF);
-            canvas.drawCircle(d(24 + k * (half - 48) / 2), d(y + moduleHeight - 20),
-                    d(k == 1 ? 9 : 7), mPaint);
-        }
-
-        // The Wi-Fi and Bluetooth cards.
-        final float cardHeight = (moduleHeight - gap) / 2;
-        for (int i = 0; i < 2; i++) {
-            final float cy = y + i * (cardHeight + gap);
-            mRect.set(d(half + gap), d(cy), d(WIDTH), d(cy + cardHeight));
-            fill(canvas, 0x26FFFFFF, 24);
-            outline(canvas, half + gap, cy, half, cardHeight, 24, 0x40FFFFFF);
-            mPaint.setColor(i == 0 ? 0xFF0A59F7 : 0x29FFFFFF);
-            canvas.drawCircle(d(half + gap + 24), d(cy + cardHeight / 2), d(14), mPaint);
-            icon(canvas, i, half + gap + 24, cy + cardHeight / 2, 16, Color.WHITE);
-            label(canvas, mLabels[i], half + gap + 46, cy + cardHeight / 2 + 4, half - 54, 11.5f,
-                    true, Color.WHITE, false);
-        }
-        y += moduleHeight + gap;
-
-        // The toggles card: five round toggles and the brightness slider.
-        final float togglesHeight = 118;
-        mRect.set(d(0), d(y), d(WIDTH), d(y + togglesHeight));
-        fill(canvas, 0x26FFFFFF, 24);
-        outline(canvas, 0, y, WIDTH, togglesHeight, 24, 0x40FFFFFF);
-        final float slot = (WIDTH - 28) / 5;
-        for (int k = 0; k < 5; k++) {
-            final int i = WIDE + k;
-            final float cx = 14 + slot * k + slot / 2;
-            mPaint.setColor(ON[i] ? 0xFF0A59F7 : 0x29FFFFFF);
-            canvas.drawCircle(d(cx), d(y + 34), d(23), mPaint);
-            icon(canvas, i, cx, y + 34, 22, Color.WHITE);
-        }
-        pill(canvas, 16, y + 70, WIDTH - 32, 30, 15, 0x26FFFFFF, 0xE6FFFFFF);
-        sun(canvas, 34, y + 85, 0xFF1A1A1A);
-        y += togglesHeight + gap;
-
-        // The cast card.
-        if (y < bottom) {
-            mRect.set(d(0), d(y), d(WIDTH), d(y + 120));
-            fill(canvas, 0x26FFFFFF, 24);
-            outline(canvas, 0, y, WIDTH, 120, 24, 0x40FFFFFF);
-            mRect.set(d(16), d(y + 16), d(100), d(y + 24));
-            fill(canvas, 0xCCFFFFFF, 4);
-            mPaint.setColor(0x29FFFFFF);
-            canvas.drawCircle(d(WIDTH / 2), d(y + 70), d(28), mPaint);
-        }
-    }
-
-    // One UI: the Wi-Fi and Bluetooth pills, a card of round toggles, the brightness and volume
-    // rows with a round button each, then the media pill.
-    private void drawOneUi(Canvas canvas, float top, float bottom) {
-        final float gap = 12;
-        final float half = (WIDTH - gap) / 2;
-        float y = top;
-
-        // The Wi-Fi and Bluetooth pills.
-        for (int i = 0; i < 2; i++) {
-            final float x = i * (half + gap);
-            mRect.set(d(x), d(y), d(x + half), d(y + 52));
-            fill(canvas, 0x26FFFFFF, 26);
-            outline(canvas, x, y, half, 52, 26, 0x40FFFFFF);
-            mPaint.setColor(ON[i] ? Color.WHITE : 0x2E000000);
-            canvas.drawCircle(d(x + 26), d(y + 26), d(20), mPaint);
-            icon(canvas, i, x + 26, y + 26, 20, ON[i] ? 0xFF1C1B1F : Color.WHITE);
-            label(canvas, mLabels[i], x + 54, y + 30, half - 62, 11.5f, true, Color.WHITE, false);
-        }
-        y += 52 + gap;
-
-        // The toggles card: two rows of four round toggles and the page dots.
-        final float cardHeight = 128;
-        mRect.set(d(0), d(y), d(WIDTH), d(y + cardHeight));
-        fill(canvas, 0x26FFFFFF, 26);
-        outline(canvas, 0, y, WIDTH, cardHeight, 26, 0x40FFFFFF);
-        final float slot = (WIDTH - 28) / 4;
+        y += height + 18;
         for (int k = 0; k < 8; k++) {
-            final int i = WIDE + k;
-            final float cx = 14 + slot * (k % 4) + slot / 2;
-            final float cy = y + 34 + (k / 4) * 54;
-            mPaint.setColor(ON[i] ? Color.WHITE : 0x2E000000);
-            canvas.drawCircle(d(cx), d(cy), d(21), mPaint);
-            icon(canvas, i, cx, cy, 20, ON[i] ? 0xFF1C1B1F : Color.WHITE);
+            final int i = MODES + k;
+            final float x = side + (k % 4) * step;
+            final float ty = y + (k / 4) * (height + 18);
+            tileSurface(canvas, x, ty, cell, height, 22, ON[i]);
+            final int ink = ON[i] ? mInkOnActive : mInk;
+            icon(canvas, i, x + cell / 2, ty + 34, 24, ink);
+            label(canvas, label(i), x + cell / 2, ty + 66, cell - 8, 11.5f, true, ink, true);
         }
-        mRect.set(d(WIDTH / 2 - 14), d(y + cardHeight - 10), d(WIDTH / 2 + 2),
-                d(y + cardHeight - 6));
-        fill(canvas, 0x99FFFFFF, 2);
-        mRect.set(d(WIDTH / 2 + 8), d(y + cardHeight - 10), d(WIDTH / 2 + 14),
-                d(y + cardHeight - 6));
-        fill(canvas, 0x40FFFFFF, 2);
-        y += cardHeight + gap;
+    }
 
-        // The brightness and volume rows, each with a round button.
+    // Harmony: the media card beside the two network pills, two more pills beside the sliders,
+    // then a card of round tiles.
+    private void drawHarmony(Canvas canvas) {
+        final float side = panelSide();
+        final float cell = 84.7f;
+        final float step = cell + 12;
+        final float wide = cell + step;
+        final float right = side + step * 2;
+        float y = 0;
+
+        mediaCard(canvas, side, y, wide, 24);
+        wideTile(canvas, WIFI, right, y, wide, cell, 55, 33);
+        wideTile(canvas, BLUETOOTH, right, y + step, wide, cell, 55, 33);
+
+        y += step * 2;
+        wideTile(canvas, MODES, side, y, wide, cell, 55, 33);
+        wideTile(canvas, FLASHLIGHT, side, y + step, wide, cell, 55, 33);
+        slider(canvas, BRIGHTNESS, right, y, cell, wide, .73f, mFillInk);
+        slider(canvas, VOLUME, right + step, y, cell, wide, .67f, mFillInk);
+
+        y += step * 2;
+        final int[] tiles = {AIRPLANE, ROTATE, BATTERY, ALARM, CAST, RECORD, HOTSPOT, DARK};
+        surface(canvas, side, y, step * 3 + cell, wide, 24);
+        for (int k = 0; k < tiles.length; k++) {
+            roundTile(canvas, tiles[k], side + 43.5f + (k % 5) * 72, y + 55 + (k / 5) * 71, 24.5f,
+                    29);
+        }
+    }
+
+    // One UI: the network pills, a card of round tiles, the brightness and volume
+    // sliders with a round button each, then the media pill.
+    private void drawOneUi(Canvas canvas) {
+        final float side = panelSide();
+        final float cell = 85.7f;
+        final float height = 84.7f;
+        final float wide = cell * 2 + 12;
+        final float width = wide * 2 + 12;
+        float y = 0;
+
+        for (int i = WIFI; i <= BLUETOOTH; i++) {
+            wideTile(canvas, i, side + i * (wide + 12), y, wide, height, 55, 33);
+        }
+        y += height + 13;
+        surface(canvas, side, y, width, 183, 36);
+        for (int k = 0; k < 8; k++) {
+            roundTile(canvas, MODES + k, side + 53.5f + (k % 4) * 91, y + 60 + (k / 4) * 62, 24.5f,
+                    29);
+        }
+        mPaint.setColor(alpha(mInk, .6f));
+        round(canvas, side + width / 2 - 15, y + 173, side + width / 2 + 15, y + 176, 1.5f);
+
+        y += 183 + 20;
+        final float sliderWidth = 281;
+        final float button = side + width - 38.5f;
         for (int k = 0; k < 2; k++) {
-            if (y + 44 > bottom) {
-                return;
+            surface(canvas, side, y, sliderWidth, 71, 35.5f);
+            mPaint.setColor(mFill);
+            round(canvas, side, y, side + sliderWidth * (k == 0 ? .73f : .67f), y + 71, 35.5f);
+            icon(canvas, k == 0 ? BRIGHTNESS : VOLUME, side + 36, y + 35.5f, 28, mFillInk);
+            final boolean on = k == 1;
+            if (on) {
+                mPaint.setColor(mActive);
+                canvas.drawCircle(d(button), d(y + 35.5f), d(38.5f), mPaint);
+            } else {
+                surface(canvas, button - 38.5f, y - 3, 77, 77, 38.5f);
             }
-            pill(canvas, 0, y, WIDTH - 56, 44, 22, 0x2E000000, 0xFFFFFFFF);
-            sun(canvas, 24, y + 22, 0xFF1C1B1F);
-            mPaint.setColor(k == 0 ? 0x2E000000 : 0xFFFFFFFF);
-            canvas.drawCircle(d(WIDTH - 22), d(y + 22), d(22), mPaint);
-            y += 44 + gap;
+            icon(canvas, on ? VIBRATE : DARK, button, y + 35.5f, 36, on ? mInkOnActive : mInk);
+            y += 98;
         }
 
-        // The media pill.
-        if (y + 52 <= bottom) {
-            mRect.set(d(0), d(y), d(WIDTH), d(y + 52));
-            fill(canvas, 0x26FFFFFF, 26);
-            outline(canvas, 0, y, WIDTH, 52, 26, 0x40FFFFFF);
-            mRect.set(d(52), d(y + 22), d(130), d(y + 30));
-            fill(canvas, 0xCCFFFFFF, 4);
-            mPaint.setColor(0xCCFFFFFF);
-            canvas.drawCircle(d(32), d(y + 26), d(7), mPaint);
-        }
+        y -= 7;
+        mediaRow(canvas, side, y, width, height, height / 2);
     }
 
-    // Nothing: square cells on a 4 column grid, holding circles (1x1), pills (2x1) and quads
-    // (2x2).
-    private void drawNothing(Canvas canvas, float top, float bottom) {
-        final float gap = 16;
-        final float cell = (WIDTH - gap * 3) / 4;
-        final float pillWidth = 2 * cell + gap;
-        float y = top;
-        for (int k = 0; k < 2; k++) {
-            nothingPill(canvas, k, k * (pillWidth + gap), y, pillWidth, cell);
-        }
-        y += cell + gap;
-        if (y >= bottom) {
-            return;
-        }
-        for (int k = 0; k < 4; k++) {
-            nothingCircle(canvas, 2 + k, k * (cell + gap), y, cell);
-        }
-        y += cell + gap;
-        if (y >= bottom) {
-            return;
-        }
-        nothingQuad(canvas, 6, 0, y, pillWidth);
-        for (int k = 0; k < 4; k++) {
-            nothingCircle(canvas, 7 + k, (2 + k % 2) * (cell + gap),
-                    y + (k / 2) * (cell + gap), cell);
-        }
+    /** The square media card: the art and the output at the top, the title, then the controls. */
+    private void mediaCard(Canvas canvas, float x, float y, float size, float r) {
+        surface(canvas, x, y, size, size, r);
+        mPaint.setColor(mChip);
+        round(canvas, x + 14, y + 14, x + 56, y + 56, 11);
+        icon(canvas, NOTE, x + 35, y + 35, 22, mInk);
+        output(canvas, x + size - 27, y + 26, mInk);
+        label(canvas, text("qs_media_tile_idle"), x + 14, y + size / 2 + 15, size - 28, 14, false,
+                alpha(mInk, .6f), false);
+        mediaButtons(canvas, x + 26, x + size / 2, x + size - 26, y + size - 24,
+                alpha(mInk, .7f));
     }
 
-    private void nothingPill(Canvas canvas, int i, float x, float y, float w, float h) {
-        final boolean on = ON[i];
-        mRect.set(d(x), d(y), d(x + w), d(y + h));
-        fill(canvas, on ? nothingActive() : nothingSurface(), h / 2);
-        final int ink = on ? nothingInkOnActive() : Color.WHITE;
-        final float chip = h - 20;
-        mPaint.setColor(on ? NOTHING_DIVIDER_ON_ACTIVE : nothingIconCircle());
-        canvas.drawCircle(d(x + 10 + chip / 2), d(y + h / 2), d(chip / 2), mPaint);
-        icon(canvas, i, x + 10 + chip / 2, y + h / 2, 26, ink);
-        final float textLeft = x + 10 + chip + 8;
-        label(canvas, mLabels[i], textLeft, y + h / 2 - 2, x + w - textLeft - 8, 14, true, ink,
+    /** The low media card while nothing plays: the title and the button for the output. */
+    private void mediaRow(Canvas canvas, float x, float y, float w, float h, float r) {
+        surface(canvas, x, y, w, h, r);
+        icon(canvas, NOTE, x + 36, y + h / 2, 18, mInk);
+        label(canvas, text("qs_media_tile_idle"), x + 52, y + h / 2 + 5, 180, 14, true, mInk,
                 false);
-        label(canvas, on ? mOn : mOff, textLeft, y + h / 2 + 14, x + w - textLeft - 8, 12,
-                false, alpha(ink, .7f), false);
+        final float right = x + w - 26;
+        mPaint.setColor(mChip);
+        round(canvas, right - 76, y + h / 2 - 13, right, y + h / 2 + 13, 13);
+        label(canvas, text("ax_dynamic_bar_media_output"), right - 38, y + h / 2 + 4, 66, 11.5f,
+                true, mInk, true);
     }
 
-    private void nothingCircle(Canvas canvas, int i, float x, float y, float size) {
-        final boolean on = ON[i];
-        mPaint.setColor(on ? nothingActive() : nothingSurface());
-        canvas.drawCircle(d(x + size / 2), d(y + size / 2), d(size / 2), mPaint);
-        icon(canvas, i, x + size / 2, y + size / 2, 28, on ? nothingInkOnActive() : Color.WHITE);
+    private void surface(Canvas canvas, float x, float y, float w, float h, float r) {
+        tileSurface(canvas, x, y, w, h, r, false);
     }
 
-    private void nothingQuad(Canvas canvas, int i, float x, float y, float size) {
-        final boolean on = ON[i];
-        mRect.set(d(x), d(y), d(x + size), d(y + size));
-        fill(canvas, on ? nothingActive() : nothingSurface(), 28);
-        final int ink = on ? nothingInkOnActive() : Color.WHITE;
-        mPaint.setColor(on ? NOTHING_DIVIDER_ON_ACTIVE : nothingIconCircle());
-        canvas.drawCircle(d(x + 14 + 26), d(y + 14 + 26), d(26), mPaint);
-        icon(canvas, i, x + 40, y + 40, 28, ink);
-        label(canvas, mLabels[i], x + 16, y + size - 38, size - 32, 15, true, ink, false);
-        label(canvas, on ? mOn : mOff, x + 16, y + size - 18, size - 32, 12, false,
-                alpha(ink, .7f), false);
+    private void tileSurface(Canvas canvas, float x, float y, float w, float h, float r,
+            boolean on) {
+        mPaint.setColor(on ? mActive : mSurface);
+        round(canvas, x, y, x + w, y + h, r);
+        if (!on && mRim != Color.TRANSPARENT) {
+            outline(canvas, x, y, w, h, r, mRim);
+        }
     }
 
-    private int nothingSurface() {
-        return mNothingColors == NOTHING_COLORS_CLASSIC ? NOTHING_QS_SURFACE : NOTHING_OS_SURFACE;
+    /** A pill of the panel: the icon in a circle that shows the state, then the name. */
+    private void wideTile(Canvas canvas, int i, float x, float y, float w, float h, float chipSize,
+            float iconSize) {
+        surface(canvas, x, y, w, h, h / 2);
+        final float cx = x + h / 2;
+        chip(canvas, i, cx, y + h / 2, chipSize / 2, iconSize);
+        final float left = cx + chipSize / 2 + 9;
+        label(canvas, label(i), left, y + h / 2 + 5, x + w - left - 12, 14, true, mInk, false);
     }
 
-    private int nothingActive() {
-        return mNothingColors == NOTHING_COLORS_CLASSIC ? NOTHING_QS_ACTIVE : NOTHING_OS_ACTIVE;
+    private void chip(Canvas canvas, int i, float cx, float cy, float r, float iconSize) {
+        mPaint.setColor(ON[i] ? mActive : mChip);
+        canvas.drawCircle(d(cx), d(cy), d(r), mPaint);
+        icon(canvas, i, cx, cy, iconSize, ON[i] ? mInkOnActive : mInkOff);
     }
 
-    private int nothingIconCircle() {
-        return mNothingColors == NOTHING_COLORS_CLASSIC ? NOTHING_QS_CIRCLE : NOTHING_OS_CIRCLE;
+    private void roundTile(Canvas canvas, int i, float cx, float cy, float r, float iconSize) {
+        if (mStyle == ONEUI) {
+            chip(canvas, i, cx, cy, r, iconSize);
+            return;
+        }
+        tileSurface(canvas, cx - r, cy - r, r * 2, r * 2, r, ON[i]);
+        icon(canvas, i, cx, cy, iconSize, ON[i] ? mInkOnActive : mInk);
     }
 
-    private int nothingInkOnActive() {
-        return Color.BLACK;
+    /** A tall slider, filled from the bottom. */
+    private void slider(Canvas canvas, int i, float x, float y, float w, float h, float level,
+            int ink) {
+        final float r = mStyle == MYUI ? 22 : w / 2;
+        mRect.set(d(x), d(y), d(x + w), d(y + h));
+        canvas.save();
+        mPath.reset();
+        mPath.addRoundRect(mRect, d(r), d(r), Path.Direction.CW);
+        canvas.clipPath(mPath);
+        mPaint.setColor(mTrack);
+        canvas.drawRect(mRect, mPaint);
+        mRect.top = d(y + h * (1 - level));
+        mPaint.setColor(mFill);
+        canvas.drawRect(mRect, mPaint);
+        canvas.restore();
+        if (mRim != Color.TRANSPARENT) {
+            outline(canvas, x, y, w, h, r, mRim);
+        }
+        icon(canvas, i, x + w / 2, y + h - w / 2, 25, ink);
     }
 
-    private int nothingSliderTrack() {
-        return nothingSurface();
+    /** The previous, play and next buttons of a media card. */
+    private void mediaButtons(Canvas canvas, float prev, float play, float next, float cy,
+            int color) {
+        mPaint.setColor(color);
+        triangle(canvas, prev + 6, cy, -10, 6);
+        round(canvas, prev - 6, cy - 6, prev - 4, cy + 6, 0);
+        triangle(canvas, play - 5, cy, 12, 8);
+        triangle(canvas, next - 6, cy, 10, 6);
+        round(canvas, next + 4, cy - 6, next + 6, cy + 6, 0);
     }
 
-    private int nothingSliderFill() {
-        return NOTHING_OS_SLIDER_FILL;
+    private void triangle(Canvas canvas, float x, float cy, float length, float half) {
+        mPath.reset();
+        mPath.moveTo(d(x), d(cy - half));
+        mPath.lineTo(d(x + length), d(cy));
+        mPath.lineTo(d(x), d(cy + half));
+        mPath.close();
+        canvas.drawPath(mPath, mPaint);
     }
 
-    private int nothingSliderInk() {
-        return mNothingColors == NOTHING_COLORS_CLASSIC
-                ? NOTHING_QS_SLIDER_INK : NOTHING_OS_SLIDER_INK;
+    /** The device that plays the media. */
+    private void output(Canvas canvas, float cx, float cy, int color) {
+        mPaint.setColor(color);
+        mPaint.setStyle(Paint.Style.STROKE);
+        mPaint.setStrokeWidth(d(1.8f));
+        round(canvas, cx - 7, cy - 11, cx + 7, cy + 11, 3);
+        mPaint.setStyle(Paint.Style.FILL);
+    }
+
+    private void ring(Canvas canvas, float cx, float cy, float r, int color) {
+        mPaint.setColor(color);
+        mPaint.setStyle(Paint.Style.STROKE);
+        mPaint.setStrokeWidth(d(2));
+        canvas.drawCircle(d(cx), d(cy), d(r), mPaint);
+        mPaint.setStyle(Paint.Style.FILL);
     }
 
     // Remix: the looks of the ResurrectedRemixOS tiles, as RemixTile in SystemUI draws them.
-    private float drawRemixSlider(Canvas canvas) {
-        switch (mRemixLook) {
-            case LOOK_REMIX: {
-                mRect.set(0, 0, d(WIDTH), d(72));
-                mPaint.setShader(new LinearGradient(0, 0, mRect.right, mRect.bottom,
-                        mAccent600, mAccent900, Shader.TileMode.CLAMP));
-                canvas.drawRoundRect(mRect, d(26), d(26), mPaint);
-                mPaint.setShader(null);
-                pill(canvas, 14, 14, WIDTH - 28, 44, 22, 0x29FFFFFF, Color.WHITE);
-                return 72;
-            }
+    private void remixSlider(Canvas canvas) {
+        switch (look()) {
+            case LOOK_REMIX:
+                pill(canvas, 0, 0, SLIDER_WIDTH, 44, 22, 0x29FFFFFF, Color.WHITE);
+                return;
             case LOOK_COMPACT:
-                pill(canvas, 0, 0, WIDTH, 30, 15, SURFACE, mPrimary);
-                return 30;
+                stockSlider(canvas, 36, 28);
+                return;
             case LOOK_GLASS:
-                pill(canvas, 0, 0, WIDTH, 40, 20, 0x0DFFFFFF, (mPrimary & 0x00FFFFFF) | 0x8C000000);
-                outline(canvas, 0, 0, WIDTH, 40, 20, 0x29FFFFFF);
-                return 40;
+                pill(canvas, 0, 0, SLIDER_WIDTH, 40, 20, 0x0DFFFFFF, alpha(mPrimary, .55f));
+                outline(canvas, 0, 0, SLIDER_WIDTH, 40, 20, 0x29FFFFFF);
+                return;
             case LOOK_CLASSIC: {
                 mPaint.setColor(mPrimary);
                 mPaint.setStyle(Paint.Style.STROKE);
                 mPaint.setStrokeWidth(d(2.2f));
                 canvas.drawCircle(d(12), d(12), d(5), mPaint);
                 mPaint.setStyle(Paint.Style.FILL);
-                pill(canvas, 34, 10, WIDTH - 34, 4, 2, 0x2EFFFFFF, mPrimary);
-                canvas.drawCircle(d(34 + (WIDTH - 34) * .62f), d(12), d(10), mPaint);
-                return 24;
+                pill(canvas, 34, 10, SLIDER_WIDTH - 34, 4, 2, 0x2EFFFFFF, mPrimary);
+                canvas.drawCircle(d(34 + (SLIDER_WIDTH - 34) * .62f), d(12), d(10), mPaint);
+                return;
             }
             case LOOK_NEON: {
-                final float knob = 34 + (WIDTH - 34) * .62f;
+                final float knob = 34 + (SLIDER_WIDTH - 34) * .62f;
                 sun(canvas, 12, 12, mVivid);
-                pill(canvas, 34, 9, WIDTH - 34, 6, 3, 0x1AFFFFFF, mVivid);
+                pill(canvas, 34, 9, SLIDER_WIDTH - 34, 6, 3, 0x1AFFFFFF, mVivid);
                 mGlow.setColor(alpha(mVivid, .6f));
                 mGlow.setMaskFilter(new BlurMaskFilter(d(5), BlurMaskFilter.Blur.NORMAL));
                 mRect.set(d(34), d(9), d(knob), d(15));
@@ -850,77 +889,131 @@ public class QsStylePreviewView extends View {
                 mPaint.setColor(mVivid);
                 canvas.drawCircle(d(knob), d(12), d(10), mPaint);
                 mPaint.setStyle(Paint.Style.FILL);
-                return 24;
+                return;
             }
             case LOOK_BENTO:
-                pill(canvas, 0, 0, WIDTH, 52, 22, 0x1AFFFFFF, mVivid);
-                return 52;
+                pill(canvas, 0, 0, SLIDER_WIDTH, 52, 22, 0x1AFFFFFF, mVivid);
+                return;
             case LOOK_SHAPES: {
-                final float split = WIDTH * .62f;
+                final float split = SLIDER_WIDTH * .62f;
                 mPaint.setColor(mVivid);
                 round(canvas, 0, 2, split - 6, 52, 18);
                 round(canvas, split - 2, 0, split + 2, 54, 2);
                 mPaint.setColor(0x2EFFFFFF);
-                round(canvas, split + 6, 2, WIDTH, 52, 18);
-                return 54;
+                round(canvas, split + 6, 2, SLIDER_WIDTH, 52, 18);
+                return;
             }
             case LOOK_BLUEPRINT: {
                 mPaint.setColor(0x40FFFFFF);
                 for (int i = 0; i <= 10; i++) {
-                    final float x = WIDTH * i / 10f;
+                    final float x = SLIDER_WIDTH * i / 10f;
                     round(canvas, x - .5f, i % 5 == 0 ? 10 : 16, x + .5f, 24, 0);
                 }
-                round(canvas, 0, 23.5f, WIDTH, 24.5f, 0);
+                round(canvas, 0, 23.5f, SLIDER_WIDTH, 24.5f, 0);
                 mPaint.setColor(mVivid);
-                round(canvas, 0, 23, WIDTH * .62f, 25, 0);
-                round(canvas, WIDTH * .62f - 1, 0, WIDTH * .62f + 1, 24, 0);
-                return 26;
+                round(canvas, 0, 23, SLIDER_WIDTH * .62f, 25, 0);
+                round(canvas, SLIDER_WIDTH * .62f - 1, 0, SLIDER_WIDTH * .62f + 1, 24, 0);
+                return;
             }
             case LOOK_DUO: {
                 mPaint.setColor(mVivid);
                 segment(canvas, 0, 0, 44, 44, 14, 5);
                 sun(canvas, 22, 22, mVividInk);
-                final float split = 47 + (WIDTH - 47) * .62f;
+                final float split = 47 + (SLIDER_WIDTH - 47) * .62f;
                 mPaint.setColor(0x12FFFFFF);
-                segment(canvas, 47, 0, WIDTH, 44, 5, 14);
-                mPaint.setColor(alpha(mVivid, .3f));
+                segment(canvas, 47, 0, SLIDER_WIDTH, 44, 5, 14);
+                mPaint.setColor(alpha(mVivid, .45f));
                 segment(canvas, 47, 0, split, 44, 5, 0);
                 mPaint.setColor(mVivid);
                 round(canvas, split - 2, 10, split + 2, 34, 2);
-                return 44;
+                return;
             }
             case LOOK_SOFT: {
-                final float knob = 34 + (WIDTH - 34) * .62f;
+                final float knob = 34 + (SLIDER_WIDTH - 34) * .62f;
                 sun(canvas, 12, 15, 0xB3EDEEF0);
-                mPaint.setColor(0xFF110D0C);
-                round(canvas, 34, 6, WIDTH, 24, 9);
+                mPaint.setColor(blend(mSoftSurface, .4f));
+                round(canvas, 34, 6, SLIDER_WIDTH, 24, 9);
                 mPaint.setColor(mVivid);
                 round(canvas, 36, 8, knob, 22, 7);
-                mGlow.setColor(0xE60B0908);
+                mGlow.setColor(alpha(blend(mSoftSurface, .6f), .9f));
                 mGlow.setMaskFilter(new BlurMaskFilter(d(5), BlurMaskFilter.Blur.NORMAL));
                 canvas.drawCircle(d(knob + 3), d(18), d(15), mGlow);
-                mPaint.setColor(0xFF2A2321);
+                mPaint.setColor(mSoftLight);
                 canvas.drawCircle(d(knob), d(15), d(15), mPaint);
                 mPaint.setColor(mVivid);
                 canvas.drawCircle(d(knob), d(15), d(4), mPaint);
-                return 30;
+                return;
             }
             case LOOK_ORIGIN:
-                pill(canvas, 0, 0, WIDTH, 48, 18, ORIGIN_VEIL, ORIGIN_ON);
-                return 48;
+                pill(canvas, 0, 0, SLIDER_WIDTH, 48, 18, ORIGIN_VEIL, ORIGIN_ON);
+                return;
             default:
-                pill(canvas, 0, 0, WIDTH, 44, 22, SURFACE, mPrimary);
-                return 44;
+                stockSlider(canvas, 52, 40);
+                return;
+        }
+    }
+
+    /** The slider of SystemUI: two pieces of a track and the thumb between them. */
+    private void stockSlider(Canvas canvas, float height, float track) {
+        final float split = SLIDER_WIDTH * .73f;
+        final float inset = (height - track) / 2;
+        mPaint.setColor(mPrimary);
+        segment(canvas, 0, inset, split - 8, height - inset, 12, 2);
+        round(canvas, split - 2, 0, split + 2, height, 2);
+        mPaint.setColor(0x33FFFFFF);
+        segment(canvas, split + 8, inset, SLIDER_WIDTH, height - inset, 2, 12);
+        icon(canvas, BRIGHTNESS, SLIDER_WIDTH - 22, height / 2, 24, ON_SURFACE);
+    }
+
+    /** The slider of the look with the button for automatic brightness, and its height in dp. */
+    private float drawRemixSlider(Canvas canvas) {
+        final boolean framed = look() == LOOK_REMIX;
+        final float height = framed ? 80 : 52;
+        final float slider = remixSliderHeight();
+        if (framed) {
+            mPaint.setColor(Color.BLACK);
+            mPaint.setShader(new LinearGradient(0, 0, d(WIDTH), d(height), mAccent600, mAccent900,
+                    Shader.TileMode.CLAMP));
+            round(canvas, 0, 0, WIDTH, height, 28);
+            mPaint.setShader(null);
+        }
+        canvas.save();
+        canvas.translate(d(framed ? 14 : 0), d((height - slider) / 2));
+        if (framed) {
+            canvas.scale(.92f, 1);
+        }
+        remixSlider(canvas);
+        canvas.restore();
+        final float end = framed ? WIDTH - 14 : WIDTH;
+        mPaint.setColor(mPrimary);
+        round(canvas, end - 52, (height - 52) / 2, end, (height + 52) / 2, 12);
+        icon(canvas, BRIGHTNESS, end - 26, height / 2, 24, mOnPrimary);
+        return height;
+    }
+
+    private float remixSliderHeight() {
+        switch (look()) {
+            case LOOK_REMIX: return 44;
+            case LOOK_COMPACT: return 36;
+            case LOOK_GLASS: return 40;
+            case LOOK_CLASSIC:
+            case LOOK_NEON: return 24;
+            case LOOK_SHAPES: return 54;
+            case LOOK_BLUEPRINT: return 26;
+            case LOOK_DUO: return 44;
+            case LOOK_SOFT: return 30;
+            case LOOK_ORIGIN: return 48;
+            default: return 52;
         }
     }
 
     private void drawRemixTiles(Canvas canvas, float top, float bottom) {
-        final boolean uniform = mRemixLook == LOOK_CLASSIC || mRemixLook == LOOK_CARDS
-                || mRemixLook == LOOK_SHAPES || mRemixLook == LOOK_ORIGIN;
-        final int cols = (mRemixLook == LOOK_CLASSIC || mRemixLook == LOOK_SHAPES) ? 5
-                : mRemixLook == LOOK_CARDS ? 3 : 4;
+        final boolean uniform = look() == LOOK_CLASSIC || look() == LOOK_CARDS
+                || look() == LOOK_SHAPES || look() == LOOK_ORIGIN;
+        final int cols = (look() == LOOK_CLASSIC || look() == LOOK_SHAPES) ? 5
+                : look() == LOOK_CARDS ? 3 : 4;
         final float gap;
-        switch (mRemixLook) {
+        switch (look()) {
             case LOOK_CLASSIC: gap = 4; break;
             case LOOK_SHAPES: gap = 6; break;
             case LOOK_SOFT: gap = 14; break;
@@ -935,7 +1028,7 @@ public class QsStylePreviewView extends View {
         final float colWidth = (WIDTH - gap * (cols - 1)) / cols;
         float y = top;
         int col = 0;
-        for (int i = 0; i < ICONS.length; i++) {
+        for (int i = 0; i < TILES; i++) {
             final int span = !uniform && i < WIDE ? 2 : 1;
             if (col + span > cols) {
                 col = 0;
@@ -951,7 +1044,7 @@ public class QsStylePreviewView extends View {
     }
 
     private float remixTileHeight() {
-        switch (mRemixLook) {
+        switch (look()) {
             case LOOK_REMIX: return 60;
             case LOOK_COMPACT: return 48;
             case LOOK_GLASS: return 64;
@@ -964,7 +1057,7 @@ public class QsStylePreviewView extends View {
             case LOOK_SHAPES: return 88;
             case LOOK_BLUEPRINT: return 56;
             case LOOK_DUO: return 60;
-            case LOOK_ORIGIN: return 74;
+            case LOOK_ORIGIN: return 78;
             default: return 72;
         }
     }
@@ -973,11 +1066,11 @@ public class QsStylePreviewView extends View {
             boolean wide) {
         final boolean on = ON[i];
         mRect.set(d(x), d(y), d(x + w), d(y + h));
-        switch (mRemixLook) {
+        switch (look()) {
             case LOOK_CLASSIC: {
                 icon(canvas, i, x + w / 2, y + h / 2 - 10, 26,
                         on ? mPrimary : 0x8CEDEEF0);
-                label(canvas, mLabels[i], x + w / 2, y + h / 2 + 22, w - 4, 11.5f, false,
+                label(canvas, label(i), x + w / 2, y + h / 2 + 22, w - 4, 11.5f, false,
                         on ? ON_SURFACE : MUTED, true);
                 return;
             }
@@ -986,7 +1079,7 @@ public class QsStylePreviewView extends View {
                     mPaint.setColor(on ? mPrimary : SURFACE);
                     canvas.drawCircle(d(x + w / 2), d(y + 30), d(28), mPaint);
                     icon(canvas, i, x + w / 2, y + 30, 24, on ? mOnPrimary : ON_SURFACE);
-                    label(canvas, mLabels[i], x + w / 2, y + 74, w, 11.5f, true, ON_SURFACE,
+                    label(canvas, label(i), x + w / 2, y + 74, w, 11.5f, true, ON_SURFACE,
                             true);
                     return;
                 }
@@ -995,17 +1088,15 @@ public class QsStylePreviewView extends View {
                 mPaint.setColor(on ? ORIGIN_ON : ORIGIN_VEIL);
                 canvas.drawCircle(d(x + w / 2), d(y + 28), d(28), mPaint);
                 icon(canvas, i, x + w / 2, y + 28, 24, on ? mAccent600 : ON_SURFACE);
-                label(canvas, mLabels[i], x + w / 2, y + 71, w, 11.5f, true, ON_SURFACE, true);
+                label(canvas, label(i), x + w / 2, y + 71, w, 11.5f, true, ON_SURFACE, true);
                 return;
             case LOOK_CARDS: {
                 fill(canvas, on ? mPrimary : SURFACE, 26);
                 mPaint.setColor(on ? alpha(mOnPrimary, .14f) : SURFACE);
                 canvas.drawCircle(d(x + 14 + 19), d(y + 14 + 19), d(19), mPaint);
                 icon(canvas, i, x + 33, y + 33, 20, on ? mOnPrimary : ON_SURFACE);
-                label(canvas, mLabels[i], x + 14, y + h - 34, w - 28, 14, true,
+                label(canvas, label(i), x + 14, y + h - 18, w - 28, 14, true,
                         on ? mOnPrimary : ON_SURFACE, false);
-                label(canvas, on ? mOn : mOff, x + 14, y + h - 16, w - 28, 12, false,
-                        on ? alpha(mOnPrimary, .8f) : MUTED, false);
                 return;
             }
             case LOOK_SHAPES: {
@@ -1015,7 +1106,7 @@ public class QsStylePreviewView extends View {
                 mPaint.setColor(on ? mVivid : SURFACE);
                 canvas.drawPath(mPath, mPaint);
                 icon(canvas, i, cx, cy, 24, on ? mVividInk : ON_SURFACE);
-                label(canvas, mLabels[i], cx, y + 80, w, 11.5f, true, ON_SURFACE, true);
+                label(canvas, label(i), cx, y + 80, w, 11.5f, true, ON_SURFACE, true);
                 return;
             }
             case LOOK_BENTO:
@@ -1023,14 +1114,14 @@ public class QsStylePreviewView extends View {
                     final int ink = on ? mVividInk : ON_SURFACE;
                     fill(canvas, on ? mVivid : SURFACE, 22);
                     icon(canvas, i, x + w / 2, y + h / 2 - 9, 22, ink);
-                    label(canvas, mLabels[i], x + w / 2, y + h / 2 + 20, w - 6, 11, true, ink,
+                    label(canvas, label(i), x + w / 2, y + h / 2 + 20, w - 6, 11, true, ink,
                             true);
                     return;
                 }
                 fill(canvas, on ? mVivid : SURFACE, 26);
                 remixWideLabels(canvas, i, x, y, w, h, 8, 46,
                         on ? alpha(mVividInk, .14f) : 0x14FFFFFF, on ? mVividInk : ON_SURFACE,
-                        on ? alpha(mVividInk, .8f) : MUTED, false);
+                        false);
                 return;
             case LOOK_NEON:
                 if (on) {
@@ -1045,7 +1136,7 @@ public class QsStylePreviewView extends View {
                     return;
                 }
                 remixWideLabels(canvas, i, x, y, w, h, 2, 40, Color.TRANSPARENT,
-                        on ? mVivid : 0xB3EDEEF0, on ? mVivid : MUTED, false);
+                        on ? mVivid : 0xB3EDEEF0, false);
                 return;
             case LOOK_BLUEPRINT: {
                 if (on) {
@@ -1062,8 +1153,7 @@ public class QsStylePreviewView extends View {
                     icon(canvas, i, x + w / 2, y + h / 2, 20, ink);
                     return;
                 }
-                remixWideLabels(canvas, i, x, y, w, h, 2, 36, Color.TRANSPARENT, ink,
-                        on ? mVivid : MUTED, true);
+                remixWideLabels(canvas, i, x, y, w, h, 2, 36, Color.TRANSPARENT, ink, true);
                 return;
             }
             case LOOK_DUO: {
@@ -1081,44 +1171,43 @@ public class QsStylePreviewView extends View {
                 segment(canvas, x + h + 3, y, x + w, y + h, 6, 20);
                 final float textLeft = x + h + 15;
                 final float textWidth = x + w - textLeft - 10;
-                label(canvas, mLabels[i], textLeft, y + h / 2 - 2, textWidth, 14, true,
+                label(canvas, label(i), textLeft, y + h / 2 + 5, textWidth, 14, true,
                         ON_SURFACE, false);
-                label(canvas, on ? mOn : mOff, textLeft, y + h / 2 + 14, textWidth, 12, false,
-                        on ? mVivid : MUTED, false);
                 return;
             }
             case LOOK_SOFT: {
                 if (on) {
                     // Pressed in: darker, shaded at the top left edge.
-                    fill(canvas, 0xFF161211, 22);
+                    fill(canvas, blend(mSoftSurface, .25f), 22);
                     mPaint.setStyle(Paint.Style.STROKE);
                     mPaint.setStrokeWidth(d(3));
+                    mPaint.setColor(Color.BLACK);
                     mPaint.setShader(new LinearGradient(mRect.left, mRect.top, mRect.right,
-                            mRect.bottom, 0xCC0B0908, 0x402E2725, Shader.TileMode.CLAMP));
+                            mRect.bottom, alpha(blend(mSoftSurface, .6f), .8f),
+                            alpha(mSoftLight, .25f), Shader.TileMode.CLAMP));
                     canvas.drawRoundRect(mRect, d(22), d(22), mPaint);
                     mPaint.setShader(null);
                     mPaint.setStyle(Paint.Style.FILL);
                 } else {
                     mGlow.setMaskFilter(new BlurMaskFilter(d(7), BlurMaskFilter.Blur.NORMAL));
-                    mGlow.setColor(0xE60B0908);
+                    mGlow.setColor(alpha(blend(mSoftSurface, .6f), .9f));
                     canvas.save();
                     canvas.translate(d(4), d(4));
                     canvas.drawRoundRect(mRect, d(22), d(22), mGlow);
                     canvas.restore();
-                    mGlow.setColor(0xFF2E2725);
+                    mGlow.setColor(mSoftLight);
                     canvas.save();
                     canvas.translate(-d(3), -d(3));
                     canvas.drawRoundRect(mRect, d(22), d(22), mGlow);
                     canvas.restore();
-                    fill(canvas, SOFT_SURFACE, 22);
+                    fill(canvas, mSoftSurface, 22);
                 }
                 final int ink = on ? mVivid : 0xBFEDEEF0;
                 if (!wide) {
                     icon(canvas, i, x + w / 2, y + h / 2, 22, ink);
                     return;
                 }
-                remixWideLabels(canvas, i, x, y, w, h, 4, 40, Color.TRANSPARENT, ink,
-                        on ? mVivid : MUTED, false);
+                remixWideLabels(canvas, i, x, y, w, h, 4, 40, Color.TRANSPARENT, ink, false);
                 return;
             }
             default:
@@ -1128,17 +1217,16 @@ public class QsStylePreviewView extends View {
         int bg;
         int chip = Color.TRANSPARENT;
         int ink;
-        int sub;
         float r;
         float chipSize;
         float chipRadius;
         float labelSize = 14;
-        float subSize = 12;
-        switch (mRemixLook) {
+        switch (look()) {
             case LOOK_REMIX:
                 r = 20;
                 bg = on ? Color.TRANSPARENT : 0xFF1E2024;
                 if (on) {
+                    mPaint.setColor(Color.BLACK);
                     mPaint.setShader(new LinearGradient(mRect.left, mRect.top, mRect.right,
                             mRect.bottom, mAccent500, mAccent700, Shader.TileMode.CLAMP));
                     canvas.drawRoundRect(mRect, d(r), d(r), mPaint);
@@ -1146,7 +1234,6 @@ public class QsStylePreviewView extends View {
                 }
                 chip = on ? 0x38FFFFFF : 0xFF2B2E33;
                 ink = on ? Color.WHITE : 0xFFE9EAEC;
-                sub = on ? 0xCCFFFFFF : 0xFF9DA1A7;
                 chipSize = 40;
                 chipRadius = 20;
                 break;
@@ -1155,11 +1242,9 @@ public class QsStylePreviewView extends View {
                 bg = on ? mPrimary : 0x17FFFFFF;
                 chip = on ? alpha(mOnPrimary, .14f) : SURFACE;
                 ink = on ? mOnPrimary : ON_SURFACE;
-                sub = on ? alpha(mOnPrimary, .8f) : MUTED;
                 chipSize = 36;
                 chipRadius = 18;
                 labelSize = 13;
-                subSize = 11;
                 break;
             case LOOK_GLASS:
                 r = 22;
@@ -1170,7 +1255,6 @@ public class QsStylePreviewView extends View {
                 }
                 bg = on ? alpha(mPrimary, .2f) : 0x09FFFFFF;
                 ink = on ? mPrimary : ON_SURFACE;
-                sub = on ? mPrimary : MUTED;
                 chipSize = 44;
                 chipRadius = 22;
                 break;
@@ -1179,7 +1263,6 @@ public class QsStylePreviewView extends View {
                 bg = on ? mPrimary : SURFACE;
                 chip = on ? alpha(mOnPrimary, .14f) : SURFACE;
                 ink = on ? mOnPrimary : ON_SURFACE;
-                sub = on ? alpha(mOnPrimary, .8f) : MUTED;
                 chipSize = 48;
                 chipRadius = 24;
                 break;
@@ -1188,17 +1271,16 @@ public class QsStylePreviewView extends View {
                 bg = wide ? SURFACE : (on ? mPrimary : SURFACE);
                 chip = on ? mPrimary : 0x1FFFFFFF;
                 ink = on ? mOnPrimary : ON_SURFACE;
-                sub = MUTED;
                 chipSize = 56;
                 chipRadius = on ? 16 : 28;
                 break;
         }
         fill(canvas, bg, r);
-        if (mRemixLook == LOOK_GLASS) {
+        if (look() == LOOK_GLASS) {
             outline(canvas, x, y, w, h, r, on ? alpha(mPrimary, .95f) : 0x21FFFFFF);
         }
         if (!wide) {
-            icon(canvas, i, x + w / 2, y + h / 2, mRemixLook == LOOK_COMPACT ? 20 : 24, ink);
+            icon(canvas, i, x + w / 2, y + h / 2, look() == LOOK_COMPACT ? 20 : 24, ink);
             return;
         }
         final float chipLeft = x + 8;
@@ -1210,17 +1292,15 @@ public class QsStylePreviewView extends View {
             canvas.drawRoundRect(mRect, d(chipRadius), d(chipRadius), mPaint);
         }
         int chipInk = ink;
-        if (mRemixLook == LOOK_STOCK) {
+        if (look() == LOOK_STOCK) {
             chipInk = on ? mOnPrimary : ON_SURFACE;
         }
-        icon(canvas, i, chipLeft + chipSize / 2, cy, mRemixLook == LOOK_COMPACT ? 18 : 22, chipInk);
-        final int labelInk = mRemixLook == LOOK_STOCK ? ON_SURFACE : ink;
+        icon(canvas, i, chipLeft + chipSize / 2, cy, look() == LOOK_COMPACT ? 18 : 22, chipInk);
+        final int labelInk = look() == LOOK_STOCK ? ON_SURFACE : ink;
         final float textLeft = chipLeft + chipSize + 8;
-        final float textWidth = x + w - textLeft - (mRemixLook == LOOK_CIRCLES ? 26 : 10);
-        label(canvas, mLabels[i], textLeft, cy - 2, textWidth, labelSize, true, labelInk, false);
-        label(canvas, on ? mOn : mOff, textLeft, cy + subSize + 2, textWidth, subSize, false,
-                sub, false);
-        if (mRemixLook == LOOK_CIRCLES && !mMini) {
+        final float textWidth = x + w - textLeft - (look() == LOOK_CIRCLES ? 26 : 10);
+        label(canvas, label(i), textLeft, cy + 5, textWidth, labelSize, true, labelInk, false);
+        if (look() == LOOK_CIRCLES && !mMini) {
             mPaint.setStyle(Paint.Style.STROKE);
             mPaint.setStrokeWidth(d(2.2f));
             mPaint.setStrokeCap(Paint.Cap.ROUND);
@@ -1232,9 +1312,9 @@ public class QsStylePreviewView extends View {
         }
     }
 
-    /** A wide tile's icon in an optional chip, then its name and state. */
+    /** A wide tile's icon in an optional chip, then its name. */
     private void remixWideLabels(Canvas canvas, int i, float x, float y, float w, float h,
-            float chipLeftPad, float chipSize, int chip, int ink, int sub, boolean caps) {
+            float chipLeftPad, float chipSize, int chip, int ink, boolean caps) {
         final float chipLeft = x + chipLeftPad + 6;
         final float cy = y + h / 2;
         if (chip != Color.TRANSPARENT) {
@@ -1244,15 +1324,12 @@ public class QsStylePreviewView extends View {
         icon(canvas, i, chipLeft + chipSize / 2, cy, 22, ink);
         final float textLeft = chipLeft + chipSize + 6;
         final float textWidth = x + w - textLeft - 10;
-        final String name = caps ? mLabels[i].toUpperCase() : mLabels[i];
-        final String state = ON[i] ? mOn : mOff;
+        final String name = caps ? label(i).toUpperCase() : label(i);
         if (caps) {
-            mono(canvas, name, textLeft, cy - 1, textWidth, 11, ON_SURFACE);
-            mono(canvas, state.toUpperCase(), textLeft, cy + 13, textWidth, 9.5f, sub);
+            mono(canvas, name, textLeft, cy + 4, textWidth, 11, ON_SURFACE);
         } else {
-            label(canvas, name, textLeft, cy - 2, textWidth, 14, true,
-                    mRemixLook == LOOK_BENTO ? ink : ON_SURFACE, false);
-            label(canvas, state, textLeft, cy + 14, textWidth, 12, false, sub, false);
+            label(canvas, name, textLeft, cy + 5, textWidth, 14, true,
+                    look() == LOOK_BENTO ? ink : ON_SURFACE, false);
         }
     }
 
@@ -1306,20 +1383,6 @@ public class QsStylePreviewView extends View {
         mPath.close();
     }
 
-    /** A wide tile's icon in a chip, then its name and state. */
-    private void wide(Canvas canvas, int i, float x, float y, float w, float h, float chipSize,
-            int chip, int ink, int sub) {
-        final float chipLeft = x + 8;
-        final float cy = y + h / 2;
-        mPaint.setColor(chip);
-        canvas.drawCircle(d(chipLeft + chipSize / 2), d(cy), d(chipSize / 2), mPaint);
-        icon(canvas, i, chipLeft + chipSize / 2, cy, 22, ink);
-        final float textLeft = chipLeft + chipSize + 8;
-        final float textWidth = x + w - textLeft - 10;
-        label(canvas, mLabels[i], textLeft, cy - 2, textWidth, 14, true, ink, false);
-        label(canvas, ON[i] ? mOn : mOff, textLeft, cy + 14, textWidth, 12, false, sub, false);
-    }
-
     /** A sun: a ring. */
     private void sun(Canvas canvas, float cx, float cy, int color) {
         mPaint.setColor(color);
@@ -1360,8 +1423,109 @@ public class QsStylePreviewView extends View {
         canvas.drawRoundRect(mRect, d(r), d(r), mPaint);
     }
 
+    /** The icon at i of ICONS, loaded when it is first drawn as a style shows only some. */
+    private Drawable icon(int i) {
+        if (!mIconsLoaded[i]) {
+            mIconsLoaded[i] = true;
+            Drawable icon = null;
+            final String name = iconName(i);
+            final int ownIcon = ownIcon(i);
+            if (ownIcon != 0) {
+                icon = getContext().getDrawable(ownIcon);
+            } else if (mSystemUi != null) {
+                int id = mSystemUi.getResources().getIdentifier(name, "drawable", SYSTEMUI);
+                // A SystemUI without icons of its own for a style uses the common ones.
+                if (id == 0 && ICONS[i] != null) {
+                    id = mSystemUi.getResources().getIdentifier(ICONS[i], "drawable", SYSTEMUI);
+                }
+                icon = id != 0 ? mSystemUi.getDrawable(id) : null;
+            }
+            if (icon == null && i == WIFI) {
+                icon = getContext().getDrawable(R.drawable.qs_style_preview_wifi);
+            }
+            mIcons[i] = icon != null ? icon.mutate() : null;
+            if (mIcons[i] instanceof AnimatedVectorDrawable) {
+                // It is named after the state at its end.
+                final AnimatedVectorDrawable animated = (AnimatedVectorDrawable) mIcons[i];
+                animated.forceAnimationOnUI();
+                animated.start();
+                animated.stop();
+            }
+        }
+        return mIcons[i];
+    }
+
+    /**
+     * The icon at i that is not one of SystemUI, 0 if there is none. The tiles of ColorOS play
+     * clips there, so these are how the clips end.
+     */
+    private int ownIcon(int i) {
+        if (mStyle == COLOROS) {
+            switch (i) {
+                case WIFI: return R.drawable.qs_style_preview_coloros_wifi;
+                case BLUETOOTH: return R.drawable.qs_style_preview_coloros_bluetooth;
+                case AIRPLANE: return R.drawable.qs_style_preview_coloros_airplane;
+                case ROTATE: return R.drawable.qs_style_preview_coloros_rotation;
+                case FLASHLIGHT: return R.drawable.qs_style_preview_coloros_flashlight;
+                case HOTSPOT: return R.drawable.qs_style_preview_coloros_hotspot;
+            }
+        } else if (i == MODES) {
+            return R.drawable.qs_style_preview_modes;
+        } else if (i == WIFI && mStyle != ONEUI) {
+            return R.drawable.qs_style_preview_wifi;
+        }
+        return 0;
+    }
+
+    /** The name of the icon at i of ICONS in SystemUI, which some styles have their own of. */
+    private String iconName(int i) {
+        if (mStyle == COLOROS) {
+            switch (i) {
+                case MODES: return "lg_glyph_moon_fill";
+                case CAST: return "ic_coloros_tile_cast";
+                case BATTERY: return "ic_coloros_tile_battery";
+                case RECORD: return "ic_coloros_tile_screenrecord";
+                case RING: return "ic_coloros_tile_sound";
+                case VIBRATE: return "ic_coloros_tile_sound_vibrate";
+                case SILENT: return "ic_coloros_tile_sound_mute";
+            }
+        } else if (mStyle == ONEUI) {
+            switch (i) {
+                case WIFI: return "ic_oneui_tile_wifi";
+                case BLUETOOTH: return "ic_oneui_tile_bluetooth";
+                case AIRPLANE: return "ic_oneui_tile_airplane";
+                case ROTATE: return "ic_oneui_tile_rotation_on";
+                case FLASHLIGHT: return "ic_oneui_tile_flashlight";
+                case BATTERY: return "ic_oneui_tile_battery";
+                case RECORD: return "ic_oneui_tile_screenrecord";
+                case HOTSPOT: return "ic_oneui_tile_hotspot";
+                case VIBRATE: return "ic_oneui_tile_sound_vibrate";
+                case DARK: return "lg_glyph_moon_fill";
+                case BRIGHTNESS: return "ic_coloros_brightness";
+            }
+        }
+        return ICONS[i];
+    }
+
+    /** The name of a tile. */
+    private String label(int i) {
+        if (!mMini && mLabels[i] == null) {
+            mLabels[i] = text(LABELS[i]);
+        }
+        return mLabels[i] != null ? mLabels[i] : "";
+    }
+
+    /** A string of SystemUI, empty where the text is not drawn or not there. */
+    private String text(String name) {
+        if (mMini || mSystemUi == null) {
+            return "";
+        }
+        final int id = mSystemUi.getResources().getIdentifier(name, "string", SYSTEMUI);
+        return id != 0 ? mSystemUi.getString(id) : "";
+    }
+
     private void icon(Canvas canvas, int i, float cx, float cy, float size, int color) {
-        final Drawable icon = mIcons[i];
+        final Drawable icon = icon(i);
         if (icon == null) {
             return;
         }
@@ -1386,6 +1550,13 @@ public class QsStylePreviewView extends View {
         final float textWidth = mText.measureText(fitted, 0, fitted.length());
         final float start = centered ? d(x) - textWidth / 2 : d(x);
         canvas.drawText(fitted, 0, fitted.length(), start, d(baseline), mText);
+    }
+
+    /** The color with this much black in it. */
+    private static int blend(int color, float black) {
+        final float keep = 1 - black;
+        return Color.rgb(Math.round(Color.red(color) * keep),
+                Math.round(Color.green(color) * keep), Math.round(Color.blue(color) * keep));
     }
 
     private static int alpha(int color, float alpha) {

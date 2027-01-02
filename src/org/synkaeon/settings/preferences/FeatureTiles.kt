@@ -132,6 +132,17 @@ class PageHeroPreference(context: Context, attrs: AttributeSet?) :
             notifyChanged()
         }
 
+    private var secondTitle: CharSequence = ""
+    private var secondValue: CharSequence = ""
+
+    /** Shows another value with its own title next to the first one. */
+    fun setSecondValue(title: CharSequence, value: CharSequence) {
+        if (secondTitle == title && secondValue == value) return
+        secondTitle = title
+        secondValue = value
+        notifyChanged()
+    }
+
     init {
         layoutResource = R.layout.page_hero
         isVisible = AeonLabStyle.isExpressive(context)
@@ -141,5 +152,9 @@ class PageHeroPreference(context: Context, attrs: AttributeSet?) :
     override fun onBindViewHolder(holder: PreferenceViewHolder) {
         super.onBindViewHolder(holder)
         (holder.findViewById(R.id.hero_value) as TextView).text = value
+        holder.findViewById(R.id.hero_second)!!.visibility =
+            if (secondValue.isEmpty()) View.GONE else View.VISIBLE
+        (holder.findViewById(R.id.hero_second_title) as TextView).text = secondTitle
+        (holder.findViewById(R.id.hero_second_value) as TextView).text = secondValue
     }
 }

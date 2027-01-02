@@ -17,12 +17,13 @@ import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.search.BaseSearchIndexProvider
 import org.synkaeon.settings.preferences.SystemSettingListPreference
+import org.synkaeon.settings.preferences.colorpicker.SystemSettingColorPickerPreference
 
 class GradientSettings : SettingsPreferenceFragment() {
 
     private lateinit var colorModePref: SystemSettingListPreference
-    private lateinit var startColorPref: Preference
-    private lateinit var endColorPref: Preference
+    private lateinit var startColorPref: SystemSettingColorPickerPreference
+    private lateinit var endColorPref: SystemSettingColorPickerPreference
 
     private val resolver: ContentResolver
         get() = requireContext().contentResolver
@@ -55,6 +56,18 @@ class GradientSettings : SettingsPreferenceFragment() {
             UserHandle.USER_CURRENT
         )
         updateCustomColorPrefs(mode == 1)
+        syncCustomColor(startColorPref, com.android.internal.R.color.materialColorPrimary)
+        syncCustomColor(endColorPref, com.android.internal.R.color.materialColorSecondary)
+    }
+
+    // SystemUI draws the accent color for a color that was not picked, which it reads as 0.
+    private fun syncCustomColor(pref: SystemSettingColorPickerPreference, accentRes: Int) {
+        val accent = requireContext().getColor(accentRes)
+        pref.setDefaultValue(accent)
+        val picked = Settings.System.getIntForUser(
+            resolver, pref.key, 0, UserHandle.USER_CURRENT
+        )
+        if (picked == 0) pref.setColor(accent)
     }
 
     // Hide (rather than disable) the custom colors unless custom mode is active.
@@ -71,10 +84,6 @@ class GradientSettings : SettingsPreferenceFragment() {
         private const val KEY_CUSTOM_GRADIENT_COLOR_MODE = "custom_gradient_color_mode"
         private const val KEY_CUSTOM_GRADIENT_START_COLOR = "custom_gradient_start_color"
         private const val KEY_CUSTOM_GRADIENT_END_COLOR = "custom_gradient_end_color"
-
-        // Keep in sync with android:defaultValue in gradient_settings.xml.
-        private const val DEFAULT_START_COLOR = 0xFFFF0000.toInt()
-        private const val DEFAULT_END_COLOR = 0xFFFF0000.toInt()
 
         @JvmStatic
         fun reset(context: Context) {
@@ -96,11 +105,11 @@ class GradientSettings : SettingsPreferenceFragment() {
                 UserHandle.USER_CURRENT
             )
             Settings.System.putIntForUser(
-                resolver, Settings.System.CUSTOM_GRADIENT_START_COLOR, DEFAULT_START_COLOR,
+                resolver, Settings.System.CUSTOM_GRADIENT_START_COLOR, 0,
                 UserHandle.USER_CURRENT
             )
             Settings.System.putIntForUser(
-                resolver, Settings.System.CUSTOM_GRADIENT_END_COLOR, DEFAULT_END_COLOR,
+                resolver, Settings.System.CUSTOM_GRADIENT_END_COLOR, 0,
                 UserHandle.USER_CURRENT
             )
             Settings.System.putIntForUser(

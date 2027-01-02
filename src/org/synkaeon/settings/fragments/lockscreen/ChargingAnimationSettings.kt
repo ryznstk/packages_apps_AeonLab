@@ -45,6 +45,7 @@ import com.android.settingslib.search.SearchIndexable
 
 import org.synkaeon.settings.fragments.lockscreen.chargingstyles.ChargingStyleView
 import org.synkaeon.settings.fragments.lockscreen.chargingstyles.HyperBubblesView
+import org.synkaeon.settings.fragments.lockscreen.chargingstyles.HyperRingsView
 import org.synkaeon.settings.fragments.lockscreen.chargingstyles.OneUiCapsuleView
 import org.synkaeon.settings.fragments.lockscreen.chargingstyles.OriginOrbView
 import org.synkaeon.settings.fragments.lockscreen.chargingstyles.SuperChargeView
@@ -112,6 +113,7 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
         private const val PLUG_HYPEROS = 2
         private const val PLUG_ORIGINOS = 3
         private const val PLUG_SUPERCHARGE = 4
+        private const val PLUG_HYPEROS_RINGS = 5
         private val PREVIEW_KEYS = arrayOf(
             KEY_STYLE, KEY_COLOR_MODE, KEY_RIPPLE_OPACITY, KEY_GLOW_INTENSITY, KEY_ARC_COUNT,
             KEY_PLUG
@@ -227,7 +229,7 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
 
     private fun syncChips() {
         val group = styleChips ?: return
-        val current = if (plugMode) readInt(KEY_PLUG, PLUG_DEFAULT).coerceIn(0, 4)
+        val current = if (plugMode) readInt(KEY_PLUG, PLUG_DEFAULT).coerceIn(0, 5)
         else readInt(KEY_STYLE, 0).coerceIn(0, 7)
         for (i in 0 until group.childCount) {
             val chip = group.getChildAt(i)
@@ -293,6 +295,7 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
             PLUG_HYPEROS -> HyperBubblesView(context)
             PLUG_ORIGINOS -> OriginOrbView(context)
             PLUG_SUPERCHARGE -> SuperChargeView(context)
+            PLUG_HYPEROS_RINGS -> HyperRingsView(context)
             else -> null
         }
     }

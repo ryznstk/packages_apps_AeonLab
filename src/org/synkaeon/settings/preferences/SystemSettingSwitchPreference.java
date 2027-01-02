@@ -14,6 +14,8 @@ import lineageos.preference.SelfRemovingSwitchPreference;
 
 public class SystemSettingSwitchPreference extends SelfRemovingSwitchPreference {
 
+    private boolean mLoading;
+
     public SystemSettingSwitchPreference(Context context, AttributeSet attrs, int defStyle) {
         super(context, attrs, defStyle);
     }
@@ -24,6 +26,19 @@ public class SystemSettingSwitchPreference extends SelfRemovingSwitchPreference 
 
     public SystemSettingSwitchPreference(Context context) {
         super(context);
+    }
+
+    /** Shows the default of an absent setting without storing it. */
+    @Override
+    protected void onSetInitialValue(boolean restorePersistedValue, Object defaultValue) {
+        mLoading = true;
+        super.onSetInitialValue(restorePersistedValue, defaultValue);
+        mLoading = false;
+    }
+
+    @Override
+    protected boolean persistBoolean(boolean value) {
+        return mLoading || super.persistBoolean(value);
     }
 
     @Override

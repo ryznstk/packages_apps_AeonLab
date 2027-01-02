@@ -18,24 +18,67 @@
             android:orientation="vertical"
             android:padding="24dp">
 
-            <TextView
-                android:id="@android:id/title"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textAlignment="viewStart"
-                android:textAppearance="@style/TextAppearance.SettingsLib.BodyMedium"
-                android:textColor="@color/settingslib_materialColorOnPrimaryContainer" />
+                android:orientation="horizontal"
+                android:baselineAligned="false">
 
-            <TextView
-                android:id="@+id/hero_value"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginVertical="4dp"
-                android:ellipsize="end"
-                android:maxLines="2"
-                android:textAlignment="viewStart"
-                android:textAppearance="@style/TextAppearance.SettingsLib.DisplaySmall.Emphasized"
-                android:textColor="@color/settingslib_materialColorOnPrimaryContainer" />
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@android:id/title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAlignment="viewStart"
+                        android:textAppearance="@style/TextAppearance.SettingsLib.BodyMedium"
+                        android:textColor="@color/settingslib_materialColorOnPrimaryContainer" />
+
+                    <TextView
+                        android:id="@+id/hero_value"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="4dp"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:textAlignment="viewStart"
+                        android:textAppearance="@style/TextAppearance.SettingsLib.DisplaySmall.Emphasized"
+                        android:textColor="@color/settingslib_materialColorOnPrimaryContainer" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/hero_second"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical"
+                    android:layout_marginStart="16dp"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:id="@+id/hero_second_title"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAlignment="viewStart"
+                        android:textAppearance="@style/TextAppearance.SettingsLib.BodyMedium"
+                        android:textColor="@color/settingslib_materialColorOnPrimaryContainer" />
+
+                    <TextView
+                        android:id="@+id/hero_second_value"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="4dp"
+                        android:ellipsize="end"
+                        android:maxLines="2"
+                        android:textAlignment="viewStart"
+                        android:textAppearance="@style/TextAppearance.SettingsLib.DisplaySmall.Emphasized"
+                        android:textColor="@color/settingslib_materialColorOnPrimaryContainer" />
+                </LinearLayout>
+            </LinearLayout>
 
             <TextView
                 android:id="@android:id/summary"

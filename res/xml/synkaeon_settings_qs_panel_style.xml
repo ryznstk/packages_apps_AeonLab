@@ -14,12 +14,14 @@
         android:selectable="false"
         settings:searchable="false" />
 
+    <!-- Hidden: the thumbnails write through it, and search finds the styles by its entries. -->
     <org.synkaeon.settings.preferences.SystemSettingListPreference
         android:key="qs_panel_style"
         android:title="@string/qs_panel_style_title"
         android:entries="@array/qs_panel_style_entries"
         android:entryValues="@array/qs_panel_style_values"
-        android:defaultValue="0" />
+        android:defaultValue="0"
+        settings:isPreferenceVisible="false" />
 
     <!-- The rows of the looks are added by QsPanelStyleSettings. -->
     <org.synkaeon.settings.preferences.SectionPreferenceCategory

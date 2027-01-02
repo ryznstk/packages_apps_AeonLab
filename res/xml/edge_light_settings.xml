@@ -8,7 +8,7 @@
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
     android:title="@string/edge_light_title">
 
-    <com.android.settingslib.widget.LayoutPreference
+    <org.synkaeon.settings.preferences.DevicePicturePreference
         android:key="edge_light_preview"
         android:layout="@layout/edge_light_preview"
         android:selectable="false"

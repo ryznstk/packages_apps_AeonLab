@@ -772,8 +772,6 @@
     <!-- Quick settings -->
     <string name="quick_settings_interface_category">Интерфейс</string>
     <string name="qs_panel_style_title">Стиль панели быстрых настроек</string>
-    <string name="qs_style_preview_on">Вкл.</string>
-    <string name="qs_style_preview_off">Выкл.</string>
     <string name="qs_panel_style_card">Карточки</string>
     <string name="qs_remix_style_title">Стиль «Ремикс»</string>
     <string name="quick_settings_layout_category_title">Расположение</string>

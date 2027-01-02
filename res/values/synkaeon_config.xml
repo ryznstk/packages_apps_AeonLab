@@ -4,6 +4,9 @@
      SPDX-License-Identifier: Apache-2.0
 -->
 <resources>
+    <!-- Whether the pictures of the device show a tablet instead of a phone -->
+    <bool name="device_pictures_large_screen">false</bool>
+
     <!-- Edge light -->
     <integer name="edge_light_preview_pulse_duration_ms">6000</integer>
 </resources>

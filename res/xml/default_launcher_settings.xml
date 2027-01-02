@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen xmlns:android="http://schemas.android.com/apk/res/android"
+    android:title="@string/default_launcher_title">
+
+    <org.synkaeon.settings.fragments.miscellaneous.DefaultLauncherPreference
+        android:key="default_launcher_picker" />
+
+</PreferenceScreen>

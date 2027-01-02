@@ -15,7 +15,8 @@
         android:selectable="false"
         settings:searchable="false" />
 
-    <!-- The value is worked out from volume_panel_style and cos_volume, see the fragment. -->
+    <!-- The value is worked out from volume_panel_style and cos_volume, see the fragment. Hidden:
+         the thumbnails write through it, and search finds the styles by its entries. -->
     <androidx.preference.ListPreference
         android:key="volume_panel_style"
         android:title="@string/volume_panel_style_title"
@@ -23,6 +24,7 @@
         android:entryValues="@array/volume_panel_style_values"
         android:persistent="false"
         android:defaultValue="0"
-        app:useSimpleSummaryProvider="true" />
+        app:useSimpleSummaryProvider="true"
+        settings:isPreferenceVisible="false" />
 
 </PreferenceScreen>

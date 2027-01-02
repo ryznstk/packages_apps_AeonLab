@@ -104,15 +104,17 @@ class LiquidGlassTabBarApps : SettingsPreferenceFragment() {
         putList(KEY_FLOAT, floating)
     }
 
-    private companion object {
-        const val KEY_CATEGORY = "liquid_glass_tab_bars_apps_category"
-        const val KEY_EXCLUDED = "liquid_glass_tab_bars_excluded"
-        const val KEY_FLOAT = "liquid_glass_tab_bars_float"
+    companion object {
+        private const val KEY_CATEGORY = "liquid_glass_tab_bars_apps_category"
+        private const val KEY_EXCLUDED = "liquid_glass_tab_bars_excluded"
+        private const val KEY_FLOAT = "liquid_glass_tab_bars_float"
+        /** The settings that this page stores. */
+        internal val KEYS = listOf(KEY_EXCLUDED, KEY_FLOAT)
         // Same as in LiquidTabBars of the framework.
-        const val DEFAULT_EXCLUDED = "com.google.android.apps.photos"
-        const val MODE_OFF = 0
-        const val MODE_GLASS = 1
-        const val MODE_FLOAT = 2
+        private const val DEFAULT_EXCLUDED = "com.google.android.apps.photos"
+        private const val MODE_OFF = 0
+        private const val MODE_GLASS = 1
+        private const val MODE_FLOAT = 2
     }
 
     override fun getMetricsCategory(): Int = MetricsProto.MetricsEvent.VIEW_UNKNOWN

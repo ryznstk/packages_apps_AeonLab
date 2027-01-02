@@ -10,7 +10,7 @@
 
     <org.synkaeon.settings.utils.PreviewStage
         android:layout_width="match_parent"
-        android:layout_height="@dimen/preview_stage_height_tall">
+        android:layout_height="@dimen/qs_style_preview_height">
 
         <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
             android:id="@+id/qs_style_preview"

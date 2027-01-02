@@ -34,30 +34,41 @@ public class LayoutSettings extends SettingsPreferenceFragment {
 
     public static final String TAG = "LayoutSettings";
 
+    private static final String KEY_HERO = "qs_layout_hero";
     private static final String KEY_COLUMNS = "qs_tiles_columns";
     private static final String KEY_ROWS = "qs_tiles_rows";
+    private static final String KEY_COLUMNS_LANDSCAPE = "qs_tiles_columns_landscape";
+    private static final String KEY_ROWS_LANDSCAPE = "qs_tiles_rows_landscape";
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         addPreferencesFromResource(R.xml.qs_layout_settings);
-        final CustomSeekBarPreference columns = findPreference(KEY_COLUMNS);
-        final CustomSeekBarPreference rows = findPreference(KEY_ROWS);
-        columns.setOnPreferenceChangeListener((preference, value) -> {
-            showLayout((Integer) value, rows.getValue());
-            return true;
-        });
-        rows.setOnPreferenceChangeListener((preference, value) -> {
-            showLayout(columns.getValue(), (Integer) value);
-            return true;
-        });
+        for (String key : new String[] {
+                KEY_COLUMNS, KEY_ROWS, KEY_COLUMNS_LANDSCAPE, KEY_ROWS_LANDSCAPE}) {
+            findPreference(key).setOnPreferenceChangeListener((preference, value) -> {
+                showLayout(preference.getKey(), (Integer) value);
+                return true;
+            });
+        }
         // The sliders read their values when they are attached to the page.
-        showLayout(columns.getValue(), rows.getValue());
+        showLayout(null, 0);
     }
 
-    private void showLayout(int columns, int rows) {
-        final PageHeroPreference hero = findPreference("qs_layout_hero");
-        hero.setValue(getString(R.string.qs_layout_hero_value, columns, rows));
+    /** {@code changed} is the slider that is about to take {@code value}. */
+    private void showLayout(String changed, int value) {
+        final PageHeroPreference hero = findPreference(KEY_HERO);
+        hero.setValue(getLayoutSize(KEY_COLUMNS, KEY_ROWS, changed, value));
+        hero.setSecondValue(getString(R.string.qs_layout_hero_landscape),
+                getLayoutSize(KEY_COLUMNS_LANDSCAPE, KEY_ROWS_LANDSCAPE, changed, value));
+    }
+
+    private String getLayoutSize(String columnsKey, String rowsKey, String changed, int value) {
+        final CustomSeekBarPreference columns = findPreference(columnsKey);
+        final CustomSeekBarPreference rows = findPreference(rowsKey);
+        return getString(R.string.qs_layout_hero_value,
+                columnsKey.equals(changed) ? value : columns.getValue(),
+                rowsKey.equals(changed) ? value : rows.getValue());
     }
 
     @Override

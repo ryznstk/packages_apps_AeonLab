@@ -772,8 +772,6 @@
     <!-- Quick settings -->
     <string name="quick_settings_interface_category">Interfaz</string>
     <string name="qs_panel_style_title">Estilo del panel QS</string>
-    <string name="qs_style_preview_on">Activado</string>
-    <string name="qs_style_preview_off">Desactivado</string>
     <string name="qs_panel_style_card">Tarjeta</string>
     <string name="qs_remix_style_title">Estilo Remix</string>
     <string name="quick_settings_layout_category_title">Distribución de ajustes rápidos</string>

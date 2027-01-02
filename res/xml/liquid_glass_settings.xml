@@ -48,6 +48,18 @@
             android:dependency="liquid_glass"
             android:defaultValue="60" />
 
+        <!-- Dispersion, only for the iOS style -->
+        <org.synkaeon.settings.preferences.SecureSettingSeekBarPreference
+            android:key="liquid_glass_dispersion"
+            android:title="@string/liquid_glass_dispersion_title"
+            android:summary="@string/liquid_glass_dispersion_summary"
+            android:max="100"
+            settings:min="0"
+            settings:interval="1"
+            settings:units="%"
+            android:dependency="liquid_glass"
+            android:defaultValue="0" />
+
         <!-- Slider colors, for the stock Quick Settings style -->
         <org.synkaeon.settings.preferences.SecureSettingListPreference
             android:key="liquid_glass_slider_style"

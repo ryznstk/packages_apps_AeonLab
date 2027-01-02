@@ -764,8 +764,6 @@
     <!-- Quick settings -->
     <string name="quick_settings_interface_category">Arayüz</string>
     <string name="qs_panel_style_title">Hızlı ayarlar paneli stili</string>
-    <string name="qs_style_preview_on">Açık</string>
-    <string name="qs_style_preview_off">Kapalı</string>
     <string name="qs_panel_style_card">Kart</string>
     <string name="qs_remix_style_title">Remiks stili</string>
     <string name="quick_settings_layout_category_title">Düzen</string>
