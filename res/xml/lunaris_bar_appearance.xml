@@ -22,6 +22,12 @@
             android:persistent="false" />
 
         <SwitchPreferenceCompat
+            android:key="depth_glass"
+            android:title="@string/lunaris_bar_depth_glass"
+            android:summary="@string/lunaris_bar_depth_glass_description"
+            android:persistent="false" />
+
+        <SwitchPreferenceCompat
             android:key="capsule_blur"
             android:title="@string/lunaris_bar_capsule_blur"
             android:persistent="false" />

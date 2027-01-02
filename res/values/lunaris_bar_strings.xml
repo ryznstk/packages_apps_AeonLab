@@ -97,6 +97,8 @@
     <string name="lunaris_bar_day">Day</string>
     <string name="lunaris_bar_delay">Delay</string>
     <string name="lunaris_bar_delete">Delete</string>
+    <string name="lunaris_bar_depth_glass">Depth glass cards</string>
+    <string name="lunaris_bar_depth_glass_description">Renders expanded cards with translucent depth glass and subtle refraction.</string>
     <string name="lunaris_bar_diamond">Diamond</string>
     <string name="lunaris_bar_disable_in_landscape">Disable in landscape</string>
     <string name="lunaris_bar_dismiss">Dismiss until next event</string>
