@@ -38,11 +38,11 @@ import androidx.preference.ListPreference
 import com.android.internal.logging.nano.MetricsProto
 import com.android.internal.util.synkaeon.VibrationUtils
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settingslib.Utils
 import com.android.settingslib.search.SearchIndexable
 
+import org.synkaeon.settings.fragments.AeonLabPageFragment
 import org.synkaeon.settings.fragments.lockscreen.chargingstyles.ChargingStyleView
 import org.synkaeon.settings.fragments.lockscreen.chargingstyles.HyperBubblesView
 import org.synkaeon.settings.fragments.lockscreen.chargingstyles.HyperRingsView
@@ -52,7 +52,7 @@ import org.synkaeon.settings.fragments.lockscreen.chargingstyles.SuperChargeView
 import org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
 
 @SearchIndexable
-class ChargingAnimationSettings : SettingsPreferenceFragment(),
+class ChargingAnimationSettings : AeonLabPageFragment(),
     Preference.OnPreferenceChangeListener {
 
     private var animationStylePref: ListPreference? = null
@@ -140,7 +140,7 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
                 val style = Settings.System.getInt(
                     context.contentResolver,
                     "charging_animation_style",
-                    STYLE_PLASMA
+                    STYLE_BUBBLE_STREAM
                 )
 
                 keys.addAll(getHiddenKeysForStyle(style))
@@ -375,18 +375,15 @@ class ChargingAnimationSettings : SettingsPreferenceFragment(),
 
     override fun onPreferenceChange(preference: Preference, newValue: Any): Boolean {
         if (preference.key == "charging_animation_style") {
-            updatePreferenceVisibility()
+            // The new style is only stored after this returns
+            updatePreferenceVisibility(newValue.toString().toInt())
         }
         return true
     }
 
-    private fun updatePreferenceVisibility() {
-        val style = Settings.System.getInt(
-            contentResolver,
-            "charging_animation_style",
-            STYLE_PLASMA
-        )
-
+    private fun updatePreferenceVisibility(
+        style: Int = readInt(KEY_STYLE, STYLE_BUBBLE_STREAM)
+    ) {
         when (style) {
             STYLE_BUBBLE_STREAM -> {
                 rippleOpacityPref?.isVisible = true

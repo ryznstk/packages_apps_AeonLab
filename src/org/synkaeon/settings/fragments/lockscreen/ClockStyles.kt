@@ -29,16 +29,23 @@ import androidx.preference.Preference
 
 import com.android.settings.R
 import com.android.settings.preferences.BasePreferenceFragment
+import com.android.settings.search.BaseSearchIndexProvider
+import com.android.settingslib.search.SearchIndexable
 
 import org.synkaeon.settings.preferences.showConfirmDialog
 import org.synkaeon.settings.utils.ImageUtils
 import org.synkaeon.settings.utils.PreferenceUtils
 
+@SearchIndexable
 class ClockStyles : BasePreferenceFragment(R.xml.clock_styles),
     Preference.OnPreferenceChangeListener {
 
     companion object {
+        @JvmField
+        val SEARCH_INDEX_DATA_PROVIDER = BaseSearchIndexProvider(R.xml.clock_styles)
+
         private const val KEY_CUSTOM_AOD_IMAGE = "lockscreen_custom_image"
+        private const val KEY_CUSTOM_AOD_IMAGE_ENABLED = "custom_aod_image_enabled"
         private const val CUSTOM_IMAGE_REQUEST_CODE = 1001
     }
 
@@ -132,6 +139,21 @@ class ClockStyles : BasePreferenceFragment(R.xml.clock_styles),
     private fun updateCustomImagePreference() {
         val pref = mCustomImagePreference ?: return
         val ctx = context ?: return
+
+        // SystemUI shows the image above a custom clock only
+        val customClock = Settings.Secure.getIntForUser(
+            ctx.contentResolver,
+            Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE,
+            0,
+            UserHandle.USER_CURRENT
+        ) != 0
+        findPreference<Preference>(KEY_CUSTOM_AOD_IMAGE_ENABLED)?.let {
+            it.isEnabled = customClock
+            it.setSummary(
+                if (customClock) R.string.lockscreen_custom_image_summary
+                else R.string.lockscreen_custom_image_needs_clock
+            )
+        }
 
         val imagePath = Settings.System.getString(ctx.contentResolver, "custom_aod_image_uri")
         pref.summary = imagePath ?: ctx.getString(R.string.lockscreen_custom_image_pick_summary)

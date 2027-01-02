@@ -17,7 +17,8 @@
 <PreferenceScreen
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
-    xmlns:lineage="http://schemas.android.com/apk/res-auto">
+    xmlns:lineage="http://schemas.android.com/apk/res-auto"
+    android:title="@string/lockscreen_custom_clock_style_title">
 
     <org.synkaeon.settings.preferences.DevicePicturePreference
         android:key="clock_preview"
@@ -44,10 +45,10 @@
         <org.synkaeon.settings.preferences.SecureSettingListPreference
             android:key="lock_screen_custom_clock_color_mode"
             android:title="@string/lockscreen_custom_clock_color_mode_title"
-            android:entries="@array/lockscreen_custom_clock_color_mode_entries"
-            android:entryValues="@array/lockscreen_custom_clock_color_mode_values"
+            android:entries="@array/lockscreen_clock_color_entries"
+            android:entryValues="@array/lockscreen_clock_color_values"
             android:summary="%s"
-            android:defaultValue="default" />
+            android:defaultValue="auto" />
 
         <Preference
             android:key="lock_screen_custom_clock_custom_color"

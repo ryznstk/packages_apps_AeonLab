@@ -130,4 +130,32 @@
                 android:text="@string/volume_panel_style_plasma" />
         </LinearLayout>
     </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            style="@style/QsStylePreviewThumbItem">
+
+            <org.synkaeon.settings.fragments.themes.VolumePanelPreviewView
+                android:id="@+id/volume_panel_thumb_hyperos"
+                style="@style/VolumePanelPreviewThumb" />
+
+            <TextView
+                android:id="@+id/volume_panel_thumb_hyperos_title"
+                style="@style/QsStylePreviewThumbTitle"
+                android:text="@string/volume_panel_style_hyperos" />
+        </LinearLayout>
+
+        <!-- Keep the column as wide as those above. -->
+        <Space style="@style/QsStylePreviewThumbItem" />
+
+        <Space style="@style/QsStylePreviewThumbItem" />
+
+        <Space style="@style/QsStylePreviewThumbItem" />
+    </LinearLayout>
 </LinearLayout>

@@ -47,6 +47,7 @@ public class Themes extends TilePageFragment {
     private static final String KEY_EMOJI = "persist.sys.ax_emoji_style";
     private static final String KEY_FONT = "system_font";
     private static final String KEY_ICONS_CATEGORY = "themes_icons_category";
+    private static final String KEY_LOCK_GLYMPS = "lock_glymps_enabled";
     private static final String KEY_LOCK_SOUND = "lock_sound";
     private static final String KEY_NAVBAR_ICONS = "android.theme.customization.navbar";
     private static final String KEY_SHADE_COLOR_STYLE = "shade_color_style";
@@ -115,6 +116,12 @@ public class Themes extends TilePageFragment {
         if (mNavbarIcons != null && isGestureNavigationEnabled(context)) {
             mIconsCategory.removePreference(mNavbarIcons);
         }
+
+        final Preference lockGlymps = findPreference(KEY_LOCK_GLYMPS);
+        lockGlymps.setOnPreferenceChangeListener((preference, enabled) -> {
+            LockGlympsSettings.setEnabled(getContext(), (Boolean) enabled);
+            return true;
+        });
 
         updateBootAnimationSummary();
         updateFontSummary();

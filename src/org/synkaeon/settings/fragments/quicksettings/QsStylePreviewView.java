@@ -34,6 +34,8 @@ import android.view.ViewOutlineProvider;
 
 import com.android.settings.R;
 
+import org.synkaeon.settings.fragments.lockscreen.chargingstyles.OneUiFont;
+
 import java.util.Arrays;
 
 /**
@@ -53,7 +55,8 @@ public class QsStylePreviewView extends View {
     public static final int MYUI = 5;
     public static final int HARMONY = 6;
     public static final int ONEUI = 7;
-    public static final int AXION = 8;
+    public static final int HYPEROS = 8;
+    public static final int AXION = 9;
 
     // The Remix looks, the values of "qs_remix_style" and QsStyle in SystemUI.
     // 7 belonged to RR's Catalyxx glass, which Liquid Glass replaces.
@@ -76,6 +79,12 @@ public class QsStylePreviewView extends View {
     public static final int NOTHING_COLORS_CLASSIC = 0;
     public static final int NOTHING_COLORS_FLAT = 1;
     public static final int NOTHING_COLORS_TRANSLUCENT = 2;
+
+    /** The tile colors of ColorOS in Settings.System, the values of ColorOsTileColors. */
+    static final String KEY_COLOROS_TILE_COLORS = "qs_coloros_tile_colors";
+    private static final int COLOROS_COLORS_FOLLOW_SHADE = 0;
+    private static final int COLOROS_COLORS_BLUE = 1;
+    private static final int COLOROS_COLORS_COLORFUL = 2;
 
     // The width of the tiles in the Card and Remix panels, and what the slider leaves for the
     // button beside it.
@@ -116,7 +125,7 @@ public class QsStylePreviewView extends View {
         "qs_auto_rotate_icon_on", "qs_flashlight_icon_off", "qs_battery_saver_icon_off",
         "ic_alarm", "qs_screen_record_icon_off", "qs_hotspot_icon_off",
         "qs_light_dark_theme_icon_off", "ic_qs_brightness_auto_on", "ic_volume_media",
-        "ic_coloros_brightness", "ic_coloros_volume", "ic_speaker_on",
+        null, null, "ic_speaker_on",
         "ic_volume_ringer_vibrate", "ic_speaker_mute", "ic_music_note",
     };
     private static final String[] LABELS = {
@@ -147,15 +156,20 @@ public class QsStylePreviewView extends View {
     private static final int SHADE_GLASS = 1;
     private static final int SHADE_GLASS_COLOROS = 2;
     private static final int SHADE_COLOROS = 3;
-    private static final int COLOROS_BLUE = 0xFF0068FF;
+    private static final int COLOROS_BLUE = 0xFF0066FF;
+    private static final int COLOROS_WHITE = 0xCCFFFFFF;
     private static final int COLOROS_RED = 0xFFDB382C;
     private static final int HARMONY_BLUE = 0xFF0A59F7;
+    private static final int HYPEROS_BLUE = 0xFF3482FF;
+    private static final int HYPEROS_ORANGE = 0xFFFF9F05;
     private static final int DARK_INK = 0xFF1A1A1A;
 
     private final Paint mPaint = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint mGlow = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint mFade = new Paint();
     private final TextPaint mText = new TextPaint(Paint.ANTI_ALIAS_FLAG);
+    private final Typeface mOneUiBold;
+    private final Typeface mOneUiRegular;
     private final RectF mRect = new RectF();
     private final Path mPath = new Path();
     private final Drawable[] mIcons = new Drawable[ICONS.length];
@@ -175,6 +189,9 @@ public class QsStylePreviewView extends View {
     // The bright accent the newer Remix looks fill with, and the ink on it.
     private final int mVivid;
     private final int mVividInk;
+    // The text of HyperOS, null where the user has picked a font of their own.
+    private final Typeface mHyperOsText;
+    private final Typeface mHyperOsTitle;
     private final float mDensity;
     // The corner radius of the thumbnails.
     private final float mCardRadius;
@@ -204,6 +221,8 @@ public class QsStylePreviewView extends View {
 
     public QsStylePreviewView(Context context, AttributeSet attrs) {
         super(context, attrs);
+        mOneUiBold = OneUiFont.typeface(context, 600);
+        mOneUiRegular = OneUiFont.typeface(context, 400);
         mDensity = getResources().getDisplayMetrics().density;
         mCardRadius = getResources().getDimension(R.dimen.preview_card_corner_radius);
         mFade.setXfermode(new PorterDuffXfermode(PorterDuff.Mode.DST_IN));
@@ -219,6 +238,8 @@ public class QsStylePreviewView extends View {
         mSoftLight = context.getColor(android.R.color.system_neutral1_800);
         mShadeLight = context.getColor(android.R.color.system_accent2_200);
         mShadeDark = context.getColor(android.R.color.system_accent2_800);
+        mHyperOsText = hyperOsFont(400);
+        mHyperOsTitle = hyperOsFont(500);
         Context systemUi = null;
         try {
             systemUi = context.createPackageContext(SYSTEMUI, 0);
@@ -399,6 +420,7 @@ public class QsStylePreviewView extends View {
             case NOTHING: return 32;
             case MYUI: return 20.6f;
             case HARMONY: return 18.5f;
+            case HYPEROS: return 33.8f;
             default: return 16.5f;
         }
     }
@@ -420,6 +442,9 @@ public class QsStylePreviewView extends View {
                 break;
             case HARMONY:
                 drawHarmony(canvas);
+                break;
+            case HYPEROS:
+                drawHyperOs(canvas);
                 break;
             default:
                 drawOneUi(canvas);
@@ -468,10 +493,16 @@ public class QsStylePreviewView extends View {
             case COLOROS:
                 final int shade = colorOSShade();
                 final boolean light = isColorOSLight();
-                // What is on has a color of its own in Dual Shade, on a white circle if dark.
-                mColorOSAccents = secure(Settings.Secure.DUAL_SHADE, 1) != 0;
+                final int tileColors = Settings.System.getIntForUser(
+                        getContext().getContentResolver(), KEY_COLOROS_TILE_COLORS,
+                        COLOROS_COLORS_FOLLOW_SHADE, UserHandle.USER_CURRENT);
+                // Unknown values follow the shade, as in SystemUI.
+                mColorOSAccents = tileColors == COLOROS_COLORS_COLORFUL
+                        || (tileColors != COLOROS_COLORS_BLUE
+                                && secure(Settings.Secure.DUAL_SHADE, 1) != 0);
                 mWhiteCircles = mColorOSAccents && !light;
-                mActive = mWhiteCircles ? Color.WHITE : COLOROS_BLUE;
+                mFill = COLOROS_WHITE;
+                mActive = mWhiteCircles ? COLOROS_WHITE : COLOROS_BLUE;
                 mInkOnActive = mWhiteCircles ? COLOROS_BLUE : Color.WHITE;
                 if (light) {
                     mSurface = 0x8CFFFFFF;
@@ -507,11 +538,24 @@ public class QsStylePreviewView extends View {
                 mFill = HARMONY_BLUE;
                 mFillInk = Color.WHITE;
                 break;
+            case HYPEROS:
+                mSurface = night ? 0x66000000 : 0x80000000;
+                mRim = Color.TRANSPARENT;
+                mActive = 0xEBFFFFFF;
+                mInk = Color.WHITE;
+                mInkOnActive = HYPEROS_BLUE;
+                mTrack = mSurface;
+                mFill = 0xEBFFFFFF;
+                break;
             default:
-                mChip = 0x40000000;
+                mActive = night ? 0xFFD5D5D5 : 0xFFFCFCFF;
+                mInkOnActive = 0xD9252528;
+                mChip = night ? 0x40FFFFFF : 0x40000000;
+                mFill = night ? 0xFFE5E5E5 : Color.WHITE;
+                mFillInk = 0xFF252525;
                 break;
         }
-        mInkOff = mStyle == ONEUI ? alpha(mInk, .6f) : mInk;
+        mInkOff = mStyle == ONEUI ? 0x80FCFCFF : mInk;
     }
 
     /** The palettes of NothingQsColors.kt. */
@@ -688,45 +732,85 @@ public class QsStylePreviewView extends View {
     // sliders with a round button each, then the media pill.
     private void drawOneUi(Canvas canvas) {
         final float side = panelSide();
-        final float cell = 85.7f;
-        final float height = 84.7f;
-        final float wide = cell * 2 + 12;
-        final float width = wide * 2 + 12;
+        final float gap = 8;
+        final float cell = 88.9f;
+        final float height = 71.1f;
+        final float wide = cell * 2 + gap;
+        final float width = wide * 2 + gap;
+        final float card = height * 2 + gap;
         float y = 0;
 
         for (int i = WIFI; i <= BLUETOOTH; i++) {
-            wideTile(canvas, i, side + i * (wide + 12), y, wide, height, 55, 33);
+            wideTile(canvas, i, side + i * (wide + gap), y, wide, height, 47, 28);
         }
-        y += height + 13;
-        surface(canvas, side, y, width, 183, 36);
+        y += height + gap;
+        surface(canvas, side, y, width, card, 34);
         for (int k = 0; k < 8; k++) {
-            roundTile(canvas, MODES + k, side + 53.5f + (k % 4) * 91, y + 60 + (k / 4) * 62, 24.5f,
-                    29);
+            roundTile(canvas, MODES + k, side + width * (k % 4 + .5f) / 4,
+                    y + card / 2 + (k < 4 ? -33 : 33), 22, 26);
         }
-        mPaint.setColor(alpha(mInk, .6f));
-        round(canvas, side + width / 2 - 15, y + 173, side + width / 2 + 15, y + 176, 1.5f);
+        mPaint.setColor(alpha(mInk, .5f));
+        round(canvas, side + width / 2 - 15, y + card - 10, side + width / 2 + 15, y + card - 7,
+                1.5f);
 
-        y += 183 + 20;
-        final float sliderWidth = 281;
-        final float button = side + width - 38.5f;
+        y += card + gap;
+        final float sliderWidth = cell * 3 + gap * 2;
+        final float sliderHeight = 58.6f;
+        final float button = side + width - cell / 2;
+        final float buttonRadius = 31.1f;
         for (int k = 0; k < 2; k++) {
-            surface(canvas, side, y, sliderWidth, 71, 35.5f);
+            final float middle = y + height / 2;
+            final float top = middle - sliderHeight / 2;
+            surface(canvas, side, top, sliderWidth, sliderHeight, sliderHeight / 2);
             mPaint.setColor(mFill);
-            round(canvas, side, y, side + sliderWidth * (k == 0 ? .73f : .67f), y + 71, 35.5f);
-            icon(canvas, k == 0 ? BRIGHTNESS : VOLUME, side + 36, y + 35.5f, 28, mFillInk);
-            final boolean on = k == 1;
-            if (on) {
-                mPaint.setColor(mActive);
-                canvas.drawCircle(d(button), d(y + 35.5f), d(38.5f), mPaint);
-            } else {
-                surface(canvas, button - 38.5f, y - 3, 77, 77, 38.5f);
-            }
-            icon(canvas, on ? VIBRATE : DARK, button, y + 35.5f, 36, on ? mInkOnActive : mInk);
-            y += 98;
+            round(canvas, side, top, side + sliderWidth * (k == 0 ? .73f : .67f),
+                    top + sliderHeight, sliderHeight / 2);
+            icon(canvas, k == 0 ? BRIGHTNESS : VOLUME, side + sliderHeight / 2, middle, 28,
+                    mFillInk);
+            // Dark mode shows its state, and the sound mode is on unless it is silent.
+            final boolean on = k == 1 || isNight();
+            tileSurface(canvas, button - buttonRadius, middle - buttonRadius, buttonRadius * 2,
+                    buttonRadius * 2, buttonRadius, on);
+            icon(canvas, k == 1 ? VIBRATE : DARK, button, middle, 36, on ? mInkOnActive : mInk);
+            y += height + gap;
         }
 
-        y -= 7;
         mediaRow(canvas, side, y, width, height, height / 2);
+    }
+
+    // HyperOS: two network cards, the media card beside two tall sliders, then round tiles with
+    // their names below. What is on is white, with the color in its icon.
+    private void drawHyperOs(Canvas canvas) {
+        final float side = panelSide();
+        final float cell = 75f;
+        final float step = cell + 14.8f;
+        final float wide = cell + step;
+        final float right = side + step * 2;
+
+        litTile(canvas, WIFI, side, 0, wide, cell);
+        litTile(canvas, BLUETOOTH, right, 0, wide, cell);
+
+        float y = step;
+        mediaCard(canvas, side, y, wide, 24);
+        slider(canvas, BRIGHTNESS, right, y, cell, wide, .73f, HYPEROS_ORANGE);
+        slider(canvas, VOLUME, right + step, y, cell, wide, .66f, HYPEROS_BLUE);
+
+        y += step * 2;
+        for (int k = 0; k < 8; k++) {
+            final int i = MODES + k;
+            final float x = side + (k % 4) * step;
+            final float cy = y + (k / 4) * 121;
+            roundTile(canvas, i, x + cell / 2, cy + cell / 2, cell * .475f, 35);
+            label(canvas, label(i), x + cell / 2, cy + cell + 16, step - 4, 12, false, mInk, true);
+        }
+    }
+
+    /** A wide tile that is lit as a whole, without a circle behind its icon. */
+    private void litTile(Canvas canvas, int i, float x, float y, float w, float h) {
+        tileSurface(canvas, x, y, w, h, 24, ON[i]);
+        icon(canvas, i, x + 35, y + h / 2, 35, ON[i] ? mInkOnActive : mInk);
+        label(canvas, label(i), x + 59, y + h / 2 + 5, w - 71, 15, true,
+                ON[i] ? Color.BLACK : mInk, false);
     }
 
     /** The square media card: the art and the output at the top, the title, then the controls. */
@@ -775,7 +859,8 @@ public class QsStylePreviewView extends View {
         final float cx = x + h / 2;
         chip(canvas, i, cx, y + h / 2, chipSize / 2, iconSize);
         final float left = cx + chipSize / 2 + 9;
-        label(canvas, label(i), left, y + h / 2 + 5, x + w - left - 12, 14, true, mInk, false);
+        label(canvas, label(i), left, y + h / 2 + 5, x + w - left - 12, mStyle == ONEUI ? 13 : 14,
+                true, mInk, false);
     }
 
     private void chip(Canvas canvas, int i, float cx, float cy, float r, float iconSize) {
@@ -796,7 +881,7 @@ public class QsStylePreviewView extends View {
     /** A tall slider, filled from the bottom. */
     private void slider(Canvas canvas, int i, float x, float y, float w, float h, float level,
             int ink) {
-        final float r = mStyle == MYUI ? 22 : w / 2;
+        final float r = mStyle == MYUI ? 22 : mStyle == HYPEROS ? 24 : w / 2;
         mRect.set(d(x), d(y), d(x + w), d(y + h));
         canvas.save();
         mPath.reset();
@@ -811,7 +896,7 @@ public class QsStylePreviewView extends View {
         if (mRim != Color.TRANSPARENT) {
             outline(canvas, x, y, w, h, r, mRim);
         }
-        icon(canvas, i, x + w / 2, y + h - w / 2, 25, ink);
+        icon(canvas, i, x + w / 2, y + h - w / 2, mStyle == HYPEROS ? 34 : 25, ink);
     }
 
     /** The previous, play and next buttons of a media card. */
@@ -1432,7 +1517,7 @@ public class QsStylePreviewView extends View {
             final int ownIcon = ownIcon(i);
             if (ownIcon != 0) {
                 icon = getContext().getDrawable(ownIcon);
-            } else if (mSystemUi != null) {
+            } else if (mSystemUi != null && name != null) {
                 int id = mSystemUi.getResources().getIdentifier(name, "drawable", SYSTEMUI);
                 // A SystemUI without icons of its own for a style uses the common ones.
                 if (id == 0 && ICONS[i] != null) {
@@ -1468,6 +1553,9 @@ public class QsStylePreviewView extends View {
                 case ROTATE: return R.drawable.qs_style_preview_coloros_rotation;
                 case FLASHLIGHT: return R.drawable.qs_style_preview_coloros_flashlight;
                 case HOTSPOT: return R.drawable.qs_style_preview_coloros_hotspot;
+                // SystemUI draws these two in code.
+                case COLOROS_BRIGHTNESS: return R.drawable.qs_style_preview_coloros_brightness;
+                case COLOROS_VOLUME: return R.drawable.qs_style_preview_coloros_volume;
             }
         } else if (i == MODES) {
             return R.drawable.qs_style_preview_modes;
@@ -1501,7 +1589,6 @@ public class QsStylePreviewView extends View {
                 case HOTSPOT: return "ic_oneui_tile_hotspot";
                 case VIBRATE: return "ic_oneui_tile_sound_vibrate";
                 case DARK: return "lg_glyph_moon_fill";
-                case BRIGHTNESS: return "ic_coloros_brightness";
             }
         }
         return ICONS[i];
@@ -1536,6 +1623,18 @@ public class QsStylePreviewView extends View {
         icon.draw(canvas);
     }
 
+    /** Google Sans Flex as wide as the font of HyperOS, as in HyperOsQs.kt of SystemUI. */
+    private static Typeface hyperOsFont(int weight) {
+        final Typeface flex = Typeface.create("google-sans-flex", Typeface.NORMAL);
+        if (flex != Typeface.getSystemTypeface("google-sans-flex")) {
+            return null;
+        }
+        final Paint paint = new Paint();
+        paint.setTypeface(Typeface.create(flex, weight, false));
+        paint.setFontVariationSettings("'wght' " + weight + ", 'wdth' 105");
+        return paint.getTypeface();
+    }
+
     /** One line of text starting at x, or centered on it. */
     private void label(Canvas canvas, String text, float x, float baseline, float width,
             float size, boolean bold, int color, boolean centered) {
@@ -1543,7 +1642,14 @@ public class QsStylePreviewView extends View {
             return;
         }
         mText.setTextSize(d(size));
-        mText.setTypeface(bold ? MEDIUM : Typeface.DEFAULT);
+        if (mStyle == HYPEROS && mHyperOsText != null) {
+            mText.setTextSize(d(size * 1.03f));
+            mText.setTypeface(bold ? mHyperOsTitle : mHyperOsText);
+        } else if (mStyle == ONEUI) {
+            mText.setTypeface(bold ? mOneUiBold : mOneUiRegular);
+        } else {
+            mText.setTypeface(bold ? MEDIUM : Typeface.DEFAULT);
+        }
         mText.setColor(color);
         final CharSequence fitted = TextUtils.ellipsize(text, mText, d(width),
                 TextUtils.TruncateAt.END);

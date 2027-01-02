@@ -44,11 +44,14 @@ public class Miscellaneous extends TilePageFragment implements
     private static final String TAG = "Miscellaneous";
 
     private static final String KEY_THREE_FINGERS_SWIPE = "three_fingers_swipe";
+    private static final String KEY_SHAKE_ACTION =
+            LineageSettings.System.KEY_SHAKE_GESTURE_ACTION;
     private static final String FLASHLIGHT_CALL_PREF = "flashlight_on_call";
     private static final String FLASHLIGHT_DND_PREF = "flashlight_on_call_ignore_dnd";
     private static final String FLASHLIGHT_RATE_PREF = "flashlight_on_call_rate";
 
     private ListPreference mThreeFingersSwipeAction;
+    private ListPreference mShakeAction;
     private ListPreference mFlashOnCall;
     private SwitchPreferenceCompat mFlashOnCallIgnoreDND;
     private CustomSeekBarPreference mFlashOnCallRate;
@@ -67,6 +70,9 @@ public class Miscellaneous extends TilePageFragment implements
                 LineageSettings.System.KEY_THREE_FINGERS_SWIPE_ACTION,
                 Action.NOTHING);
         mThreeFingersSwipeAction = initList(KEY_THREE_FINGERS_SWIPE, threeFingersSwipeAction);
+
+        mShakeAction = findPreference(KEY_SHAKE_ACTION);
+        mShakeAction.setOnPreferenceChangeListener(this);
 
         if (!Utils.deviceHasFlashlight(mContext)) {
             prefScreen.removePreference(prefScreen.findPreference(FLASHLIGHT_CALL_PREF));
@@ -137,6 +143,15 @@ public class Miscellaneous extends TilePageFragment implements
         if (preference == mThreeFingersSwipeAction) {
             return handleListChange((ListPreference) preference, newValue,
                     LineageSettings.System.KEY_THREE_FINGERS_SWIPE_ACTION);
+        } else if (preference == mShakeAction) {
+            if (LaunchAppAction.isLaunchApp(newValue)) {
+                // The picker sets the action once an app is picked.
+                LaunchAppAction.openPicker(context, KEY_SHAKE_ACTION, mShakeAction.getTitle(),
+                        getMetricsCategory());
+                return false;
+            }
+            mShakeAction.setSummary("%s");
+            return true;
         } else if (preference == mFlashOnCall) {
             int value = Integer.parseInt((String) newValue);
             mFlashOnCallIgnoreDND.setEnabled(value > 1);
@@ -157,12 +172,22 @@ public class Miscellaneous extends TilePageFragment implements
             mThreeFingersSwipeAction.setValue(Integer.toString(Action.fromSettings(
                     getContentResolver(), setting, Action.NOTHING).ordinal()));
             if (LaunchAppAction.isLaunchApp(mThreeFingersSwipeAction.getValue())) {
-                mThreeFingersSwipeAction.setSummary(
-                        LaunchAppAction.getSummary(getContext(), setting));
+                mThreeFingersSwipeAction.setSummary(getLaunchAppSummary(setting));
             } else {
                 mThreeFingersSwipeAction.setSummary(mThreeFingersSwipeAction.getEntry());
             }
         }
+        if (mShakeAction != null) {
+            mShakeAction.setValue(Integer.toString(Action.fromSettings(
+                    getContentResolver(), KEY_SHAKE_ACTION, Action.NOTHING).ordinal()));
+            mShakeAction.setSummary(LaunchAppAction.isLaunchApp(mShakeAction.getValue())
+                    ? getLaunchAppSummary(KEY_SHAKE_ACTION) : "%s");
+        }
+    }
+
+    /** A list preference takes its summary as a format, which the name of an app is not. */
+    private String getLaunchAppSummary(String setting) {
+        return LaunchAppAction.getSummary(getContext(), setting).toString().replace("%", "%%");
     }
 
     @Override

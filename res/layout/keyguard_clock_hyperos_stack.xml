@@ -1,42 +1,81 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/clock_frame"
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- The sizes are 1/0.9 of what is to be seen, as the lock screen draws its clocks at 0.9 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_gravity="center_horizontal|top"
-    android:gravity="center_horizontal|top"
-    android:orientation="vertical">
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="-3dp"
+        android:orientation="horizontal">
+
+        <TextClock
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:firstBaselineToTopHeight="13dp"
+            android:fontFamily="google-sans-flex"
+            android:format12Hour="MMM dd, EEE"
+            android:format24Hour="MMM dd, EEE"
+            android:includeFontPadding="false"
+            android:singleLine="true"
+            android:tag="axes='wght' 500, 'wdth' 105;aod='wght' 400, 'wdth' 105"
+            android:textColor="@android:color/white"
+            android:textSize="11dp" />
+    </LinearLayout>
 
     <TextClock
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:format12Hour="EEE, MMM d"
-        android:format24Hour="EEE, d MMM"
-        android:textColor="@android:color/white"
-        android:textSize="14dp"
-        android:singleLine="true" />
-
-    <TextClock
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:fontFamily="@font/tallclock"
+        android:firstBaselineToTopHeight="66dp"
+        android:fontFamily="google-sans-flex"
         android:format12Hour="hh"
         android:format24Hour="HH"
         android:includeFontPadding="false"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="-6.5dp"
+        android:letterSpacing="-0.02"
+        android:singleLine="true"
+        android:tag="axes='wght' 500, 'wdth' 105;aod='wght' 300, 'wdth' 105;show=large"
         android:textColor="@android:color/white"
-        android:textSize="92dp"
-        android:singleLine="true" />
+        android:textSize="55dp" />
 
     <TextClock
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="-14dp"
-        android:alpha="0.85"
-        android:fontFamily="@font/tallclock"
+        android:firstBaselineToTopHeight="66dp"
+        android:fontFamily="google-sans-flex"
         android:format12Hour="mm"
         android:format24Hour="mm"
         android:includeFontPadding="false"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="-9dp"
+        android:layout_marginTop="41.5dp"
+        android:letterSpacing="-0.02"
+        android:singleLine="true"
+        android:tag="axes='wght' 500, 'wdth' 105;aod='wght' 300, 'wdth' 105;show=large"
         android:textColor="@android:color/white"
-        android:textSize="92dp"
-        android:singleLine="true" />
-</LinearLayout>
+        android:textSize="55dp" />
+
+    <TextClock
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:firstBaselineToTopHeight="66dp"
+        android:fontFamily="google-sans-flex"
+        android:format12Hour="hh:mm"
+        android:format24Hour="HH:mm"
+        android:includeFontPadding="false"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="-9dp"
+        android:layout_marginTop="-6.5dp"
+        android:letterSpacing="-0.02"
+        android:singleLine="true"
+        android:tag="axes='wght' 500, 'wdth' 105;aod='wght' 300, 'wdth' 105;show=small"
+        android:textColor="@android:color/white"
+        android:textSize="55dp" />
+
+</FrameLayout>

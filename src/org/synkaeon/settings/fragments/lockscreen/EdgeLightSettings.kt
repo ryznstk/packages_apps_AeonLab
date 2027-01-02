@@ -17,10 +17,13 @@ import android.provider.Settings
 import com.android.internal.graphics.EdgeLightRenderer
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
 import androidx.preference.Preference
+import com.android.settings.search.BaseSearchIndexProvider
+import com.android.settingslib.search.SearchIndexable
+import org.synkaeon.settings.fragments.AeonLabPageFragment
 
-class EdgeLightSettings : SettingsPreferenceFragment() {
+@SearchIndexable
+class EdgeLightSettings : AeonLabPageFragment() {
 
     private val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
         override fun onChange(selfChange: Boolean) {
@@ -80,6 +83,9 @@ class EdgeLightSettings : SettingsPreferenceFragment() {
     override fun getMetricsCategory(): Int = MetricsProto.MetricsEvent.AEONLAB
 
     companion object {
+        @JvmField
+        val SEARCH_INDEX_DATA_PROVIDER = BaseSearchIndexProvider(R.xml.edge_light_settings)
+
         private const val KEY_CUSTOM_COLOR = "edge_light_custom_color"
         private const val COLOR_MODE_CUSTOM = "custom"
         private const val COLOR_MODE_RAINBOW = "rainbow"

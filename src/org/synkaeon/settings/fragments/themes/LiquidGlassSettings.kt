@@ -6,6 +6,7 @@ package org.synkaeon.settings.fragments.themes
 
 import android.app.AlertDialog
 import android.app.Dialog
+import android.content.Context
 import android.os.Bundle
 import android.os.UserHandle
 import android.provider.Settings
@@ -21,6 +22,8 @@ import com.android.internal.logging.nano.MetricsProto
 
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
+import com.android.settings.search.BaseSearchIndexProvider
+import com.android.settingslib.search.SearchIndexable
 import com.android.settingslib.widget.LayoutPreference
 import org.synkaeon.settings.preferences.CustomSeekBarPreference
 import org.synkaeon.settings.preferences.GlobalSettingSwitchPreference
@@ -34,6 +37,7 @@ import org.synkaeon.settings.widget.StyleThumbs
  * The Liquid Glass page. A preview at the top follows the settings as they change, and the two
  * styles can be picked from thumbnails.
  */
+@SearchIndexable
 class LiquidGlassSettings : SettingsPreferenceFragment() {
 
     private var preview: LiquidGlassPreviewView? = null
@@ -194,7 +198,19 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
         Settings.Secure.getIntForUser(requireContext().contentResolver, key, default,
             UserHandle.USER_CURRENT)
 
-    private companion object {
+    companion object {
+        @JvmField
+        val SEARCH_INDEX_DATA_PROVIDER = object : BaseSearchIndexProvider(R.xml.liquid_glass_settings) {
+            override fun getNonIndexableKeys(context: Context): List<String> {
+                val keys = super.getNonIndexableKeys(context).toMutableList()
+                // The ColorOS style is frosted and does not refract.
+                val style = Settings.Secure.getIntForUser(context.contentResolver, KEY_STYLE,
+                    STYLE_IOS, UserHandle.USER_CURRENT)
+                if (style != STYLE_IOS) keys += listOf(KEY_REFRACTION, KEY_DISPERSION)
+                return keys
+            }
+        }
+
         const val KEY_ENABLED = "liquid_glass"
         const val KEY_SHADE_BLUR = "qs_blur_enabled"
         const val KEY_STYLE = "liquid_glass_style"
@@ -207,7 +223,7 @@ class LiquidGlassSettings : SettingsPreferenceFragment() {
         val KEPT_KEYS = setOf(KEY_ENABLED, KEY_STYLE)
 
         /** The settings that are not for the shade. */
-        val SCENES = mapOf(
+        private val SCENES = mapOf(
             GlassPreviewState.KEY_NOTIF_BLUR to LiquidGlassPreviewView.Scene.HEADS_UP,
             GlassPreviewState.KEY_LOCK_BLUR to LiquidGlassPreviewView.Scene.LOCK,
             GlassPreviewState.KEY_TAB_BARS to LiquidGlassPreviewView.Scene.TAB_BAR,

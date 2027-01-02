@@ -1342,7 +1342,7 @@
     <string name="liquid_glass_style_title">Kiểu biểu tượng</string>
     <string name="liquid_glass_style_ios">iOS</string>
     <string name="liquid_glass_style_coloros">ColorOS</string>
-    <string name="liquid_glass_style_summary">Giao diện %s cho các bề mặt kính. Bảng thông báo ColorOS có công tắc riêng trong mục Trải nghiệm ColorOS</string>
+    <string name="liquid_glass_style_summary">Giao diện %s cho các bề mặt kính. Bảng thông báo ColorOS có công tắc riêng trong mục Kiểu bảng QS</string>
     <string name="liquid_glass_refraction_title">Khúc xạ</string>
     <string name="liquid_glass_refraction_summary">Mức độ viền kính làm lệch hình ảnh nằm ngay bên ngoài viền</string>
     <string name="liquid_glass_slider_style_title">Màu thanh trượt</string>

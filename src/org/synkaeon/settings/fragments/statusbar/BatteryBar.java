@@ -21,12 +21,12 @@ import android.os.Bundle;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
+import org.synkaeon.settings.fragments.AeonLabPageFragment;
 
 @SearchIndexable
-public class BatteryBar extends SettingsPreferenceFragment {
+public class BatteryBar extends AeonLabPageFragment {
 
     @Override
     public void onCreate(Bundle savedInstanceState) {

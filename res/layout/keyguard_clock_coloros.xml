@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- The sizes are 1/0.9 of what is to be seen, as the lock screen draws its clocks at 0.9 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="-2.5dp"
+        android:orientation="horizontal">
+
+        <TextClock
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:firstBaselineToTopHeight="12dp"
+            android:fontFamily="google-sans-flex"
+            android:format12Hour="EEE, MMM d"
+            android:format24Hour="EEE, MMM d"
+            android:includeFontPadding="false"
+            android:singleLine="true"
+            android:tag="font=opposans;axes='wght' 500, 'wdth' 108;aod='wght' 400, 'wdth' 108"
+            android:textColor="@android:color/white"
+            android:textSize="10dp" />
+    </LinearLayout>
+
+    <TextClock
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:firstBaselineToTopHeight="65dp"
+        android:fontFamily="google-sans-flex"
+        android:format12Hour="h:mm"
+        android:format24Hour="HH:mm"
+        android:includeFontPadding="false"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginBottom="-9dp"
+        android:layout_marginTop="-8.5dp"
+        android:singleLine="true"
+        android:tag="font=opposans;axes='wght' 500, 'wdth' 108;aod='wght' 300, 'wdth' 108"
+        android:textColor="@android:color/white"
+        android:textSize="54dp" />
+
+</FrameLayout>

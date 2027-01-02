@@ -128,8 +128,23 @@
             style="@style/QsStylePreviewThumbItem">
 
             <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
+                android:id="@+id/qs_style_thumb_hyperos"
+                style="@style/QsStylePreviewThumb"
+                android:layout_height="@dimen/qs_style_preview_thumb_height" />
+
+            <TextView
+                android:id="@+id/qs_style_thumb_hyperos_title"
+                style="@style/QsStylePreviewThumbTitle"
+                android:text="@string/qs_panel_style_hyperos" />
+        </LinearLayout>
+
+        <LinearLayout
+            style="@style/QsStylePreviewThumbItem">
+
+            <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
                 android:id="@+id/qs_style_thumb_axion"
-                style="@style/QsStylePreviewThumb" />
+                style="@style/QsStylePreviewThumb"
+                android:layout_height="@dimen/qs_style_preview_thumb_height" />
 
             <TextView
                 android:id="@+id/qs_style_thumb_axion_title"

@@ -21,6 +21,7 @@ import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
+import android.os.UserHandle;
 import android.provider.Settings;
 
 import androidx.preference.ListPreference;
@@ -30,7 +31,6 @@ import androidx.preference.PreferenceCategory;
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.internal.util.synkaeon.VibrationUtils;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
@@ -38,14 +38,14 @@ import lineageos.preference.SystemSettingMainSwitchPreference;
 
 import java.io.File;
 
+import org.synkaeon.settings.fragments.AeonLabPageFragment;
 import org.synkaeon.settings.preferences.ExpressiveDialogs;
 import org.synkaeon.settings.preferences.SystemSettingListPreference;
 import org.synkaeon.settings.preferences.SystemSettingSwitchPreference;
 import org.synkaeon.settings.preferences.WallpaperPreviewPreference;
-import org.synkaeon.settings.utils.SystemUtils;
 
 @SearchIndexable
-public class LockGlympsSettings extends SettingsPreferenceFragment
+public class LockGlympsSettings extends AeonLabPageFragment
         implements Preference.OnPreferenceChangeListener {
 
     private static final String TAG = "LockGlympsSettings";
@@ -101,10 +101,6 @@ public class LockGlympsSettings extends SettingsPreferenceFragment
         mSourcePreference = findPreference(KEY_SOURCE);
         if (mSourcePreference != null) {
             mSourcePreference.setOnPreferenceChangeListener(this);
-            String currentSource = mSourcePreference.getValue();
-            if (currentSource != null) {
-                updateSourceDependentPrefs(currentSource);
-            }
         }
 
         mWallpaperTargetPreference = findPreference(KEY_WALLPAPER_TARGET);
@@ -115,10 +111,6 @@ public class LockGlympsSettings extends SettingsPreferenceFragment
         mChangeOnPreference = findPreference(KEY_CHANGE_ON);
         if (mChangeOnPreference != null) {
             mChangeOnPreference.setOnPreferenceChangeListener(this);
-            String currentMode = mChangeOnPreference.getValue();
-            if (currentMode != null) {
-                updateTimerVisibility(currentMode);
-            }
         }
         
         mTimerIntervalPreference = findPreference(KEY_TIMER_INTERVAL);
@@ -154,6 +146,27 @@ public class LockGlympsSettings extends SettingsPreferenceFragment
                 return true;
             });
         }
+
+        // Needs all of the preferences above
+        if (mSourcePreference != null && mSourcePreference.getValue() != null) {
+            updateSourceDependentPrefs(mSourcePreference.getValue());
+        }
+        if (mChangeOnPreference != null && mChangeOnPreference.getValue() != null) {
+            updateTimerVisibility(mChangeOnPreference.getValue());
+        }
+    }
+
+    /** Stores the switch first, since the service reads it when it starts. */
+    static void setEnabled(Context context, boolean enabled) {
+        Settings.System.putIntForUser(context.getContentResolver(), KEY_ENABLE, enabled ? 1 : 0,
+                UserHandle.USER_CURRENT);
+        final Intent serviceIntent = new Intent().setClassName("com.android.systemui",
+                "com.android.systemui.lockglymps.LockGlympsService");
+        if (enabled) {
+            context.startService(serviceIntent);
+        } else {
+            context.stopService(serviceIntent);
+        }
     }
 
     @Override
@@ -164,37 +177,22 @@ public class LockGlympsSettings extends SettingsPreferenceFragment
         String key = preference.getKey();
 
         if (KEY_ENABLE.equals(key)) {
-            boolean enabled = (Boolean) newValue;
-
-            Intent serviceIntent = new Intent();
-            serviceIntent.setClassName("com.android.systemui",
-                "com.android.systemui.lockglymps.LockGlympsService");
-
-            if (enabled) {
-                context.startService(serviceIntent);
-            } else {
-                context.stopService(serviceIntent);
-            }
-
-            SystemUtils.showSystemUiRestartDialog(context);
+            setEnabled(context, (Boolean) newValue);
             return true;
 
         } else if (KEY_SOURCE.equals(key)) {
             updateSourceDependentPrefs((String) newValue);
             notifyServiceToRefresh(context);
-            SystemUtils.showSystemUiRestartDialog(context);
             return true;
 
         } else if (KEY_WALLPAPER_TARGET.equals(key)) {
             notifyServiceToRefresh(context);
             schedulePreviewRefresh();
-            SystemUtils.showSystemUiRestartDialog(context);
             return true;
 
         } else if (KEY_CHANGE_ON.equals(key)) {
             updateTimerVisibility((String) newValue);
             notifyServiceToRefresh(context);
-            SystemUtils.showSystemUiRestartDialog(context);
             return true;
 
         } else if (KEY_TIMER_INTERVAL.equals(key)) {
@@ -388,8 +386,6 @@ public class LockGlympsSettings extends SettingsPreferenceFragment
                 android.widget.Toast.makeText(context,
                     R.string.lock_glymps_cache_cleared,
                     android.widget.Toast.LENGTH_SHORT).show();
-
-                SystemUtils.showSystemUiRestartDialog(context);
             });
     }
 

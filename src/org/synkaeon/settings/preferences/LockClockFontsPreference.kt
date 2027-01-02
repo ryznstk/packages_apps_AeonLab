@@ -6,31 +6,15 @@
 package org.synkaeon.settings.preferences
 
 import android.content.Context
-import android.content.pm.PackageManager
-import android.content.res.Resources
-import android.graphics.Typeface
 import android.os.Handler
 import android.os.Looper
 import android.util.AttributeSet
 import android.util.Log
 import android.widget.Toast
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.produceState
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.preference.Preference
 import androidx.preference.PreferenceManager
-import com.android.internal.util.synkaeon.ThemeUtils
 import com.android.settings.R
 import java.util.concurrent.Executors
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
 
 class LockClockFontsPreference @JvmOverloads constructor(
     context: Context,
@@ -41,8 +25,7 @@ class LockClockFontsPreference @JvmOverloads constructor(
     private var dialog: ComposeDialogHandle? = null
     private val mainHandler = Handler(Looper.getMainLooper())
 
-    private val themeUtils = ThemeUtils.getInstance(context)
-    private val pkgs: List<String> = themeUtils.getOverlayPackagesForCategory(CATEGORY, "android")
+    private val pkgs: List<String> = LockClockFonts.packages(context)
 
     override fun onAttachedToHierarchy(preferenceManager: PreferenceManager) {
         super.onAttachedToHierarchy(preferenceManager)
@@ -61,25 +44,7 @@ class LockClockFontsPreference @JvmOverloads constructor(
 
         val current = getAppliedPkg()
         val time = pickerClockText(ctx)
-        val options = pkgs.map { pkg ->
-            PickerOption(label = if (pkg == "android") "Default" else getLabelSafe(ctx, pkg)) {
-                // Loaded when the row scrolls into view, not for the whole list up front, and off
-                // the main thread because a typeface means opening the overlay's resources.
-                val family by produceState<FontFamily?>(initialValue = null, pkg) {
-                    value = withContext(Dispatchers.IO) {
-                        getTypefaceSafe(ctx, pkg)?.let { FontFamily(it) }
-                    }
-                }
-                Text(
-                    text = time,
-                    style = MaterialTheme.typography.titleMedium,
-                    fontFamily = family,
-                    textAlign = TextAlign.Center,
-                    maxLines = 1,
-                    modifier = Modifier.width(84.dp).padding(horizontal = 8.dp, vertical = 4.dp),
-                )
-            }
-        }
+        val options = pkgs.map { LockClockFonts.pickerOption(ctx, it, time) }
 
         dialog = ctx.showPickerDialog(
             title = title,
@@ -113,8 +78,7 @@ class LockClockFontsPreference @JvmOverloads constructor(
     ) {
         overlayExecutor.execute {
             try {
-                themeUtils.setOverlayEnabled(CATEGORY, oldPkg, oldPkg)
-                themeUtils.setOverlayEnabled(CATEGORY, newPkg, "android")
+                LockClockFonts.apply(context, oldPkg, newPkg)
                 mainHandler.post { onDone() }
             } catch (e: Exception) {
                 Log.e(TAG, "Failed to apply lock clock font overlay", e)
@@ -123,46 +87,15 @@ class LockClockFontsPreference @JvmOverloads constructor(
         }
     }
 
-    private fun getAppliedPkg(): String {
-        return themeUtils.getOverlayInfos(CATEGORY)
-            .firstOrNull { it.isEnabled }?.packageName ?: "android"
-    }
+    private fun getAppliedPkg(): String = LockClockFonts.applied(context)
 
     private fun updateSummary() {
-        val applied = getAppliedPkg()
-        summary = if (applied == "android") {
-            "Default"
-        } else {
-            getLabelSafe(context, applied)
-        }
-    }
-
-    private fun getTypefaceSafe(context: Context, pkg: String): Typeface? {
-        return try {
-            val pm = context.packageManager
-            val res = if (pkg == "android") Resources.getSystem() else pm.getResourcesForApplication(pkg)
-            val id = res.getIdentifier("config_clockFontFamily", "string", pkg)
-            if (id == 0) return null
-            Typeface.create(res.getString(id), Typeface.NORMAL)
-        } catch (e: Exception) {
-            Log.e(TAG, "Typeface load failed for pkg: $pkg", e)
-            null
-        }
+        summary = LockClockFonts.label(context, getAppliedPkg())
     }
 
     companion object {
         private const val TAG = "LockClockFontsPreference"
-        private const val CATEGORY = "android.theme.customization.lockscreen_clock_font"
 
         private val overlayExecutor = Executors.newSingleThreadExecutor()
-
-        private fun getLabelSafe(context: Context, pkg: String): String {
-            return try {
-                val pm = context.packageManager
-                pm.getApplicationInfo(pkg, 0).loadLabel(pm).toString()
-            } catch (e: PackageManager.NameNotFoundException) {
-                pkg
-            }
-        }
     }
 }

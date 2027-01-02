@@ -37,20 +37,24 @@ import androidx.viewpager.widget.ViewPager;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
+import com.android.settings.search.BaseSearchIndexProvider;
+import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.widget.LayoutPreference;
 
 import com.android.settings.core.SubSettingLauncher;
+import org.synkaeon.settings.fragments.AeonLabPageFragment;
 import org.synkaeon.settings.preferences.SecureSettingListPreference;
 import org.synkaeon.settings.utils.PreferenceUtils;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 
 import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 
-public class CustomClockPreview extends SettingsPreferenceFragment implements Preference.OnPreferenceChangeListener {
+@SearchIndexable
+public class CustomClockPreview extends AeonLabPageFragment implements Preference.OnPreferenceChangeListener {
 
     private static final String TAG = "CustomClockPreview";
     private static final String PREF_FIRST_TIME = "first_time_clock_face_access";
@@ -66,6 +70,7 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
     private static final String KEY_CLOCK_COLOR_MODE = "lock_screen_custom_clock_color_mode";
 
     private ViewPager viewPager;
+    private SystemLockScreenView systemLockScreen;
     private ClockPagerAdapter pagerAdapter;
     private ExtendedFloatingActionButton applyFab;
     private View highlightGuide;
@@ -271,6 +276,15 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
         mAppliedClock = mClockPosition;
         viewPager.setCurrentItem(mClockPosition);
 
+        // The real lock screen over the still picture, which stays for swiping and without SystemUI
+        systemLockScreen = clockPreviewPref.findViewById(R.id.system_lock_screen);
+        systemLockScreen.setOnShownChanged(shown -> {
+            viewPager.setAlpha(shown ? 0f : 1f);
+            return kotlin.Unit.INSTANCE;
+        });
+        systemLockScreen.setHeldBack(isFirstTime());
+        showSystemLockScreen();
+
         applyFab.setOnClickListener(v -> {
             ClockUtils.performClickFeedback(v, true);
             Context ctx = getContext();
@@ -301,6 +315,7 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
             highlightGuide.setOnClickListener(v -> {
                 highlightGuide.setVisibility(View.GONE);
                 disableHighlight();
+                systemLockScreen.setHeldBack(false);
             });
         } else {
             highlightGuide.setVisibility(View.GONE);
@@ -308,7 +323,11 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
 
         viewPager.addOnPageChangeListener(new ViewPager.OnPageChangeListener() {
             @Override
-            public void onPageScrollStateChanged(int state) {}
+            public void onPageScrollStateChanged(int state) {
+                final boolean isStill = state == ViewPager.SCROLL_STATE_IDLE;
+                if (isStill) showSystemLockScreen();
+                systemLockScreen.setHeldBack(!isStill || isFirstTime());
+            }
             @Override
             public void onPageScrolled(int position, float positionOffset, int positionOffsetPixels) {}
             @Override
@@ -337,6 +356,14 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
         mSyncingPager = true;
         viewPager.setCurrentItem(applied, false);
         mSyncingPager = false;
+        showSystemLockScreen();
+    }
+
+    /** Shows the clock of this page, also if it is not applied. The rest is as it is stored. */
+    private void showSystemLockScreen() {
+        if (systemLockScreen == null) return;
+        systemLockScreen.show(Map.of(Settings.Secure.LOCK_SCREEN_CUSTOM_CLOCK_STYLE,
+                String.valueOf(CLOCKS.get(mClockPosition).getId())));
     }
 
     private void updateClockName(int position) {
@@ -401,4 +428,7 @@ public class CustomClockPreview extends SettingsPreferenceFragment implements Pr
     public int getMetricsCategory() {
         return MetricsProto.MetricsEvent.AEONLAB;
     }
+
+    public static final BaseSearchIndexProvider SEARCH_INDEX_DATA_PROVIDER =
+            new BaseSearchIndexProvider(R.xml.lockscreen_clock_preview_settings);
 }

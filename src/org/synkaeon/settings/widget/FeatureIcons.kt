@@ -24,6 +24,7 @@ import androidx.compose.material.icons.rounded.CallToAction
 import androidx.compose.material.icons.rounded.Category
 import androidx.compose.material.icons.rounded.Collections
 import androidx.compose.material.icons.rounded.DataUsage
+import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.EmojiEmotions
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Fingerprint
@@ -69,6 +70,7 @@ import kotlin.math.absoluteValue
 /** The Material icon of the feature with the preference key [key]. */
 internal fun featureIcon(key: String?): ImageVector = when (key) {
     // Lock screen
+    "lock_screen_editor" -> Icons.Rounded.Edit
     "clock_styles_settings" -> Icons.Rounded.Schedule
     "create_my_widget", "lockscreen_widgets_enabled" -> Icons.Rounded.Widgets
     "now_playing_saved_songs" -> Icons.Rounded.Favorite

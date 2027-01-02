@@ -5,6 +5,8 @@
 
 package org.synkaeon.settings.widget
 
+import android.animation.Animator
+import android.animation.AnimatorListenerAdapter
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
@@ -12,6 +14,7 @@ import android.graphics.Matrix
 import android.graphics.Outline
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.drawable.ColorDrawable
 import android.util.AttributeSet
 import android.view.View
 import android.view.ViewOutlineProvider
@@ -23,6 +26,7 @@ import androidx.core.view.children
 import androidx.graphics.shapes.toPath
 import androidx.recyclerview.widget.RecyclerView
 import com.android.settingslib.widget.theme.R as ThemeR
+import org.synkaeon.settings.widget.ExpressiveContainerDrawable.Companion.cardCorner
 
 /**
  * A card in the colour of a category, with the category's shape cut off at its end. The corners
@@ -37,7 +41,9 @@ class CategoryCardView @JvmOverloads constructor(
     private val matrix = Matrix()
     private val drawn = Path()
     private var shape: Path? = null
-    private val radius = SpringValue(REST_RADIUS) { invalidateOutline() }
+    private var container: ColorDrawable? = null
+    private val restRadius = context.cardCorner(REST_RADIUS) / density
+    private val radius = SpringValue(restRadius) { invalidateOutline() }
     private val turn = SpringValue(0f) { invalidate() }
     private val pressScale = SpringValue(1f) { scaleX = it; scaleY = it }
 
@@ -55,8 +61,9 @@ class CategoryCardView @JvmOverloads constructor(
         val surface = context.getColor(ThemeR.color.settingslib_materialColorSurfaceBright)
         // The accents are light colours, so a light surface needs much more of them.
         val night = resources.configuration.isNightModeActive
-        setBackgroundColor(ColorUtils.blendARGB(
+        container = ColorDrawable(ColorUtils.blendARGB(
             surface, accent, if (night) CONTAINER_TINT_NIGHT else CONTAINER_TINT_DAY))
+        background = container
         paint.color = if (night) {
             ColorUtils.setAlphaComponent(accent, SHAPE_ALPHA_NIGHT)
         } else {
@@ -67,8 +74,10 @@ class CategoryCardView @JvmOverloads constructor(
     }
 
     // The preference list gives each row a background, side padding and no clipping. This card is
-    // the whole row and brings its own.
-    override fun setBackgroundResource(resId: Int) = Unit
+    // the whole row and brings its own, also after the highlight of a search result.
+    override fun setBackgroundResource(resId: Int) {
+        container?.let { if (background !== it) background = it }
+    }
 
     override fun setPaddingRelative(start: Int, top: Int, end: Int, bottom: Int) = Unit
 
@@ -76,7 +85,7 @@ class CategoryCardView @JvmOverloads constructor(
 
     override fun setPressed(pressed: Boolean) {
         super.setPressed(pressed)
-        radius.animateTo(if (pressed) PRESSED_RADIUS else REST_RADIUS)
+        radius.animateTo(if (pressed) minOf(PRESSED_RADIUS, restRadius) else restRadius)
         turn.animateTo(if (pressed) 1f else 0f)
         pressScale.animateTo(if (pressed) PRESSED_SCALE else 1f)
     }
@@ -122,7 +131,18 @@ internal object EntranceMotion {
             child.translationY = rise
             child.alpha = 0f
             child.animate().translationY(0f).alpha(1f).setInterpolator(CURVE)
-                .setStartDelay(i * STAGGER_MS).setDuration(DURATION_MS).start()
+                .setStartDelay(i * STAGGER_MS).setDuration(DURATION_MS)
+                .setListener(object : AnimatorListenerAdapter() {
+                    // A row that changes meanwhile ends this, and the list only resets its place.
+                    override fun onAnimationCancel(animation: Animator) {
+                        child.alpha = 1f
+                    }
+
+                    override fun onAnimationEnd(animation: Animator) {
+                        child.animate().setListener(null)
+                    }
+                })
+                .start()
         }
     }
 }

@@ -1321,7 +1321,7 @@
     <string name="liquid_glass_style_title">النمط</string>
     <string name="liquid_glass_style_ios">iOS</string>
     <string name="liquid_glass_style_coloros">ColorOS</string>
-    <string name="liquid_glass_style_summary">مظهر %s للأسطح الزجاجية. لوحة إشعارات ColorOS مفتاح مستقل ضمن تجربة ColorOS</string>
+    <string name="liquid_glass_style_summary">مظهر %s للأسطح الزجاجية. لوحة إشعارات ColorOS مفتاح مستقل ضمن نمط لوحة الإعدادات السريعة</string>
     <string name="liquid_glass_refraction_title">الانكسار</string>
     <string name="liquid_glass_refraction_summary">مدى انحناء حافة الزجاج فيما يقع خلفها مباشرةً</string>
     <string name="liquid_glass_slider_style_title">ألوان أشرطة التمرير</string>

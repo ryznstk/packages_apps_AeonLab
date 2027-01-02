@@ -15,15 +15,17 @@ import android.widget.TextView;
 import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.PreferenceCategory;
+import androidx.preference.TwoStatePreference;
 
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.widget.LayoutPreference;
 
+import org.synkaeon.settings.fragments.AeonLabPageFragment;
+import org.synkaeon.settings.fragments.themes.ShadeStyleLock;
 import org.synkaeon.settings.widget.StyleThumbs;
 
 import java.util.ArrayList;
@@ -31,7 +33,7 @@ import java.util.ArrayList;
 import org.synkaeon.settings.utils.PreviewStage;
 
 @SearchIndexable
-public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
+public class QsPanelStyleSettings extends AeonLabPageFragment implements
         Preference.OnPreferenceChangeListener {
 
     private static final String KEY_COS_SHADE = "cos_shade";
@@ -51,13 +53,15 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
     private static final int PANEL_STYLE_MYUI = 5;
     private static final int PANEL_STYLE_HARMONY = 6;
     private static final int PANEL_STYLE_ONEUI = 7;
-    private static final int PANEL_STYLE_AXION = 8;
+    private static final int PANEL_STYLE_HYPEROS = 8;
+    private static final int PANEL_STYLE_AXION = 9;
 
     private ListPreference mQsPanelStyle;
     private QsStylePreviewView mQsStylePreview;
-    private final QsStylePreviewView[] mQsStyleThumbs = new QsStylePreviewView[9];
+    private final QsStylePreviewView[] mQsStyleThumbs = new QsStylePreviewView[10];
     private Preference mCosShade;
     private Preference mQsColorOSMediaArtFill;
+    private Preference mQsColorOSTileColors;
     private Preference mQsNothingColorStyle;
     private Preference mQsRemixStyle;
     private final ArrayList<QsRemixLookPreference> mRemixLooks = new ArrayList<>();
@@ -78,6 +82,10 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
             mCosShade.setOnPreferenceChangeListener(this);
         }
         mQsColorOSMediaArtFill = findPreference(KEY_QS_COLOROS_MEDIA_ART_FILL);
+        mQsColorOSTileColors = findPreference(QsStylePreviewView.KEY_COLOROS_TILE_COLORS);
+        if (mQsColorOSTileColors != null) {
+            mQsColorOSTileColors.setOnPreferenceChangeListener(this);
+        }
         mQsNothingColorStyle = findPreference(KEY_QS_NOTHING_COLOR_STYLE);
         mQsNothingColorStyle.setOnPreferenceChangeListener(this);
         mQsRemixStyle = findPreference(KEY_QS_REMIX_STYLE);
@@ -87,6 +95,18 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
         mQsPanelStyle.setValue(String.valueOf(panelStyle));
         updatePanelStylePrefs(panelStyle);
         bindStyleThumbs(resolver, panelStyle);
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        if (mCosShade instanceof TwoStatePreference) {
+            // Shows what SystemUI does while the switch was never set, without setting it
+            mCosShade.setPersistent(false);
+            ((TwoStatePreference) mCosShade).setChecked(
+                    ShadeStyleLock.isCosShadeOn(getContext().getContentResolver()));
+            mCosShade.setPersistent(true);
+        }
     }
 
     @Override
@@ -167,14 +187,14 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
             R.id.qs_style_thumb_card, 0 /* Classic, which is gone */,
             R.id.qs_style_thumb_coloros, R.id.qs_style_thumb_nothingos,
             R.id.qs_style_thumb_remix, R.id.qs_style_thumb_myui, R.id.qs_style_thumb_harmony,
-            R.id.qs_style_thumb_oneui, R.id.qs_style_thumb_axion,
+            R.id.qs_style_thumb_oneui, R.id.qs_style_thumb_hyperos, R.id.qs_style_thumb_axion,
         };
         final int[] titleIds = {
             R.id.qs_style_thumb_card_title, 0,
             R.id.qs_style_thumb_coloros_title, R.id.qs_style_thumb_nothingos_title,
             R.id.qs_style_thumb_remix_title, R.id.qs_style_thumb_myui_title,
             R.id.qs_style_thumb_harmony_title, R.id.qs_style_thumb_oneui_title,
-            R.id.qs_style_thumb_axion_title,
+            R.id.qs_style_thumb_hyperos_title, R.id.qs_style_thumb_axion_title,
         };
         for (int i = 0; i < mQsStyleThumbs.length; i++) {
             if (thumbIds[i] == 0) {
@@ -254,6 +274,9 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
         if (mQsColorOSMediaArtFill != null) {
             mQsColorOSMediaArtFill.setVisible(isColorOS);
         }
+        if (mQsColorOSTileColors != null) {
+            mQsColorOSTileColors.setVisible(isColorOS);
+        }
         if (mQsNothingColorStyle != null) {
             mQsNothingColorStyle.setVisible(isNothingOS);
         }
@@ -267,8 +290,7 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
     // within reach there while it is on.
     private boolean isCosShadeOnLiquidGlass() {
         final ContentResolver resolver = getContext().getContentResolver();
-        return Settings.Secure.getIntForUser(resolver, KEY_COS_SHADE, 0,
-                        UserHandle.USER_CURRENT) == 1
+        return ShadeStyleLock.isCosShadeOn(resolver)
                 && Settings.Secure.getIntForUser(resolver, KEY_LIQUID_GLASS, 0,
                         UserHandle.USER_CURRENT) != 0;
     }
@@ -283,8 +305,8 @@ public class QsPanelStyleSettings extends SettingsPreferenceFragment implements
         } else if (preference == mQsNothingColorStyle) {
             updatePanelStylePreviewColors(Integer.parseInt((String) newValue));
             return true;
-        } else if (preference == mCosShade) {
-            // The ColorOS pictures show the shade behind the panel. They draw after it is stored.
+        } else if (preference == mCosShade || preference == mQsColorOSTileColors) {
+            // Both previews read the new value on the next draw.
             if (mQsStylePreview != null) {
                 mQsStylePreview.invalidate();
             }

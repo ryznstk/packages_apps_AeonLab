@@ -255,6 +255,8 @@
     <string name="lockscreen_custom_clock_frame_margin_top_title">Top margin</string>
     <string name="lockscreen_custom_clock_frame_margin_top_summary">Adjust the height of custom clock style</string>
     <string name="lockscreen_custom_clock_color_mode_title">Color mode</string>
+    <string name="lockscreen_clock_color_auto">Match wallpaper</string>
+    <string name="lockscreen_clock_color_white">White</string>
     <string name="lockscreen_custom_clock_aod_anim_title">AOD animation</string>
     <string name="lockscreen_custom_clock_aod_anim_summary">Enable AOD animation for custom clock style</string>
     <string name="lockscreen_custom_clock_wobble_on_charge_title">Wobble charging effect</string>
@@ -354,6 +356,7 @@
     <string name="ls_media_art_filter_tint">Accent tinted</string>
     <string name="ls_media_art_filter_invert">Invert</string>
     <string name="ls_media_art_filter_grayblur">Grayscale and blur</string>
+    <string name="ls_media_art_filter_pixelation">Pixelation</string>
     <string name="ls_media_art_fade_level_title">Cover art fade level</string>
     <string name="ls_media_art_fade_level_summary">Set the fade level for media cover art</string>
     <string name="ls_media_art_blur_level_title">Cover art blur level</string>
@@ -403,6 +406,7 @@
     <string name="lockscreen_custom_image_title">Select AOD image</string>
     <string name="lockscreen_custom_image_summary">Set a custom image for Always-on display</string>
     <string name="lockscreen_custom_image_pick_summary">Select an image from gallery</string>
+    <string name="lockscreen_custom_image_needs_clock">Needs a custom clock style. Pick one above first.</string>
     <string name="ambient_display_category_title">Ambient display</string>
     <string name="ambient_bottom_title">AOD bottom content</string>
     <string name="ambient_battery_disable_title">Disabled</string>
@@ -909,6 +913,7 @@
     <string name="qs_panel_style_myui" translatable="false">MyUI</string>
     <string name="qs_panel_style_harmony" translatable="false">Harmony</string>
     <string name="qs_panel_style_oneui" translatable="false">One UI</string>
+    <string name="qs_panel_style_hyperos" translatable="false">HyperOS</string>
     <string name="qs_panel_style_axion" translatable="false">Axion</string>
     <string name="modular_qs_miui_animation_title">MIUI shade animation</string>
     <string name="modular_qs_miui_animation_summary">Animate Quick Settings tiles and notifications from the top corner when opening the shade</string>
@@ -942,6 +947,10 @@
     <string name="shade_layout_quick_pulldown_unavailable">Not available with the split shade layout</string>
     <string name="qs_coloros_media_art_fill_title">Fill media card with art</string>
     <string name="qs_coloros_media_art_fill_summary">Show the album art over the whole media card instead of a thumbnail</string>
+    <string name="qs_coloros_tile_colors_title">Tile colors</string>
+    <string name="qs_coloros_tile_colors_follow_shade">Follow shade layout</string>
+    <string name="qs_coloros_tile_colors_blue">Blue</string>
+    <string name="qs_coloros_tile_colors_colorful">Colorful</string>
     <string name="qs_nothing_color_style_title">Nothing color style</string>
     <string name="qs_nothing_color_style_flat">Nothing OS 5.0, flat</string>
     <string name="qs_nothing_color_style_translucent">Nothing OS 5.0, translucent</string>
@@ -1052,6 +1061,21 @@
     <!-- Notifications -->
     <string name="notifications_heads_up_title">Heads up</string>
     <string name="notifications_interface_category">Interface</string>
+
+    <!-- Look of notifications, heads-ups and toasts -->
+    <string name="notification_look_category">Look</string>
+    <string name="notification_card_style_title">Notification cards</string>
+    <string name="heads_up_card_style_title">Heads-up notifications</string>
+    <string name="toast_style_title">Toasts</string>
+    <string name="notification_look_follow">Follow the system style</string>
+    <!-- Summary of a look that follows the style of the whole system; %1$s is that style -->
+    <string name="notification_look_follow_summary">Follows the system style (%1$s)</string>
+    <!-- Summary of the card look while Liquid Glass is on; %1$s is the look -->
+    <string name="notification_look_glass_summary">%1$s. Shape only, as Liquid Glass is on</string>
+    <string name="notification_look_stock" translatable="false">Synkaeon</string>
+    <string name="notification_look_coloros" translatable="false">ColorOS</string>
+    <string name="notification_look_oneui" translatable="false">One UI</string>
+    <string name="notification_look_hyperos" translatable="false">HyperOS</string>
     <string name="notifications_kill_app_button_title">Kill app</string>
     <string name="notifications_kill_app_button_summary">Show a kill app button in the notification long-press menu</string>
     <string name="notifications_sounds_vibration_category">Sounds and vibration</string>
@@ -1543,7 +1567,7 @@
     <string name="liquid_glass_style_title">Style</string>
     <string name="liquid_glass_style_ios">iOS</string>
     <string name="liquid_glass_style_coloros">ColorOS</string>
-    <string name="liquid_glass_style_summary">%s look for the glass surfaces. The ColorOS shade is its own switch, under ColorOS experience</string>
+    <string name="liquid_glass_style_summary">%s look for the glass surfaces. The ColorOS shade is its own switch, under QS panel style</string>
     <string name="liquid_glass_reset_title">Reset Liquid Glass settings?</string>
     <string name="liquid_glass_reset_message">Tab bar apps are reset too. Whether Liquid Glass is on and its style are kept.</string>
     <string name="liquid_glass_refraction_title">Refraction</string>
@@ -1621,6 +1645,8 @@
     <string name="coloros_experience_mobile_icons_summary">Signal bars and network type label in the status bar in the ColorOS style</string>
     <string name="coloros_experience_lockscreen_glass_title">Lock screen glass</string>
     <string name="coloros_experience_lockscreen_glass_summary">Glass lock icon and shortcuts in the ColorOS style</string>
+    <string name="coloros_experience_notification_pile_title">Notification pile</string>
+    <string name="coloros_experience_notification_pile_summary">In the shade, the next notification waits under the last one and comes out while you scroll. On the lock screen, the edges of two cards show under the last one, with the number of those that don\'t fit. \"Use all ColorOS features\" doesn\'t change it.</string>
 
     <!-- Volume panel style -->
     <string name="volume_panel_style_title">Volume panel style</string>
@@ -1633,6 +1659,7 @@
     <string name="volume_panel_style_nothingos">NothingOS</string>
     <string name="volume_panel_style_motorola">Motorola</string>
     <string name="volume_panel_style_plasma">Plasma</string>
+    <string name="volume_panel_style_hyperos" translatable="false">HyperOS</string>
 
     <!-- Fonts -->
     <string name="font_styles_title">Font styles</string>
@@ -2131,6 +2158,38 @@
     <string name="ts_rkp_revocation_old">Old cached status list fetched: %1$s. Refresh is needed.</string>
 
     <!-- Lockscreen lock icon -->
+    <string name="lockscreen_shortcut_style_title">Shortcut style</string>
+    <string name="lockscreen_shortcut_style_summary">Look of the two shortcuts at the bottom of the lock screen</string>
+    <string name="lockscreen_shortcut_style_icon">Icon only</string>
+
+    <!-- Always-on display -->
+    <string name="aod_category">Always-on display</string>
+    <string name="aod_is_off">Turn on the always-on display in the lock screen settings first</string>
+    <string name="aod_show_mode_title">When to show</string>
+    <string name="aod_show_mode_always">Always</string>
+    <string name="aod_show_mode_tap">10 seconds after a tap</string>
+    <string name="aod_show_mode_lift">10 seconds after lifting the phone</string>
+    <string name="aod_show_mode_tap_or_lift">10 seconds after a tap or lifting the phone</string>
+    <string name="aod_show_mode_notifications">10 seconds for new notifications</string>
+    <string name="aod_battery_saver_title">Keep with Battery Saver</string>
+    <string name="aod_battery_saver_summary">Do not turn off the always-on display while Battery Saver is on</string>
+    <string name="aod_clock_title">Clock</string>
+    <string name="aod_clock_same">Same as the lock screen</string>
+    <!-- %s is the name of a clock with thin digits -->
+    <string name="aod_clock_saves_power">%s (saves power)</string>
+    <string name="aod_clock_needs_style">Choose one of the clock styles for the lock screen first</string>
+    <string name="aod_clock_color_title">Color of the lock screen clock</string>
+    <string name="aod_clock_color_summary">Keep the color, dimmed, instead of white</string>
+
+    <!-- How the lock screen shows its notifications -->
+    <string name="lockscreen_notification_layout_title">Notification layout</string>
+    <string name="lockscreen_notification_layout_cards">Cards</string>
+    <string name="lockscreen_notification_layout_pile">Pile</string>
+    <string name="lockscreen_notification_layout_icons">Icons</string>
+    <string name="lockscreen_notification_layout_number">Number</string>
+    <!-- %s is the chosen layout, like "Icons" -->
+    <string name="lockscreen_notification_layout_summary">%s. Tap the icons or the number to see the cards. New notifications, calls and live updates are always cards, and a pile is in the notification panel too.</string>
+
     <string name="lockscreen_hide_lock_icon_title">Hide lock icon</string>
     <string name="lockscreen_hide_lock_icon_summary">Hide the lock and unlock icons on the lockscreen while keeping the fingerprint icon visible</string>
 
@@ -2231,4 +2290,165 @@
     <string name="qs_header_clock_style_analog">Analog</string>
     <string name="qs_header_clock_style_simple">Simple</string>
     <string name="qs_header_clock_size_title">Header clock size</string>
+    <!-- Words that Settings search finds an Aeon Lab page with [CHAR LIMIT=NONE] -->
+    <string name="keywords_dynamic_bar">island, notch, pill, punch hole, camera hole, chip, live activity</string>
+    <string name="keywords_dynamic_island">notch, pill, punch hole, camera hole, popup, live activity</string>
+    <string name="keywords_cutout_progress">notch, punch hole, camera hole, circle, download progress, battery ring</string>
+    <string name="keywords_liquid_glass">transparent, translucent, blur, frosted, refraction</string>
+    <string name="keywords_edge_light">edge lighting, screen border, glow, notification light</string>
+
+    <!-- Reset of a page. Menu item of a page of Aeon Lab [CHAR LIMIT=40] -->
+    <string name="reset_page">Reset this page</string>
+    <!-- Title of the question before the options of one page are reset [CHAR LIMIT=60] -->
+    <string name="reset_page_question">Reset this page?</string>
+    <!-- Title of the question before the options of all pages are reset [CHAR LIMIT=60] -->
+    <string name="reset_all_question">Reset every changed option?</string>
+    <!-- Title of the question before one option is reset [CHAR LIMIT=60] -->
+    <string name="reset_option_question">Reset this option?</string>
+    <!-- The last line of the list when more options are reset than it names -->
+    <string name="reset_more">and <xliff:g id="count" example="4">%1$d</xliff:g> more</string>
+    <!-- What a reset never removes -->
+    <string name="reset_keeps">Pictures, your own texts and lists of apps stay.</string>
+    <!-- Shown when a page has nothing to reset -->
+    <string name="reset_nothing_changed">Everything here has its default</string>
+    <string name="reset_failed">Some options could not be reset</string>
+
+    <!-- Page with the options that differ from their defaults [CHAR LIMIT=40] -->
+    <string name="changed_options_title">Changed by you</string>
+    <string name="changed_options_summary">Options that differ from their defaults</string>
+    <!-- Menu item that resets every option of the list [CHAR LIMIT=40] -->
+    <string name="changed_options_reset_all">Reset all</string>
+    <!-- Shown in place of the list when nothing was changed -->
+    <string name="changed_options_none">Nothing is changed. Options that you change appear here.</string>
+    <!-- What the list does not have -->
+    <string name="changed_options_footer">Tap an option to open its page. Colors, fonts, icons, the power menu actions and the Spoofing hub are not in this list.</string>
+    <!-- The value of an option now and its default -->
+    <string name="changed_options_value"><xliff:g id="value" example="On">%1$s</xliff:g>, default: <xliff:g id="default" example="Off">%2$s</xliff:g></string>
+    <!-- Stands for a value that only the page of the option can show -->
+    <string name="changed_options_custom">Customized</string>
+    <!-- Stands for the default of an option that has no value of its own -->
+    <string name="changed_options_not_set">not set</string>
+    <!-- Description of the button that resets one option, for screen readers -->
+    <string name="changed_options_reset_one">Reset <xliff:g id="option" example="Battery style">%1$s</xliff:g></string>
+
+    <!-- System style: one look for the whole system. Title of the page [CHAR LIMIT=40] -->
+    <string name="system_style_title">System style</string>
+    <string name="system_style_summary">One look for panels, charging, lock screen and more</string>
+    <!-- The look of Android and Synkaeon, next to those of other systems [CHAR LIMIT=14] -->
+    <string name="system_style_stock">Stock</string>
+    <string name="keywords_system_style">theme, look, skin, HyperOS, One UI, ColorOS</string>
+    <!-- Takes the style back -->
+    <string name="system_style_undo_title">Undo</string>
+    <string name="system_style_undo_summary">Gives every part back what it had before the first style. What you changed yourself since then stays.</string>
+    <!-- Header of the list of parts that a style changes -->
+    <string name="system_style_parts_category">Changed by a style</string>
+    <!-- Header of the list of parts that take the style unless another look is picked -->
+    <string name="system_style_new_parts_category">Follow the style</string>
+    <!-- Header of links to fonts and icons, which a style does not change -->
+    <string name="system_style_links_category">Not part of a style</string>
+    <!-- Choice of a part: the look of the system style -->
+    <string name="system_style_follow">Follows the style</string>
+    <!-- Parts of the system that a style changes [CHAR LIMIT=40] -->
+    <string name="system_style_part_shade">ColorOS shade</string>
+    <string name="system_style_part_media">Media lights and seek bar</string>
+    <string name="system_style_part_network_traffic">Look of the network speed</string>
+    <string name="system_style_part_shortcuts">Lock screen shortcuts</string>
+    <string name="system_style_part_charging">Plug-in animation</string>
+    <string name="system_style_part_notification_cards">Notification cards</string>
+    <string name="system_style_part_heads_up">Heads-up notifications</string>
+    <string name="system_style_part_toast">Short messages of apps</string>
+    <string name="system_style_part_status_bar_battery">Battery in the status bar</string>
+    <string name="system_style_part_status_bar_signal">Signal and Wi-Fi icons</string>
+    <string name="system_style_part_status_bar_clock">Clock in the status bar</string>
+    <!-- Summary of the battery look while another battery style is picked below; %1$s is the look -->
+    <string name="status_bar_battery_look_own_summary">%1$s. Not shown, as you picked a battery style</string>
+    <!-- State of a part below its name. A ticked part while no style is chosen -->
+    <string name="system_style_state_ready">Changes with a style</string>
+    <!-- A part that the style set to the stock look, as it has none of its own -->
+    <string name="system_style_state_stock"><xliff:g id="style" example="HyperOS">%1$s</xliff:g> has the stock look here</string>
+    <!-- A part that the user set to something else after the style was chosen -->
+    <string name="system_style_state_changed">Changed by you since. Tap the style again to bring it back.</string>
+    <!-- A part that is not ticked -->
+    <string name="system_style_state_left_out">Stays as you have it</string>
+    <!-- A part that the chosen style does not have -->
+    <string name="system_style_state_none">Only with ColorOS</string>
+    <string name="settings_look_title">Settings look</string>
+    <string name="keywords_settings_look">theme, design, cards, rows, corners, HyperOS, One UI, ColorOS</string>
+    <string name="settings_look_gray_title">Neutral gray background</string>
+    <string name="settings_look_gray_summary">Gray, black and white as in the chosen look, instead of the colors of the wallpaper. Switches and buttons keep their color.</string>
+    <string name="keywords_settings_look_gray">black, AMOLED, color, wallpaper</string>
+    <string name="settings_look_first_page_category">First page</string>
+    <string name="settings_home_rows_title">More on the first page</string>
+    <string name="settings_home_rows_summary">Wi\u2011Fi and Bluetooth with their state, home screen and lock screen</string>
+    <string name="keywords_settings_home_rows">homepage, shortcuts, launcher, lock screen</string>
+    <string name="system_style_footer">A style works at once, without a restart. The network speed only changes its look and is not turned on. The clock of the lock screen, sounds, colors and Liquid Glass stay as they are.</string>
+
+    <!-- Lock screen editor: one screen with a picture of the lock screen and tabs for its parts. Header of its two options -->
+    <string name="lock_editor_category">Editor</string>
+    <string name="lock_editor_title">Edit lock screen</string>
+    <string name="lock_editor_summary">Clock, wallpaper, widgets and more in one place, with a picture of the result</string>
+    <string name="keywords_lock_editor">look, template, theme, customize, clock, wallpaper, always-on display</string>
+    <string name="lock_editor_menu_title">Editor in the lock screen menu</string>
+    <string name="lock_editor_menu_summary">Touch and hold the lock screen to get to the editor. The entry for wallpaper and style stays above it</string>
+    <!-- Tabs of the editor [CHAR LIMIT=16] -->
+    <string name="lock_editor_tab_looks">Looks</string>
+    <string name="lock_editor_tab_clock">Clock</string>
+    <string name="lock_editor_tab_wallpaper">Wallpaper</string>
+    <string name="lock_editor_tab_widgets">Widgets</string>
+    <string name="lock_editor_tab_notifications">Notifications</string>
+    <string name="lock_editor_tab_aod">AOD</string>
+    <!-- Parts of the picture, for TalkBack -->
+    <string name="lock_editor_left_shortcut">Left shortcut</string>
+    <string name="lock_editor_right_shortcut">Right shortcut</string>
+    <!-- Header of the finished looks that come with the system -->
+    <string name="lock_editor_templates">Templates</string>
+    <!-- Header of the looks that the user saved -->
+    <string name="lock_editor_my_looks">My looks</string>
+    <string name="lock_editor_save_look">Save this look</string>
+    <string name="lock_editor_save">Save</string>
+    <string name="lock_editor_rename">Rename</string>
+    <string name="lock_editor_delete">Delete</string>
+    <string name="lock_editor_look_name">Name</string>
+    <string name="lock_editor_delete_title">Delete this look?</string>
+    <string name="lock_editor_delete_message">The lock screen stays as it is. The look and its copy of the wallpaper are gone.</string>
+    <string name="lock_editor_looks_info">Choose a look to see it above, or swipe over the picture. Templates keep your wallpaper. You can save up to <xliff:g id="count" example="20">%1$d</xliff:g> looks.</string>
+    <string name="lock_editor_looks_full">You have <xliff:g id="count" example="20">%1$d</xliff:g> saved looks. Delete one to save another.</string>
+    <!-- Names of the looks [CHAR LIMIT=20]. The lock screen from before the first look -->
+    <string name="lock_look_before">Before</string>
+    <string name="lock_look_default">Default</string>
+    <string name="lock_look_small">Small clock</string>
+    <string name="lock_look_stacked">Stacked</string>
+    <string name="lock_look_tall">Tall</string>
+    <string name="lock_look_magazine">Magazine</string>
+    <string name="lock_look_frame">Frame</string>
+    <string name="lock_look_analog">Analog</string>
+    <string name="lock_look_text">Text</string>
+    <string name="lock_look_controls">With controls</string>
+    <!-- Groups of clocks [CHAR LIMIT=16] -->
+    <string name="lock_editor_clocks_favorites">Favorites</string>
+    <string name="lock_editor_clocks_simple">Simple</string>
+    <string name="lock_editor_clocks_big">Big</string>
+    <string name="lock_editor_clocks_magazine">Magazine</string>
+    <string name="lock_editor_clocks_analog">Analog</string>
+    <string name="lock_editor_clocks_fun">Fun</string>
+    <string name="lock_editor_no_favorites">Choose a clock and tap the star next to its name.</string>
+    <string name="lock_editor_favorite">Favorite</string>
+    <string name="lock_editor_font_info">The picture shows the new font after you apply it.</string>
+    <string name="lock_editor_choose_picture">Choose a picture</string>
+    <string name="lock_editor_choose_picture_summary">For the lock screen only</string>
+    <string name="lock_editor_depth_summary">Puts the subject of the wallpaper in front of the clock. If there is none yet, it is cut out after you apply.</string>
+    <!-- Opens the app of the phone for wallpapers -->
+    <string name="lock_editor_wallpaper_picker">Wallpaper and style</string>
+    <string name="lock_editor_system_lock_screen">Lock screen and always-on display</string>
+    <!-- Header of links to the pages with all options, which store at once -->
+    <string name="lock_editor_more">More options</string>
+    <string name="lock_editor_discard_title">Discard your changes?</string>
+    <string name="lock_editor_discard_message">The lock screen stays as it is.</string>
+    <string name="lock_editor_discard">Discard</string>
+    <string name="lock_editor_applied">Lock screen changed</string>
+    <string name="lock_editor_partly">Some parts could not be applied. Try again.</string>
+    <string name="lock_editor_no_wallpaper">The wallpaper could not be set, so nothing was changed.</string>
+    <string name="lock_editor_no_before">The lock screen could not be saved first, so nothing was changed. Check the free storage.</string>
+    <string name="lock_editor_not_saved">This did not work. Check the free storage.</string>
+    <string name="lock_editor_no_picture">The picture cannot be opened</string>
 </resources>

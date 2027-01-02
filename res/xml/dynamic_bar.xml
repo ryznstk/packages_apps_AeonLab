@@ -82,7 +82,8 @@
         android:entries="@array/shade_color_style_entries"
         android:entryValues="@array/shade_color_style_values"
         android:defaultValue="0"
-        android:dependency="ax_dynamic_bar_enabled" />
+        android:dependency="ax_dynamic_bar_enabled"
+        settings:searchable="false" />
 
     <org.synkaeon.settings.preferences.FeatureTilePreference
         android:key="dynamic_bar_lyrics_settings"

@@ -32,12 +32,12 @@ import androidx.preference.Preference.OnPreferenceChangeListener;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
+import org.synkaeon.settings.fragments.AeonLabPageFragment;
 
 @SearchIndexable
-public class SmartPixels extends SettingsPreferenceFragment {
+public class SmartPixels extends AeonLabPageFragment {
 
     private static final String TAG = "SmartPixels";
 

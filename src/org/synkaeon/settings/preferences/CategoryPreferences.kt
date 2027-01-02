@@ -96,6 +96,7 @@ class CategoryCardPreference(context: Context, attrs: AttributeSet?) :
 
     /** The icon of a plain row, which brings its own badge. */
     private fun rowIcon(key: String?): Int? = when (key) {
+        "system_style" -> R.drawable.ic_aeonlab_system_style
         "themes" -> R.drawable.ic_aeonlab_themes
         "lock_screen" -> R.drawable.ic_aeonlab_lock_screen
         "status_bar" -> R.drawable.ic_aeonlab_status_bar
@@ -103,6 +104,7 @@ class CategoryCardPreference(context: Context, attrs: AttributeSet?) :
         "notifications" -> R.drawable.ic_aeonlab_notifications
         "power_menu" -> R.drawable.ic_aeonlab_power_menu
         "miscellaneous" -> R.drawable.ic_aeonlab_miscellaneous
+        "changed_options" -> R.drawable.ic_aeonlab_changed_options
         "backup_restore" -> R.drawable.ic_aeonlab_backup_restore
         else -> null
     }

@@ -14,12 +14,14 @@ import androidx.preference.Preference
 import androidx.preference.Preference.OnPreferenceChangeListener
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.search.BaseSearchIndexProvider
+import com.android.settingslib.search.SearchIndexable
+import org.synkaeon.settings.fragments.AeonLabPageFragment
 import org.synkaeon.settings.preferences.SystemSettingListPreference
 import org.synkaeon.settings.preferences.colorpicker.SystemSettingColorPickerPreference
 
-class GradientSettings : SettingsPreferenceFragment() {
+@SearchIndexable
+class GradientSettings : AeonLabPageFragment() {
 
     private lateinit var colorModePref: SystemSettingListPreference
     private lateinit var startColorPref: SystemSettingColorPickerPreference
@@ -68,6 +70,13 @@ class GradientSettings : SettingsPreferenceFragment() {
             resolver, pref.key, 0, UserHandle.USER_CURRENT
         )
         if (picked == 0) pref.setColor(accent)
+        // Reset gives the accent color of now, but is to follow it.
+        pref.onPreferenceChangeListener = OnPreferenceChangeListener { _, color ->
+            if (color == accent) {
+                Settings.System.putIntForUser(resolver, pref.key, 0, UserHandle.USER_CURRENT)
+            }
+            true
+        }
     }
 
     // Hide (rather than disable) the custom colors unless custom mode is active.

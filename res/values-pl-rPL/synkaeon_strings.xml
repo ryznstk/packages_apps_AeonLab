@@ -1349,7 +1349,7 @@
     <string name="liquid_glass_style_title">Styl</string>
     <string name="liquid_glass_style_ios">iOS</string>
     <string name="liquid_glass_style_coloros">ColorOS</string>
-    <string name="liquid_glass_style_summary">%s szuka szklanych powierzchni.\nCień ColorOS to osobny przełącznik w ramach doświadczenia ColorOS</string>
+    <string name="liquid_glass_style_summary">Wygląd %s dla szklanych powierzchni. Panel powiadomień ColorOS ma własny przełącznik w sekcji „Styl panelu szybkich ustawień”</string>
     <string name="liquid_glass_refraction_title">Załamanie</string>
     <string name="liquid_glass_refraction_summary">Jak bardzo krawędź szkła załamuje to, co znajduje się tuż za nim</string>
     <string name="liquid_glass_slider_style_title">Kolory suwaka</string>

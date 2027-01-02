@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- The sizes are 1/0.9 of what is to be seen, as the lock screen draws its clocks at 0.9 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <TextClock
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:firstBaselineToTopHeight="93dp"
+        android:fontFamily="@font/Neumatic"
+        android:format12Hour="hhmm"
+        android:format24Hour="HHmm"
+        android:includeFontPadding="false"
+        android:layout_marginBottom="-13dp"
+        android:layout_marginStart="-10.5dp"
+        android:layout_marginTop="-33.5dp"
+        android:letterSpacing="0.015"
+        android:singleLine="true"
+        android:tag="aod=outline"
+        android:textColor="@android:color/white"
+        android:textScaleX="1.28"
+        android:textSize="77.5dp" />
+
+    <TextClock
+        android:layout_width="match_parent"
+        android:layout_height="109.5dp"
+        android:autoSizeMaxTextSize="77.5dp"
+        android:autoSizeMinTextSize="20dp"
+        android:autoSizeStepGranularity="0.5dp"
+        android:autoSizeTextType="uniform"
+        android:firstBaselineToTopHeight="93dp"
+        android:fontFamily="@font/Neumatic"
+        android:format12Hour="EEEE"
+        android:format24Hour="EEEE"
+        android:gravity="start|bottom"
+        android:includeFontPadding="false"
+        android:layout_marginEnd="-10.5dp"
+        android:layout_marginStart="-10.5dp"
+        android:layout_marginTop="28.5dp"
+        android:letterSpacing="0.015"
+        android:maxLines="1"
+        android:tag="aod=outline;show=large"
+        android:textAllCaps="true"
+        android:textColor="@android:color/white"
+        android:textScaleX="1.14"
+        android:textSize="77.5dp" />
+
+    <TextClock
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:firstBaselineToTopHeight="93dp"
+        android:fontFamily="@font/Neumatic"
+        android:format12Hour="M/d"
+        android:format24Hour="M/d"
+        android:includeFontPadding="false"
+        android:layout_marginBottom="-13dp"
+        android:layout_marginStart="-10.5dp"
+        android:layout_marginTop="91.5dp"
+        android:letterSpacing="0.015"
+        android:singleLine="true"
+        android:tag="aod=outline;show=large"
+        android:textColor="@android:color/white"
+        android:textScaleX="1.28"
+        android:textSize="77.5dp" />
+
+    <TextClock
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:firstBaselineToTopHeight="12dp"
+        android:fontFamily="google-sans-flex"
+        android:format12Hour="M/d EE"
+        android:format24Hour="M/d EE"
+        android:includeFontPadding="false"
+        android:layout_marginStart="-8dp"
+        android:layout_marginTop="63dp"
+        android:singleLine="true"
+        android:tag="axes='wght' 500, 'wdth' 105;show=small"
+        android:textColor="@android:color/white"
+        android:textSize="10dp" />
+
+</FrameLayout>

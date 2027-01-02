@@ -18,11 +18,11 @@ import androidx.preference.Preference;
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.widget.LayoutPreference;
 
+import org.synkaeon.settings.fragments.AeonLabPageFragment;
 import org.synkaeon.settings.utils.PreviewStage;
 import org.synkaeon.settings.widget.StyleThumbs;
 
@@ -32,7 +32,7 @@ import org.synkaeon.settings.widget.StyleThumbs;
  * and picking any other style turns it off.
  */
 @SearchIndexable
-public class VolumePanelStyleSettings extends SettingsPreferenceFragment implements
+public class VolumePanelStyleSettings extends AeonLabPageFragment implements
         Preference.OnPreferenceChangeListener {
 
     private static final String KEY_VOLUME_PANEL_STYLE = "volume_panel_style";
@@ -44,7 +44,7 @@ public class VolumePanelStyleSettings extends SettingsPreferenceFragment impleme
     private ListPreference mStylePref;
     private VolumePanelPreviewView mPreview;
     private final VolumePanelPreviewView[] mThumbs =
-            new VolumePanelPreviewView[VolumePanelPreviewView.PLASMA + 1];
+            new VolumePanelPreviewView[VolumePanelPreviewView.HYPER_OS + 1];
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -81,12 +81,14 @@ public class VolumePanelStyleSettings extends SettingsPreferenceFragment impleme
             R.id.volume_panel_thumb_oneui, R.id.volume_panel_thumb_myui,
             R.id.volume_panel_thumb_coloros, R.id.volume_panel_thumb_nothingos,
             R.id.volume_panel_thumb_motorola, R.id.volume_panel_thumb_plasma,
+            R.id.volume_panel_thumb_hyperos,
         };
         final int[] titleIds = {
             R.id.volume_panel_thumb_stock_title, R.id.volume_panel_thumb_expandable_title,
             R.id.volume_panel_thumb_oneui_title, R.id.volume_panel_thumb_myui_title,
             R.id.volume_panel_thumb_coloros_title, R.id.volume_panel_thumb_nothingos_title,
             R.id.volume_panel_thumb_motorola_title, R.id.volume_panel_thumb_plasma_title,
+            R.id.volume_panel_thumb_hyperos_title,
         };
         for (int i = 0; i < mThumbs.length; i++) {
             final int thumbStyle = i;
@@ -116,7 +118,7 @@ public class VolumePanelStyleSettings extends SettingsPreferenceFragment impleme
         }
         final int style = Settings.Secure.getIntForUser(resolver, KEY_VOLUME_PANEL_STYLE, 0,
                 UserHandle.USER_CURRENT);
-        return style >= 0 && style <= VolumePanelPreviewView.PLASMA
+        return style >= 0 && style <= VolumePanelPreviewView.HYPER_OS
                 && style != VolumePanelPreviewView.COLOR_OS ? style : VolumePanelPreviewView.STOCK;
     }
 

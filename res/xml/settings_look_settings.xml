@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
+    android:title="@string/settings_look_title">
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="settings_look_preview"
+        android:layout="@layout/settings_look_preview"
+        android:selectable="false"
+        settings:searchable="false" />
+
+    <!-- The summary is set in the fragment -->
+    <org.synkaeon.settings.preferences.SecureSettingListPreference
+        android:key="settings_look"
+        android:title="@string/settings_look_title"
+        android:dialogTitle="@string/settings_look_title"
+        android:entries="@array/notification_look_entries"
+        android:entryValues="@array/notification_look_values"
+        android:defaultValue="-1"
+        settings:keywords="@string/keywords_settings_look" />
+
+    <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+        android:key="settings_look_gray"
+        android:title="@string/settings_look_gray_title"
+        android:summary="@string/settings_look_gray_summary"
+        android:defaultValue="false"
+        settings:keywords="@string/keywords_settings_look_gray" />
+
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
+        android:key="settings_look_first_page"
+        android:title="@string/settings_look_first_page_category">
+
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+            android:key="settings_home_rows"
+            android:title="@string/settings_home_rows_title"
+            android:summary="@string/settings_home_rows_summary"
+            android:defaultValue="false"
+            settings:keywords="@string/keywords_settings_home_rows" />
+
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
+</PreferenceScreen>

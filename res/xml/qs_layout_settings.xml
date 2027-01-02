@@ -44,7 +44,7 @@
         android:defaultValue="4" />
 
     <!-- Rows (portrait) -->
-    <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
+    <org.synkaeon.settings.fragments.quicksettings.QsTileColumnsPreference
         android:key="qs_tiles_rows"
         android:title="@string/quick_settings_rows_portrait_title"
         android:max="5"
@@ -53,7 +53,7 @@
         android:defaultValue="4" />
 
     <!-- Rows (landscape) -->
-    <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
+    <org.synkaeon.settings.fragments.quicksettings.QsTileColumnsPreference
         android:key="qs_tiles_rows_landscape"
         android:title="@string/quick_settings_rows_landscape_title"
         android:max="3"

@@ -59,7 +59,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.util.lerp
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settingslib.search.SearchIndexable
 import com.android.settingslib.spa.framework.theme.SettingsTheme
@@ -70,10 +69,11 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sin
 import kotlin.math.sqrt
+import org.synkaeon.settings.fragments.AeonLabPageFragment
 
 /** Chooses how the last apps look when the back gesture is held. */
 @SearchIndexable
-class BackAppSwitcherSettings : SettingsPreferenceFragment() {
+class BackAppSwitcherSettings : AeonLabPageFragment() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

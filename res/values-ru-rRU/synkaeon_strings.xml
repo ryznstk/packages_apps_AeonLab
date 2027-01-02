@@ -1354,7 +1354,7 @@
     <string name="liquid_glass_style_title">Стиль</string>
     <string name="liquid_glass_style_ios">iOS</string>
     <string name="liquid_glass_style_coloros">ColorOS</string>
-    <string name="liquid_glass_style_summary">Стеклянные поверхности в стиле %s. Шторка ColorOS включается отдельно в разделе «Стиль ColorOS»</string>
+    <string name="liquid_glass_style_summary">Стеклянные поверхности в стиле %s. Шторка ColorOS включается отдельно в разделе «Стиль панели быстрых настроек»</string>
     <string name="liquid_glass_refraction_title">Преломление</string>
     <string name="liquid_glass_refraction_summary">Насколько сильно кромка стекла преломляет изображение сразу за её пределами</string>
     <string name="liquid_glass_slider_style_title">Цвета ползунков</string>

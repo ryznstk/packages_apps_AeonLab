@@ -12,6 +12,7 @@ import android.graphics.Matrix
 import android.graphics.Outline
 import android.graphics.Paint
 import android.graphics.Path
+import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
@@ -48,8 +49,11 @@ class ExpressiveHeroCard @JvmOverloads constructor(
     private val turn = SpringValue(
         1f, SpringValue.STIFFNESS_SLOW, SpringValue.DAMPING_SLOW) { invalidate() }
 
+    private val container: ColorDrawable? = ColorDrawable(
+        context.getColor(ThemeR.color.settingslib_materialColorPrimaryContainer))
+
     init {
-        setBackgroundColor(context.getColor(ThemeR.color.settingslib_materialColorPrimaryContainer))
+        background = container
         val radius = resources.getDimension(R.dimen.synk_hero_corner_radius)
         outlineProvider = object : ViewOutlineProvider() {
             override fun getOutline(view: View, outline: Outline) {
@@ -72,8 +76,10 @@ class ExpressiveHeroCard @JvmOverloads constructor(
     }
 
     // The preference list gives each row a background and side padding. The card is the whole row
-    // and brings its own.
-    override fun setBackgroundResource(resId: Int) = Unit
+    // and brings its own, also after the highlight of a search result.
+    override fun setBackgroundResource(resId: Int) {
+        container?.let { if (background !== it) background = it }
+    }
 
     override fun setPaddingRelative(start: Int, top: Int, end: Int, bottom: Int) = Unit
 

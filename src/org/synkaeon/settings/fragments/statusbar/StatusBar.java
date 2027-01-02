@@ -127,6 +127,8 @@ public class StatusBar extends TilePageFragment implements
 
     private SecureSettingListPreference mHdCallingIndicator;
 
+    private StatusBarLooks mLooks;
+
     private SystemSettingListPreference mCarrierMode;
     private Preference mCustomCarrierTextPref;
     private String mCustomCarrierText;
@@ -140,6 +142,7 @@ public class StatusBar extends TilePageFragment implements
         final Context context = getContext();
         final PreferenceScreen prefScreen = getPreferenceScreen();
 
+        mLooks = new StatusBarLooks(prefScreen);
         mStatusBarClock = findPreference(STATUS_BAR_CLOCK_STYLE);
 
         // Adjust status bar preferences for RTL
@@ -181,6 +184,7 @@ public class StatusBar extends TilePageFragment implements
         }
 
         mClockChip = findPreference(KEY_CLOCK_CHIP);
+        mClockChip.setOnPreferenceChangeListener(this);
         updateClockChipSummary();
 
         mClockChipGradientColorMode = (SystemSettingListPreference)
@@ -628,9 +632,12 @@ public class StatusBar extends TilePageFragment implements
                 break;
             case PULLDOWN_DIR_LEFT:
             case PULLDOWN_DIR_RIGHT:
+                // The values mean the end and the start of the status bar.
+                final boolean isRtl = getResources().getConfiguration().getLayoutDirection()
+                        == View.LAYOUT_DIRECTION_RTL;
                 summary = getResources().getString(
                     R.string.status_bar_quick_qs_pulldown_summary,
-                    getResources().getString(value == PULLDOWN_DIR_LEFT
+                    getResources().getString((value == PULLDOWN_DIR_LEFT) != isRtl
                         ? R.string.status_bar_quick_qs_pulldown_summary_left
                         : R.string.status_bar_quick_qs_pulldown_summary_right));
                 break;
@@ -641,6 +648,8 @@ public class StatusBar extends TilePageFragment implements
     @Override
     public void onResume() {
         super.onResume();
+        // The system style is set on another page.
+        mLooks.update();
         updateClockChipSummary();
         updateHdCallingIndicator();
         PreferenceUtils.reloadCustomPrimarySwitches(getPreferenceScreen());

@@ -30,10 +30,10 @@ import androidx.preference.SwitchPreferenceCompat;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
+import org.synkaeon.settings.fragments.AeonLabPageFragment;
 import org.synkaeon.settings.preferences.SecureSettingListPreference;
 import org.synkaeon.settings.preferences.SecureSettingSeekBarPreference;
 import org.synkaeon.settings.preferences.SecureSettingSwitchPreference;
@@ -41,7 +41,7 @@ import org.synkaeon.settings.preferences.colorpicker.SecureSettingColorPickerPre
 import org.synkaeon.settings.utils.DeviceUtils;
 
 @SearchIndexable
-public class PulseSettings extends SettingsPreferenceFragment implements
+public class PulseSettings extends AeonLabPageFragment implements
         Preference.OnPreferenceChangeListener {
 
     private static final String KEY_PULSE_SHOW_ON_MEDIA_PLAYER = Settings.Secure.PULSE_SHOW_ON_MEDIA_PLAYER;

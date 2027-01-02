@@ -29,6 +29,43 @@
 
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>-->
 
+    <!-- The look of the cards, heads-ups and toasts. The summaries are set in the fragment. -->
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
+        android:key="notification_look_category"
+        android:title="@string/notification_look_category">
+
+        <com.android.settingslib.widget.LayoutPreference
+            android:key="notification_look_preview"
+            android:layout="@layout/notification_style_preview"
+            android:selectable="false"
+            settings:searchable="false" />
+
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
+            android:key="notification_card_style"
+            android:title="@string/notification_card_style_title"
+            android:dialogTitle="@string/notification_card_style_title"
+            android:entries="@array/notification_look_entries"
+            android:entryValues="@array/notification_look_values"
+            android:defaultValue="-1" />
+
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
+            android:key="heads_up_card_style"
+            android:title="@string/heads_up_card_style_title"
+            android:dialogTitle="@string/heads_up_card_style_title"
+            android:entries="@array/notification_look_entries"
+            android:entryValues="@array/notification_look_values"
+            android:defaultValue="-1" />
+
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
+            android:key="toast_style"
+            android:title="@string/toast_style_title"
+            android:dialogTitle="@string/toast_style_title"
+            android:entries="@array/notification_look_entries"
+            android:entryValues="@array/notification_look_values"
+            android:defaultValue="-1" />
+
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
     <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="heads_up"
         android:title="@string/notifications_heads_up_title">

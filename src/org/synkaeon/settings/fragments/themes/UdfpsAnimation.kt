@@ -150,6 +150,7 @@ class UdfpsAnimation : SettingsPreferenceFragment() {
     ) : ListAdapter<AnimItem, UdfpsAnimAdapter.VH>(DIFF) {
 
         private var selectedPos: Int = -1
+        private var playedImage: ImageView? = null
 
         init {
             setHasStableIds(true)
@@ -162,7 +163,17 @@ class UdfpsAnimation : SettingsPreferenceFragment() {
             return VH(v)
         }
 
+        override fun onBindViewHolder(holder: VH, position: Int, payloads: MutableList<Any>) {
+            if (payloads.isEmpty()) {
+                super.onBindViewHolder(holder, position, payloads)
+            } else {
+                // Only the selection changed, and the animation may be playing.
+                holder.itemView.isActivated = (position == selectedPos)
+            }
+        }
+
         override fun onBindViewHolder(holder: VH, position: Int) {
+            holder.image.background = null
             val item = getItem(position)
 
             if (selectedPos == -1) {
@@ -187,6 +198,8 @@ class UdfpsAnimation : SettingsPreferenceFragment() {
                 notifyItemChanged(selectedPos, Unit)
 
                 val bg = drawableLoader(item.animDrawableName)
+                playedImage?.background = null
+                playedImage = holder.image
                 holder.image.background = bg
                 (bg as? AnimationDrawable)?.let { ad ->
                     ad.isOneShot = true

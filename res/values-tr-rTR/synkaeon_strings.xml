@@ -1346,7 +1346,7 @@
     <string name="liquid_glass_style_title">Stil</string>
     <string name="liquid_glass_style_ios">iOS</string>
     <string name="liquid_glass_style_coloros">ColorOS</string>
-    <string name="liquid_glass_style_summary">%s cam yüzeylerin görünümünü belirler. ColorOS gölgesi, ColorOS deneyimi altında kendi anahtarına sahiptir</string>
+    <string name="liquid_glass_style_summary">%s cam yüzeylerin görünümünü belirler. ColorOS gölgesi, “Hızlı ayarlar paneli stili” altında kendi anahtarına sahiptir</string>
     <string name="liquid_glass_refraction_title">Kırılma</string>
     <string name="liquid_glass_refraction_summary">Camın kenarı, hemen ötesinde uzanan şeyin içinde ne kadar bükülüyor</string>
     <string name="liquid_glass_slider_style_title">Kaydırıcı renkleri</string>

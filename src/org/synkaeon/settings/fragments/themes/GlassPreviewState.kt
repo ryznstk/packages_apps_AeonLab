@@ -167,7 +167,9 @@ data class GlassPreviewState(
 
             val blur = AxBlurCustomization.getInstance(context).state
             return GlassPreviewState(
-                isLiquidGlassOn = secure(KEY_LIQUID_GLASS, 0) != 0,
+                // SystemUI has no glass without the blur of the shade.
+                isLiquidGlassOn =
+                    secure(KEY_LIQUID_GLASS, 0) != 0 && ShadeStyleLock.isShadeBlurOn(resolver),
                 glassStyle = LiquidGlassPreviewView.readStyle(context),
                 refractionPercent = LiquidGlassPreviewView.readRefraction(context),
                 dispersionPercent = secure(KEY_DISPERSION, 0),

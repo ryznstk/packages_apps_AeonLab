@@ -18,6 +18,7 @@ package org.synkaeon.settings.fragments.themes
 
 import android.graphics.Color
 import android.os.Bundle
+import android.os.SystemProperties
 import android.provider.Settings
 import androidx.preference.ListPreference
 import androidx.preference.Preference
@@ -25,15 +26,22 @@ import androidx.preference.SwitchPreferenceCompat
 import com.android.settings.R
 import com.android.settings.SettingsPreferenceFragment
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent
+import com.android.settings.search.BaseSearchIndexProvider
+import com.android.settingslib.search.SearchIndexable
+import kotlin.math.roundToInt
 import org.json.JSONObject
 import org.synkaeon.settings.preferences.CustomSeekBarPreference
 import org.synkaeon.settings.preferences.colorpicker.ColorPickerPreference
 import org.synkaeon.settings.utils.toArgb
 
+@SearchIndexable
 class ColorsSettingsFragment : SettingsPreferenceFragment(), 
     Preference.OnPreferenceChangeListener {
 
     companion object {
+        @JvmField
+        val SEARCH_INDEX_DATA_PROVIDER = BaseSearchIndexProvider(R.xml.monet_settings)
+
         private const val KEY_USE_WALLPAPER = "use_wallpaper_colors"
         private const val KEY_SEED_COLOR = "custom_seed_color"
         private const val KEY_WALLPAPER_SEED_COLOR = "wallpaper_seed_color"
@@ -43,6 +51,18 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         private const val KEY_CHROMA = "chroma_boost"
         private const val KEY_USE_SECONDARY_SEED = "use_secondary_seed"
         private const val KEY_SECONDARY_SEED_COLOR = "secondary_seed_color"
+
+        /** The other sliders, and what SystemUI calls their values in the theme setting. */
+        private val FINE_TUNE_KEYS = mapOf(
+            "chroma_boost_accent1" to "_chroma_accent1",
+            "chroma_boost_accent2" to "_chroma_accent2",
+            "chroma_boost_accent3" to "_chroma_accent3",
+            "chroma_boost_neutral1" to "_chroma_neutral1",
+            "chroma_boost_neutral2" to "_chroma_neutral2",
+            "hue_shift" to "_hue_shift",
+            "tone_shift_light" to "_tone_shift_light",
+            "tone_shift_dark" to "_tone_shift_dark",
+        )
         private const val DEFAULT_SEED_COLOR = "6750A4"
         private const val DEFAULT_SECONDARY_SEED_COLOR = "FF5500"
     }
@@ -81,6 +101,9 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         fidelity.onPreferenceChangeListener = this
         contrast?.onPreferenceChangeListener = this
         chroma?.onPreferenceChangeListener = this
+        FINE_TUNE_KEYS.keys.forEach {
+            findPreference<Preference>(it)?.onPreferenceChangeListener = this
+        }
 
         useSecondarySeed = findPreference(KEY_USE_SECONDARY_SEED)!!
         secondarySeedColorPref = findPreference(KEY_SECONDARY_SEED_COLOR)!!
@@ -112,13 +135,18 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
             fidelity.isChecked = fidelityValue
 
             contrast?.let {
-                val contrastValue = (json.optDouble("_contrast_level", 0.0) * 100).toInt()
+                val contrastValue = (json.optDouble("_contrast_level", 0.0) * 100).roundToInt()
                 it.value = contrastValue
             }
 
             chroma?.let {
                 val chromaValue = json.optDouble("_chroma_boost", 0.0).toInt()
                 it.value = chromaValue
+            }
+
+            FINE_TUNE_KEYS.forEach { (key, jsonKey) ->
+                findPreference<CustomSeekBarPreference>(key)?.value =
+                    json.optDouble(jsonKey, 0.0).roundToInt()
             }
 
             val secondarySeedHex = json.optString("_secondary_seed_color", "")
@@ -167,6 +195,10 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
                 applySecondarySeedColor(newValue as Int)
                 return true
             }
+        }
+        FINE_TUNE_KEYS[preference.key]?.let { jsonKey ->
+            applyFineTune(jsonKey, newValue as Int)
+            return true
         }
         return false
     }
@@ -235,9 +267,35 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
                 activity?.contentResolver,
                 Settings.Secure.THEME_CUSTOMIZATION_OVERLAY_PACKAGES
             )
-            JSONObject(currentJson ?: "{}")
+            if (currentJson.isNullOrEmpty()) defaultSettings() else JSONObject(currentJson)
         } catch (e: Exception) {
-            JSONObject("{}")
+            JSONObject()
+        }
+    }
+
+    /**
+     * What the system uses while nothing is stored, which can be a fixed color. Without it, the
+     * page would show the wallpaper as the source, and the first change would switch to it.
+     */
+    private fun defaultSettings(): JSONObject {
+        val defaults = resources.getStringArray(com.android.internal.R.array.theming_defaults)
+            .map { it.split('|') }
+            .filter { it.size == 3 }
+            .associateBy { it[0] }
+        val (_, style, source) =
+            defaults[SystemProperties.get("ro.boot.hardware.color")] ?: defaults["*"]
+                ?: return JSONObject()
+        return JSONObject().apply {
+            put("android.theme.customization.theme_style", style)
+            if (source.startsWith("#")) {
+                // The first of several colors is the seed.
+                val hex = source.substringBefore(',').removePrefix("#")
+                put("android.theme.customization.system_palette", hex)
+                put("android.theme.customization.accent_color", hex)
+                put("android.theme.customization.color_source", "preset")
+            } else {
+                put("android.theme.customization.color_source", source)
+            }
         }
     }
 
@@ -341,6 +399,10 @@ class ColorsSettingsFragment : SettingsPreferenceFragment(),
         } catch (e: Exception) {
             e.printStackTrace()
         }
+    }
+
+    private fun applyFineTune(jsonKey: String, value: Int) {
+        applySettings(getCurrentSettings().put(jsonKey, value.toDouble()))
     }
 
     private fun applySecondarySeedColor(argb: Int) {

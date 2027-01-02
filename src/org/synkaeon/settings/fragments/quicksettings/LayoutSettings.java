@@ -15,6 +15,7 @@
  */
 package org.synkaeon.settings.fragments.quicksettings;
 
+import org.synkaeon.settings.fragments.AeonLabPageFragment;
 import org.synkaeon.settings.preferences.CustomSeekBarPreference;
 import org.synkaeon.settings.preferences.PageHeroPreference;
 import android.content.ContentResolver;
@@ -25,12 +26,11 @@ import android.provider.Settings;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 
 @SearchIndexable
-public class LayoutSettings extends SettingsPreferenceFragment {
+public class LayoutSettings extends AeonLabPageFragment {
 
     public static final String TAG = "LayoutSettings";
 

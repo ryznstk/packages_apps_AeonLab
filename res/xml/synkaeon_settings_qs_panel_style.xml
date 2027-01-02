@@ -41,6 +41,15 @@
         android:summary="@string/coloros_experience_shade_summary"
         android:defaultValue="false" />
 
+    <!-- Not in search, which would also offer it while another style is in use. -->
+    <org.synkaeon.settings.preferences.SystemSettingDropDownPreference
+        android:key="qs_coloros_tile_colors"
+        android:title="@string/qs_coloros_tile_colors_title"
+        android:entries="@array/qs_coloros_tile_colors_entries"
+        android:entryValues="@array/qs_coloros_tile_colors_values"
+        android:defaultValue="0"
+        settings:searchable="false" />
+
     <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
         android:key="qs_coloros_media_art_fill"
         android:title="@string/qs_coloros_media_art_fill_title"

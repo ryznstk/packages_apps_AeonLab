@@ -28,8 +28,9 @@ import com.android.settings.R;
  * setting. Every style is drawn at rest, the way the volume keys bring it up and before it is
  * expanded. Sizes are SystemUI dp, drawn on a 160 by 420 dp area and scaled to the view. Mini mode
  * drops the margins for thumbnails. The drawing follows volume_dialog, StyledVolumePanelLook and
- * the volume_panel_* resources in SystemUI, and its axion/volume and volume/plasma packages for the
- * last three, keep them in step.
+ * the volume_panel_* resources in SystemUI, its axion/volume and volume/plasma packages for
+ * NothingOS, Motorola and Plasma, CosVolumePanel for ColorOS and HyperOsVolumePanelLook for
+ * HyperOS, keep them in step.
  */
 public class VolumePanelPreviewView extends View {
     public static final int STOCK = 0;
@@ -40,6 +41,7 @@ public class VolumePanelPreviewView extends View {
     public static final int NOTHING_OS = 5;
     public static final int MOTOROLA = 6;
     public static final int PLASMA = 7;
+    public static final int HYPER_OS = 8;
 
     private static final float AREA_WIDTH = 160f;
     private static final float AREA_HEIGHT = 420f;
@@ -146,6 +148,9 @@ public class VolumePanelPreviewView extends View {
                 case MOTOROLA:
                     drawMotorola(canvas);
                     break;
+                case HYPER_OS:
+                    drawHyperOs(canvas);
+                    break;
                 default:
                     drawStock(canvas);
                     break;
@@ -172,15 +177,17 @@ public class VolumePanelPreviewView extends View {
             case EXPANDABLE:
                 return 348;
             case ONE_UI:
-                return 248;
+                return 210;
             case MYUI:
                 return 379;
             case COLOR_OS:
-                return 262;
+                return 220;
             case NOTHING_OS:
                 return 378;
             case MOTOROLA:
                 return 377;
+            case HYPER_OS:
+                return 272;
             default:
                 return 418;
         }
@@ -253,12 +260,25 @@ public class VolumePanelPreviewView extends View {
         glyph(canvas, R.drawable.volume_preview_tuner, CENTER, 324, 24, 0xFFFFFFFF);
     }
 
-    // One UI: a single wide pill, with the dots that expand the panel on top of it.
+    // One UI: a single pill with the dots that expand the panel on top of it. Its fill has a round
+    // end and is faint at the bottom.
     private void drawOneUi(Canvas canvas) {
-        pill(canvas, 0, 52, 248, mNight ? 0xCCA6A6A9 : 0xCCC8C8CA,
-                mNight ? 0xFFE5E5E5 : 0xFFF7F7F7);
-        dots(canvas, 20, 24, 2, 0xFF1B1B1B);
-        glyph(canvas, R.drawable.ic_music_note, CENTER, 222, 20, 0xFF1B1B1B);
+        final float height = 210;
+        final float left = d(CENTER - 21);
+        final float right = d(CENTER + 21);
+        final float top = d(height * (1 - LEVEL));
+        final float r = d(21);
+        round(canvas, CENTER - 21, 0, 42, height, 21, 0x80C9C9CC);
+        final int fill = 0xE6FFFFFF;
+        mPaint.setColor(Color.BLACK);
+        mPaint.setShader(new LinearGradient(0, top, 0, d(height), fill, alpha(fill, .5f),
+                Shader.TileMode.CLAMP));
+        mRect.set(left, top, right, d(height));
+        canvas.drawRoundRect(mRect, r, r, mPaint);
+        mPaint.setShader(null);
+        edge(canvas, 0, 42, height, mNight ? 0x26000000 : 0x1A000000);
+        dots(canvas, 19, 24, 2, 0xFF252525);
+        glyph(canvas, R.drawable.ic_music_note, CENTER, height - 21, 24, 0xFF252525);
     }
 
     // MyUI: a narrow glass column with a thin track that has no thumb, the dots that expand it
@@ -279,12 +299,12 @@ public class VolumePanelPreviewView extends View {
     // ColorOS: a tall glass pill with a bright fill that catches the light along its rim, and the
     // button that opens the other streams under it.
     private void drawColorOs(Canvas canvas) {
-        final float height = 224;
+        final float height = 180;
         final float left = d(CENTER - 23);
         final float right = d(CENTER + 23);
         final float top = d(height * (1 - LEVEL));
         final float r = d(23);
-        round(canvas, CENTER - 23, 0, 46, height, 23, 0x73202020);
+        round(canvas, CENTER - 23, 0, 46, height, 23, 0x4D595959);
 
         mRect.set(left, 0, right, d(height));
         mPath.rewind();
@@ -292,7 +312,7 @@ public class VolumePanelPreviewView extends View {
         canvas.save();
         canvas.clipPath(mPath);
         canvas.clipRect(left, top, right, d(height));
-        mPaint.setColor(0xCEFFFFFF);
+        mPaint.setColor(0x8CFFFFFF);
         canvas.drawRect(mRect, mPaint);
         mPaint.setColor(Color.BLACK);
         mPaint.setShader(new LinearGradient(left, 0, right, d(height),
@@ -306,10 +326,10 @@ public class VolumePanelPreviewView extends View {
         canvas.drawRect(left, top, right, top + d(1), mPaint);
         canvas.restore();
         edge(canvas, 0, 46, height, 0x33FFFFFF);
-        glyph(canvas, R.drawable.ic_music_note, CENTER, 192, 24, 0xB3000000);
+        glyph(canvas, R.drawable.ic_music_note, CENTER, 156, 24, 0xB3000000);
 
-        round(canvas, CENTER - 23, 228, 46, 34, 17, 0x59000000);
-        dots(canvas, 245, 20, 1.5f, 0xE6FFFFFF);
+        round(canvas, CENTER - 23, 186, 46, 34, 17, 0x4D595959);
+        dots(canvas, 203, 20, 1.5f, 0xE6FFFFFF);
     }
 
     // NothingOS: a round ringer button over a card with one slim pill, a line of dots where it is
@@ -346,6 +366,28 @@ public class VolumePanelPreviewView extends View {
         dots(canvas, 283, 24, 2, mOnSurface);
         circle(canvas, CENTER, 349, 28, mSurfaceContainer);
         glyph(canvas, R.drawable.ic_volume_odi_captions_disabled, CENTER, 349, 24, mOnSurface);
+    }
+
+    // HyperOS: a wide column with the dots that open the other streams in it, over the buttons for
+    // silent mode and do not disturb.
+    private void drawHyperOs(Canvas canvas) {
+        final int grey = mNight ? 0x99343333 : 0x996C7074;
+        final float x = CENTER - 29;
+        round(canvas, x, 0, 58, 172, 20, grey);
+        canvas.save();
+        mRect.set(d(x), 0, d(x + 58), d(172));
+        mPath.rewind();
+        mPath.addRoundRect(mRect, d(20), d(20), Path.Direction.CW);
+        canvas.clipPath(mPath);
+        mPaint.setColor(Color.WHITE);
+        canvas.drawRect(d(x), d(172 * (1 - LEVEL)), d(x + 58), d(172), mPaint);
+        canvas.restore();
+        dots(canvas, 20, 24, 2, 0x99FFFFFF);
+        glyph(canvas, R.drawable.ic_music_note, CENTER, 146, 28, 0xFF3482FF);
+        round(canvas, x, 182, 58, 40, 20, grey);
+        glyph(canvas, R.drawable.volume_preview_ringer_mute, CENTER, 202, 28, Color.WHITE);
+        round(canvas, x, 232, 58, 40, 20, grey);
+        glyph(canvas, R.drawable.volume_preview_dnd, CENTER, 252, 28, Color.WHITE);
     }
 
     // Plasma: thick black liquid flowing inward from the right edge with a glass tube inside.

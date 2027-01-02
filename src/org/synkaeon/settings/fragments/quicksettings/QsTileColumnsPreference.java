@@ -21,8 +21,8 @@ import com.android.systemui.Flags;
 import org.synkaeon.settings.preferences.SystemSettingSeekBarPreference;
 
 /**
- * The columns of the Quick Settings grid in one orientation. The default is the count SystemUI has
- * for this screen in that orientation.
+ * The columns or rows of the Quick Settings grid in one orientation. The default is the count
+ * SystemUI has for this screen in that orientation.
  */
 public class QsTileColumnsPreference extends SystemSettingSeekBarPreference {
 
@@ -31,17 +31,31 @@ public class QsTileColumnsPreference extends SystemSettingSeekBarPreference {
 
     public QsTileColumnsPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
-        try {
-            final int columns = getSystemUiColumns(context,
-                    Settings.System.QS_TILES_COLUMNS_LANDSCAPE.equals(getKey()));
-            setMax(Math.max(getMax(), columns));
-            setDefaultValue(columns);
-        } catch (NameNotFoundException | Resources.NotFoundException e) {
-            Log.w(TAG, "No default columns in SystemUI", e);
+        final int count = getDefaultCount(context, getKey());
+        if (count > 0) {
+            setMax(Math.max(getMax(), count));
+            setDefaultValue(count);
         }
     }
 
-    private static int getSystemUiColumns(Context context, boolean landscape)
+    /** The columns or rows that SystemUI has for {@code key} while it is not set, 0 if unknown. */
+    public static int getDefaultCount(Context context, String key) {
+        try {
+            final boolean isRows = Settings.System.QS_TILES_ROWS.equals(key)
+                    || Settings.System.QS_TILES_ROWS_LANDSCAPE.equals(key);
+            final Resources res = getSystemUiResources(context,
+                    Settings.System.QS_TILES_COLUMNS_LANDSCAPE.equals(key)
+                            || Settings.System.QS_TILES_ROWS_LANDSCAPE.equals(key));
+            return isRows
+                    ? res.getInteger(id(res, "quick_settings_paginated_grid_num_rows", "integer"))
+                    : getSystemUiColumns(context, res);
+        } catch (NameNotFoundException | Resources.NotFoundException e) {
+            Log.w(TAG, "No default count in SystemUI", e);
+            return 0;
+        }
+    }
+
+    private static Resources getSystemUiResources(Context context, boolean landscape)
             throws NameNotFoundException {
         // The whole screen, which this app can have only a part of.
         final Rect screen = context.getSystemService(WindowManager.class)
@@ -57,8 +71,11 @@ public class QsTileColumnsPreference extends SystemSettingSeekBarPreference {
         config.smallestScreenWidthDp = shortSide;
         config.screenLayout = Configuration.reduceScreenLayout(
                 Configuration.resetScreenLayout(config.screenLayout), longSide, shortSide);
-        final Resources res = context.createPackageContext(SYSTEMUI, 0)
+        return context.createPackageContext(SYSTEMUI, 0)
                 .createConfigurationContext(config).getResources();
+    }
+
+    private static int getSystemUiColumns(Context context, Resources res) {
         final boolean split = res.getBoolean(id(res, "config_use_split_notification_shade", "bool"))
                 || res.getBoolean(id(res, "force_config_use_split_notification_shade", "bool"));
         if (isDualShade(context, res, split)) {

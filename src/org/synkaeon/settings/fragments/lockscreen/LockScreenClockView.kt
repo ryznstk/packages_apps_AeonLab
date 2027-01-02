@@ -34,6 +34,7 @@ import android.widget.ImageView
 import android.widget.TextClock
 import android.widget.TextView
 import androidx.core.view.children
+import androidx.core.view.isVisible
 import com.android.internal.util.UserIcons
 import com.android.settings.R
 import com.android.settingslib.drawable.CircleFramedDrawable
@@ -67,6 +68,8 @@ constructor(
     private val style = FrameLayout(context)
     private val frame = FrameLayout(context)
     private val clock = inflateClock(clock.layout)
+    private val fixedSize = clock.fixedSize
+    private val clockTags = ArrayList<Pair<View, ClockTag>>()
 
     private val observer =
         object : ContentObserver(Handler(Looper.getMainLooper())) {
@@ -75,6 +78,7 @@ constructor(
 
     init {
         clipChildren = true
+        readTags(this.clock)
         for (parent in listOf(screen, style, frame)) parent.clipChildren = false
         val matchParent = LayoutParams.MATCH_PARENT
         frame.addView(this.clock, LayoutParams(matchParent, LayoutParams.WRAP_CONTENT))
@@ -82,6 +86,15 @@ constructor(
         screen.addView(style, LayoutParams(matchParent, LayoutParams.WRAP_CONTENT))
         addView(screen)
         update()
+    }
+
+    /** Fonts and lines that only SystemUI would change, see [ClockTag]. */
+    private fun readTags(view: View) {
+        ClockTag.of(view)?.let { tag ->
+            clockTags += view to tag
+            if (view is TextView) tag.applyFont(view)
+        }
+        (view as? ViewGroup)?.children?.forEach { readTags(it) }
     }
 
     /**
@@ -196,6 +209,7 @@ constructor(
             params.topMargin = dp(TOP_DP)
         }
         style.layoutParams = params
+        for ((view, tag) in clockTags) view.isVisible = tag.isShown(isLarge())
         if (!isDefault) {
             val margins = frame.layoutParams as LayoutParams
             margins.topMargin = dp(secure(KEY_MARGIN_TOP, 15))
@@ -283,7 +297,7 @@ constructor(
 
         var grown = 1f
         val content = RectF()
-        if (isLarge()) {
+        if (isLarge() && !fixedSize) {
             addContent(clock, content)
             content.set(
                 clock.pivotX + (content.left - clock.pivotX) * size,

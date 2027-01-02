@@ -12,6 +12,7 @@ import android.os.Bundle;
 import android.os.UserHandle;
 import android.provider.Settings;
 
+import androidx.preference.ListPreference;
 import androidx.preference.Preference;
 import androidx.preference.Preference.OnPreferenceChangeListener;
 import androidx.preference.PreferenceCategory;
@@ -50,6 +51,12 @@ public class LockScreen extends TilePageFragment implements
     private static final String KEY_WIDGETS_CATEGORY = "lock_screen_widgets_category";
     private static final String KEY_CREATE_MY_WIDGET = "create_my_widget";
 
+    private static final String KEY_NOTIFICATION_LAYOUT = "lockscreen_notification_layout";
+    private static final String LAYOUT_CARDS = "0";
+    private static final String LAYOUT_PILE = "1";
+    /** The pile as a part of the ColorOS style. */
+    private static final String KEY_COLOROS_PILE = "cos_notification_pile";
+
     private static final String CREATE_MY_WIDGET_PACKAGE = "com.google.android.apps.yourwidget";
     private static final String CREATE_MY_WIDGET_ACTIVITY =
             "com.google.android.apps.ai.llmwidgets.widgetconfighome.LlmWidgetConfigActivity";
@@ -58,6 +65,8 @@ public class LockScreen extends TilePageFragment implements
     private SwitchPreferenceCompat mFpSuccessVib;
     private SwitchPreferenceCompat mSmartspace;
     private SwitchPreferenceCompat mWeather;
+    private ListPreference mNotificationLayout;
+    private AodPreferences mAod;
 
     @Override
     public void onCreate(Bundle savedInstanceState) {
@@ -106,6 +115,11 @@ public class LockScreen extends TilePageFragment implements
 
         mWeather = findPreference(KEY_WEATHER);
 
+        mNotificationLayout = findPreference(KEY_NOTIFICATION_LAYOUT);
+        mNotificationLayout.setOnPreferenceChangeListener(this);
+
+        mAod = new AodPreferences(context, getPreferenceScreen());
+
         updateWeatherSettings();
     }
 
@@ -115,8 +129,31 @@ public class LockScreen extends TilePageFragment implements
             mSmartspace.setChecked((Boolean) newValue);
             updateWeatherSettings();
             return true;
+        } else if (preference == mNotificationLayout) {
+            // The pile of the ColorOS style would stay otherwise.
+            if (LAYOUT_CARDS.equals(newValue) && isColorOsPileOn()) {
+                Settings.Secure.putIntForUser(getContext().getContentResolver(),
+                        KEY_COLOROS_PILE, 0, UserHandle.USER_CURRENT);
+            }
+            return true;
         }
         return false;
+    }
+
+    private boolean isColorOsPileOn() {
+        return Settings.Secure.getIntForUser(getContext().getContentResolver(),
+                KEY_COLOROS_PILE, 0, UserHandle.USER_CURRENT) == 1;
+    }
+
+    /** Shows the pile that the ColorOS style turned on, without storing it as a choice here. */
+    private void updateNotificationLayout() {
+        final String stored = Settings.Secure.getStringForUser(getContext().getContentResolver(),
+                KEY_NOTIFICATION_LAYOUT, UserHandle.USER_CURRENT);
+        final boolean isCards = stored == null || LAYOUT_CARDS.equals(stored);
+        mNotificationLayout.setPersistent(false);
+        mNotificationLayout.setValue(isCards
+                ? (isColorOsPileOn() ? LAYOUT_PILE : LAYOUT_CARDS) : stored);
+        mNotificationLayout.setPersistent(true);
     }
 
     /**
@@ -159,6 +196,8 @@ public class LockScreen extends TilePageFragment implements
         super.onResume();
         updateWeatherSettings();
         updateCreateMyWidget();
+        updateNotificationLayout();
+        mAod.update();
         PreferenceUtils.reloadCustomPrimarySwitches(getPreferenceScreen());
     }
 
@@ -193,6 +232,8 @@ public class LockScreen extends TilePageFragment implements
                     if (!isCreateMyWidgetAvailable(context)) {
                         keys.add(KEY_CREATE_MY_WIDGET);
                     }
+
+                    keys.addAll(AodPreferences.nonIndexableKeys(context));
 
                     return keys;
                 }

@@ -32,12 +32,12 @@ import androidx.preference.SwitchPreferenceCompat;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
+import org.synkaeon.settings.fragments.AeonLabPageFragment;
 
 @SearchIndexable
-public class MediaArtSettings extends SettingsPreferenceFragment implements
+public class MediaArtSettings extends AeonLabPageFragment implements
         Preference.OnPreferenceChangeListener {
 
     private static final String KEY_MEDIA_ART_FILTER = "ls_media_art_filter";

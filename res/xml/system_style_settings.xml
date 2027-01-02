@@ -1,0 +1,134 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<PreferenceScreen
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:settings="http://schemas.android.com/apk/res/com.android.settings"
+    android:title="@string/system_style_title">
+
+    <com.android.settingslib.widget.LayoutPreference
+        android:key="system_style_thumbs"
+        android:layout="@layout/system_style_thumbs"
+        android:selectable="false"
+        settings:searchable="false" />
+
+    <Preference
+        android:key="system_style_undo"
+        android:title="@string/system_style_undo_title"
+        android:summary="@string/system_style_undo_summary"
+        settings:searchable="false" />
+
+    <!-- Filled with the parts of SystemStyle.kt -->
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
+        android:key="system_style_parts"
+        android:title="@string/system_style_parts_category" />
+
+    <!-- These have a value of their own only when one is picked -->
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
+        android:key="system_style_new_parts"
+        android:title="@string/system_style_new_parts_category">
+
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
+            android:key="notification_card_style"
+            android:title="@string/system_style_part_notification_cards"
+            android:dialogTitle="@string/system_style_part_notification_cards"
+            android:summary="%s"
+            android:entries="@array/system_style_part_entries"
+            android:entryValues="@array/system_style_part_values"
+            android:defaultValue="-1" />
+
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
+            android:key="heads_up_card_style"
+            android:title="@string/system_style_part_heads_up"
+            android:dialogTitle="@string/system_style_part_heads_up"
+            android:summary="%s"
+            android:entries="@array/system_style_part_entries"
+            android:entryValues="@array/system_style_part_values"
+            android:defaultValue="-1" />
+
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
+            android:key="toast_style"
+            android:title="@string/system_style_part_toast"
+            android:dialogTitle="@string/system_style_part_toast"
+            android:summary="%s"
+            android:entries="@array/system_style_part_entries"
+            android:entryValues="@array/system_style_part_values"
+            android:defaultValue="-1" />
+
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
+            android:key="power_menu_style"
+            android:title="@string/power_menu_title"
+            android:dialogTitle="@string/power_menu_title"
+            android:summary="%s"
+            android:entries="@array/system_style_part_entries"
+            android:entryValues="@array/system_style_part_values"
+            android:defaultValue="-1" />
+
+        <!-- Has a page with a preview. The summary is set in the fragment. -->
+        <Preference
+            android:key="settings_look_page"
+            android:title="@string/settings_look_title"
+            android:fragment="org.synkaeon.settings.fragments.themes.SettingsLookSettings"
+            settings:searchable="false" />
+
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
+            android:key="status_bar_battery_look"
+            android:title="@string/system_style_part_status_bar_battery"
+            android:dialogTitle="@string/system_style_part_status_bar_battery"
+            android:summary="%s"
+            android:entries="@array/system_style_part_entries"
+            android:entryValues="@array/system_style_part_values"
+            android:defaultValue="-1" />
+
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
+            android:key="status_bar_signal_look"
+            android:title="@string/system_style_part_status_bar_signal"
+            android:dialogTitle="@string/system_style_part_status_bar_signal"
+            android:summary="%s"
+            android:entries="@array/system_style_part_entries"
+            android:entryValues="@array/system_style_part_values"
+            android:defaultValue="-1" />
+
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
+            android:key="status_bar_clock_look"
+            android:title="@string/system_style_part_status_bar_clock"
+            android:dialogTitle="@string/system_style_part_status_bar_clock"
+            android:summary="%s"
+            android:entries="@array/system_style_part_entries"
+            android:entryValues="@array/system_style_part_values"
+            android:defaultValue="-1" />
+
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
+    <!-- Not part of a style, as they restart apps -->
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
+        android:key="system_style_links"
+        android:title="@string/system_style_links_category">
+
+        <org.synkaeon.settings.preferences.FeatureTilePreference
+            android:key="system_style_font"
+            android:title="@string/font_styles_title"
+            android:summary="@string/font_styles_summary"
+            android:fragment="org.synkaeon.settings.fragments.themes.fonts.FontEmojiPickerFragment"
+            settings:searchable="false" />
+
+        <org.synkaeon.settings.preferences.FeatureTilePreference
+            android:key="system_style_icon_pack"
+            android:title="@string/theme_customization_icon_pack_title"
+            android:summary="@string/theme_customization_icon_pack_summary"
+            settings:searchable="false">
+            <intent
+                android:targetPackage="com.crdroid.themestore"
+                android:targetClass="com.crdroid.themestore.iconpacks.IconPacksActivity" />
+        </org.synkaeon.settings.preferences.FeatureTilePreference>
+
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
+    <com.android.settingslib.widget.FooterPreference
+        android:key="system_style_footer"
+        android:title="@string/system_style_footer"
+        settings:searchable="false" />
+
+</PreferenceScreen>

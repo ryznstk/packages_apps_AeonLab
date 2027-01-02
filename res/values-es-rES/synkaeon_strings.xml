@@ -1370,7 +1370,7 @@ Suplantación avanzada (spoofing):
     <string name="liquid_glass_style_title">Estilo</string>
     <string name="liquid_glass_style_ios">iOS</string>
     <string name="liquid_glass_style_coloros">ColorOS</string>
-    <string name="liquid_glass_style_summary">%s se aplica a las superficies de cristal. El panel de ColorOS tiene su propio interruptor, en Experiencia ColorOS</string>
+    <string name="liquid_glass_style_summary">%s se aplica a las superficies de cristal. El panel de ColorOS tiene su propio interruptor, en «Estilo del panel QS»</string>
     <string name="liquid_glass_refraction_title">Refracción</string>
     <string name="liquid_glass_refraction_summary">Cuánto se curva el borde del cristal hacia lo que hay justo detrás</string>
     <string name="liquid_glass_slider_style_title">Colores de los controles</string>

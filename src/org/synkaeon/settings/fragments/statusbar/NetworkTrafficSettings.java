@@ -23,13 +23,13 @@ import android.os.UserHandle;
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent;
 import com.android.settings.R;
 import com.android.settings.search.BaseSearchIndexProvider;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settingslib.search.SearchIndexable;
 
 import lineageos.providers.LineageSettings;
+import org.synkaeon.settings.fragments.AeonLabPageFragment;
 
 @SearchIndexable
-public class NetworkTrafficSettings extends SettingsPreferenceFragment {
+public class NetworkTrafficSettings extends AeonLabPageFragment {
 
     private static final String TAG = "NetworkTrafficSettings";
 

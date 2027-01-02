@@ -6,6 +6,7 @@
 package org.synkaeon.settings.widget
 
 import android.content.Context
+import android.graphics.drawable.Drawable
 import android.util.AttributeSet
 import android.widget.FrameLayout
 
@@ -18,13 +19,17 @@ class FeatureTileView @JvmOverloads constructor(
 ) : FrameLayout(context, attrs) {
 
     private val pressScale = SpringValue(1f) { scaleX = it; scaleY = it }
+    private val container: Drawable? = ExpressiveContainerDrawable.feature(context)
 
     init {
-        background = ExpressiveContainerDrawable.feature(context)
+        background = container
     }
 
-    // The preference list gives each row a background and side padding. A tile brings its own.
-    override fun setBackgroundResource(resId: Int) = Unit
+    // The preference list gives each row a background and side padding. A tile brings its own, and
+    // puts it back after the highlight of a search result.
+    override fun setBackgroundResource(resId: Int) {
+        container?.let { if (background !== it) background = it }
+    }
 
     override fun setPaddingRelative(start: Int, top: Int, end: Int, bottom: Int) = Unit
 

@@ -1354,7 +1354,7 @@
     <string name="liquid_glass_style_title">スタイル</string>
     <string name="liquid_glass_style_ios">iOS</string>
     <string name="liquid_glass_style_coloros">ColorOS</string>
-    <string name="liquid_glass_style_summary">グラスサーフェスの外観 (%s)。ColorOS シェードは「ColorOS エクスペリエンス」に独立したスイッチがあります</string>
+    <string name="liquid_glass_style_summary">グラスサーフェスの外観 (%s)。ColorOS シェードは「クイック設定パネルのスタイル」に独立したスイッチがあります</string>
     <string name="liquid_glass_refraction_title">屈折</string>
     <string name="liquid_glass_refraction_summary">ガラスの縁で背景がどの程度屈折して見えるかを調整します</string>
     <string name="liquid_glass_slider_style_title">スライダーの色</string>

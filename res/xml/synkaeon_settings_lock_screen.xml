@@ -18,6 +18,31 @@
         settings:searchable="false" />
 
     <org.synkaeon.settings.preferences.SectionPreferenceCategory
+        android:key="lock_screen_editor_category"
+        android:title="@string/lock_editor_category">
+
+        <!-- One screen with a picture for all of the lock screen -->
+        <org.synkaeon.settings.preferences.FeatureTilePreference
+            android:key="lock_screen_editor"
+            android:title="@string/lock_editor_title"
+            android:summary="@string/lock_editor_summary"
+            settings:keywords="@string/keywords_lock_editor">
+            <intent
+                android:action="android.intent.action.MAIN"
+                android:targetPackage="com.android.settings"
+                android:targetClass="org.synkaeon.settings.fragments.lockscreen.editor.LockScreenEditorActivity" />
+        </org.synkaeon.settings.preferences.FeatureTilePreference>
+
+        <!-- The editor in the menu of the lock screen, below the line of Android -->
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+            android:key="lockscreen_menu_editor"
+            android:title="@string/lock_editor_menu_title"
+            android:summary="@string/lock_editor_menu_summary"
+            android:defaultValue="false" />
+
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
         android:key="lock_screen_clock_category"
         android:title="@string/lock_screen_clock_category">
 
@@ -101,6 +126,7 @@
         <org.synkaeon.settings.preferences.SystemSettingPrimarySwitchPreference
             android:key="edge_light_enabled"
             android:title="@string/edge_light_title"
+            settings:keywords="@string/keywords_edge_light"
             android:summary="@string/edge_light_summary"
             android:fragment="org.synkaeon.settings.fragments.lockscreen.EdgeLightSettings"
             android:defaultValue="false" />
@@ -148,6 +174,22 @@
             android:summary="@string/lockscreen_hide_lock_icon_summary"
             android:defaultValue="false" />
 
+        <!-- Cards, a pile, icons or a number -->
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
+            android:key="lockscreen_notification_layout"
+            android:title="@string/lockscreen_notification_layout_title"
+            android:entries="@array/lockscreen_notification_layout_entries"
+            android:entryValues="@array/lockscreen_notification_layout_values"
+            android:summary="@string/lockscreen_notification_layout_summary"
+            android:defaultValue="0" />
+
+        <!-- Look of the two shortcuts -->
+        <org.synkaeon.settings.preferences.FeatureTilePreference
+            android:key="lockscreen_shortcut_settings"
+            android:title="@string/lockscreen_shortcut_style_title"
+            android:summary="@string/lockscreen_shortcut_style_summary"
+            android:fragment="org.synkaeon.settings.fragments.lockscreen.ShortcutStyleSettings" />
+
         <!-- Charging stats -->
         <org.synkaeon.settings.preferences.SystemSettingSwitchPreference
             android:key="lockscreen_battery_info"
@@ -167,6 +209,40 @@
             android:title="@string/keyguard_scrim_transparent_title"
             android:summary="@string/keyguard_scrim_transparent_summary"
             android:defaultValue="false" />-->
+
+    </org.synkaeon.settings.preferences.SectionPreferenceCategory>
+
+    <org.synkaeon.settings.preferences.SectionPreferenceCategory
+        android:key="aod_category"
+        android:title="@string/aod_category">
+
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
+            android:key="doze_always_on_show_mode"
+            android:title="@string/aod_show_mode_title"
+            android:entries="@array/aod_show_mode_entries"
+            android:entryValues="@array/aod_show_mode_values"
+            android:summary="%s"
+            android:defaultValue="0" />
+
+        <org.synkaeon.settings.preferences.SecureSettingListPreference
+            android:key="aod_clock_style"
+            android:title="@string/aod_clock_title"
+            android:entries="@array/aod_clock_entries"
+            android:entryValues="@array/aod_clock_values"
+            android:summary="%s"
+            android:defaultValue="-1" />
+
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+            android:key="aod_clock_color"
+            android:title="@string/aod_clock_color_title"
+            android:summary="@string/aod_clock_color_summary"
+            android:defaultValue="false" />
+
+        <org.synkaeon.settings.preferences.SecureSettingSwitchPreference
+            android:key="doze_always_on_battery_saver"
+            android:title="@string/aod_battery_saver_title"
+            android:summary="@string/aod_battery_saver_summary"
+            android:defaultValue="false" />
 
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 

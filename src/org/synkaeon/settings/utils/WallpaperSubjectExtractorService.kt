@@ -63,6 +63,27 @@ class WallpaperSubjectExtractorService : Service() {
     companion object {
         @JvmField
         val ACTION_EXTRACT_NOW = "com.android.intent.action.EXTRACT_DEPTH_SUBJECT_NOW"
+
+        /**
+         * Starts the service while the subject is to be cut out of every new wallpaper. It stops
+         * by itself once that is off. [extractNow] also does the wallpaper that is set.
+         */
+        @JvmStatic
+        fun startIfAuto(context: Context, extractNow: Boolean) {
+            if (Settings.System.getInt(context.contentResolver, SETTING_AUTO_SUBJECT, 0) == 0) {
+                return
+            }
+            val intent = Intent(context, WallpaperSubjectExtractorService::class.java)
+            if (extractNow) intent.action = ACTION_AUTO_TURNED_ON
+            try {
+                context.startService(intent)
+            } catch (e: IllegalStateException) {
+                Log.w(TAG, "Cannot start", e)
+            }
+        }
+
+        private const val ACTION_AUTO_TURNED_ON =
+            "org.synkaeon.settings.action.DEPTH_AUTO_SUBJECT_ON"
     }
 
     private val handler = Handler(Looper.getMainLooper())
@@ -71,6 +92,9 @@ class WallpaperSubjectExtractorService : Service() {
     }
     @Volatile private var currentGeneration = 0
     private var pendingExtraction: Runnable? = null
+    // Scheduled or running, on the main thread
+    private var extractions = 0
+    private var lastStartId = 0
     private var lastScreenW = 0
     private var lastScreenH = 0
 
@@ -98,7 +122,12 @@ class WallpaperSubjectExtractorService : Service() {
     private val autoSubjectObserver = object : ContentObserver(handler) {
         override fun onChange(selfChange: Boolean, uri: Uri?) {
             if (isAutoSubjectEnabled() && isDepthEnabled()) scheduleExtraction()
+            stopIfDone()
         }
+    }
+
+    private fun stopIfDone() {
+        if (extractions == 0 && !isAutoSubjectEnabled()) stopSelf(lastStartId)
     }
 
     override fun onCreate() {
@@ -127,10 +156,14 @@ class WallpaperSubjectExtractorService : Service() {
     }
 
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
+        lastStartId = startId
         if (intent?.action == ACTION_EXTRACT_NOW) {
             scheduleExtraction(force = true)
+        } else if (intent?.action == ACTION_AUTO_TURNED_ON && isDepthEnabled()) {
+            scheduleExtraction()
         }
-        return START_STICKY
+        stopIfDone()
+        return if (isAutoSubjectEnabled()) START_STICKY else START_NOT_STICKY
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
@@ -154,19 +187,28 @@ class WallpaperSubjectExtractorService : Service() {
         Settings.System.getInt(contentResolver, SETTING_AUTO_SUBJECT, 0) != 0
 
     private fun scheduleExtraction(force: Boolean = false) {
-        pendingExtraction?.let { handler.removeCallbacks(it) }
+        pendingExtraction?.let {
+            handler.removeCallbacks(it)
+            extractions--
+        }
         val gen = ++currentGeneration
         val runnable = Runnable {
+            pendingExtraction = null
             if (extractionExecutor.isShutdown) return@Runnable
             extractionExecutor.execute {
-                if (gen != currentGeneration) return@execute
                 try {
-                    runExtraction(force, gen)
+                    if (gen == currentGeneration) runExtraction(force, gen)
                 } catch (e: Exception) {
                     Log.e(TAG, "Extraction threw unexpected exception", e)
+                } finally {
+                    handler.post {
+                        extractions--
+                        stopIfDone()
+                    }
                 }
             }
         }
+        extractions++
         pendingExtraction = runnable
         handler.postDelayed(runnable, if (force) 0L else DEBOUNCE_DELAY_MS)
     }

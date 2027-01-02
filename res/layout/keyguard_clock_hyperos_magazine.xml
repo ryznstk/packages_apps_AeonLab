@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- The sizes are 1/0.9 of what is to be seen, as the lock screen draws its clocks at 0.9 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <TextClock
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:firstBaselineToTopHeight="28dp"
+        android:fontFamily="@font/PlayfairDisplay"
+        android:fontFeatureSettings="lnum"
+        android:format12Hour="M/d"
+        android:format24Hour="M/d"
+        android:includeFontPadding="false"
+        android:layout_marginStart="-3.75dp"
+        android:layout_marginTop="-3.5dp"
+        android:singleLine="true"
+        android:tag="axes='wght' 600;aod='wght' 400"
+        android:textColor="@android:color/white"
+        android:textSize="23.5dp" />
+
+    <TextClock
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:firstBaselineToTopHeight="35dp"
+        android:fontFamily="@font/PlayfairDisplay"
+        android:fontFeatureSettings="lnum"
+        android:format12Hour="hh:mm"
+        android:format24Hour="HH:mm"
+        android:includeFontPadding="false"
+        android:layout_marginStart="-4.25dp"
+        android:layout_marginTop="16dp"
+        android:singleLine="true"
+        android:tag="axes='wght' 600;aod='wght' 400"
+        android:textColor="@android:color/white"
+        android:textSize="29dp" />
+
+    <TextClock
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:firstBaselineToTopHeight="16dp"
+        android:fontFamily="@font/PlayfairDisplay"
+        android:format12Hour="EEE"
+        android:format24Hour="EEE"
+        android:includeFontPadding="false"
+        android:layout_marginStart="-2dp"
+        android:layout_marginTop="51dp"
+        android:singleLine="true"
+        android:tag="axes='wght' 600;aod='wght' 400"
+        android:textAllCaps="true"
+        android:textColor="@android:color/white"
+        android:textSize="13.5dp" />
+
+</FrameLayout>

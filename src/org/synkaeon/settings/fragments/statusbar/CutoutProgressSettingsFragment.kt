@@ -21,13 +21,13 @@ import android.provider.Settings
 import androidx.preference.ListPreference
 import androidx.preference.Preference
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
 import com.android.settings.search.BaseSearchIndexProvider
 import com.android.settingslib.search.SearchIndexable
 import com.android.internal.logging.nano.MetricsProto.MetricsEvent
+import org.synkaeon.settings.fragments.AeonLabPageFragment
 
 @SearchIndexable
-class CutoutProgressSettingsFragment : SettingsPreferenceFragment(),
+class CutoutProgressSettingsFragment : AeonLabPageFragment(),
     Preference.OnPreferenceChangeListener {
 
     companion object {

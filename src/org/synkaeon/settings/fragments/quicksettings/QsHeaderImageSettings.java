@@ -41,9 +41,9 @@ import androidx.preference.Preference.OnPreferenceChangeListener;
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
 import com.android.settings.search.BaseSearchIndexProvider;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settingslib.search.SearchIndexable;
 
+import org.synkaeon.settings.fragments.AeonLabPageFragment;
 import org.synkaeon.settings.preferences.QsHeaderImagePreviewPreference;
 
 import java.io.InputStream;
@@ -58,7 +58,7 @@ import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
 @SearchIndexable
-public class QsHeaderImageSettings extends SettingsPreferenceFragment implements
+public class QsHeaderImageSettings extends AeonLabPageFragment implements
         OnPreferenceChangeListener {
 
     private static final String TAG = "QsHeaderImageSettings";

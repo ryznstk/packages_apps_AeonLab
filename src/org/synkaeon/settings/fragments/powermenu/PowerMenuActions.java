@@ -138,7 +138,10 @@ public class PowerMenuActions extends SettingsPreferenceFragment {
                     .setTag("controls_providers")
                     .build();
             serviceListing.addCallback(
-                    services -> mDeviceControlsPref.setEnabled(!services.isEmpty()));
+                    services -> {
+                        mDeviceControlsPref.setEnabled(!services.isEmpty());
+                        showCount();
+                    });
             serviceListing.reload();
         }
 
@@ -199,7 +202,8 @@ public class PowerMenuActions extends SettingsPreferenceFragment {
                 mDeviceControlsPref}) {
             if (action == null) continue;
             all++;
-            if (action.isChecked()) count++;
+            // The menu leaves out what is turned off here
+            if (action.isEnabled() && action.isChecked()) count++;
         }
         final PageHeroPreference hero = findPreference("power_menu_actions_hero");
         hero.setValue(count + " / " + all);

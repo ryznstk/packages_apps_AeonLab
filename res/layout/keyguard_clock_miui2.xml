@@ -8,11 +8,25 @@
     android:gravity="center_horizontal|top"
     android:orientation="vertical">
 
+    <TextClock
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:fontFamily="google-sans-flex"
+        android:format12Hour="MMM dd, EEE"
+        android:format24Hour="MMM dd, EEE"
+        android:includeFontPadding="false"
+        android:singleLine="true"
+        android:tag="axes='wght' 500, 'wdth' 105"
+        android:textColor="#fefefe"
+        android:textSize="10.8dp" />
+
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
-        android:layout_marginTop="-35dp"
+        android:layout_marginTop="-27.5dp"
+        android:layout_marginBottom="-17dp"
         android:gravity="center_horizontal"
         android:orientation="horizontal">
 
@@ -30,7 +44,7 @@
                 android:format24Hour="HH"
                 android:includeFontPadding="false"
                 android:singleLine="true"
-                android:textColor="#fefefe"
+                android:textColor="@android:color/white"
                 android:textSize="145dp" />
 
             <TextClock
@@ -41,23 +55,9 @@
                 android:format24Hour="mm"
                 android:includeFontPadding="false"
                 android:singleLine="true"
-                android:textColor="@android:color/system_accent1_100"
+                android:textColor="#fefefe"
                 android:textSize="145dp" />
         </LinearLayout>
     </LinearLayout>
-
-    <TextClock
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_marginTop="-15dp"
-        android:fontFamily="@font/general_sans"
-        android:format12Hour="EEE, dd/MM"
-        android:format24Hour="EEE, dd/MM"
-        android:includeFontPadding="false"
-        android:singleLine="true"
-        android:textAllCaps="true"
-        android:textColor="#fefefe"
-        android:textSize="7.5dp" />
 
 </LinearLayout>

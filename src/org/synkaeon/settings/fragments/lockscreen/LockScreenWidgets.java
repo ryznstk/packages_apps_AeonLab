@@ -39,13 +39,13 @@ import androidx.preference.SwitchPreferenceCompat;
 
 import com.android.internal.logging.nano.MetricsProto;
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 import com.android.settings.search.BaseSearchIndexProvider;
 import com.android.settingslib.search.SearchIndexable;
 import com.android.settingslib.widget.ButtonPreference;
 
 import lineageos.preference.SystemSettingMainSwitchPreference;
 
+import org.synkaeon.settings.fragments.AeonLabPageFragment;
 import org.synkaeon.settings.preferences.colorpicker.SystemSettingColorPickerPreference;
 import org.synkaeon.settings.preferences.SystemSettingSeekBarPreference;
 
@@ -56,7 +56,7 @@ import java.util.Map;
 import java.util.stream.Collectors;
 
 @SearchIndexable
-public class LockScreenWidgets extends SettingsPreferenceFragment implements Preference.OnPreferenceChangeListener {
+public class LockScreenWidgets extends AeonLabPageFragment implements Preference.OnPreferenceChangeListener {
 
     public static final String TAG = "LockScreenWidgets";
 
@@ -179,12 +179,13 @@ public class LockScreenWidgets extends SettingsPreferenceFragment implements Pre
     }
 
     private void setWidgetAndPreferenceValues(String widgets, Preference... preferences) {
-        if (widgets == null) {
-            return;
-        }
-        List<String> widgetList = Arrays.asList(widgets.split(","));
-        for (int i = 0; i < preferences.length && i < widgetList.size(); i++) {
-            String value = widgetList.get(i).trim();
+        // A list keeps what was picked without Apply, so show what is applied, also if it is none
+        List<String> widgetList = Arrays.asList((widgets == null ? "" : widgets).split(","));
+        for (int i = 0; i < preferences.length; i++) {
+            String value = i < widgetList.size() ? widgetList.get(i).trim() : "";
+            if (value.isEmpty()) {
+                value = "none";
+            }
             Preference pref = preferences[i];
             widgetKeysMap.put(pref, value);
             if (pref instanceof ListPreference) {

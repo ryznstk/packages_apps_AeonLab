@@ -1341,7 +1341,7 @@
     <string name="liquid_glass_style_title">Estilo</string>
     <string name="liquid_glass_style_ios">iOS</string>
     <string name="liquid_glass_style_coloros">ColorOS</string>
-    <string name="liquid_glass_style_summary">Visual %s para as superfícies de vidro. O painel de notificações do ColorOS é uma opção separada, em Experiência ColorOS</string>
+    <string name="liquid_glass_style_summary">Visual %s para as superfícies de vidro. O painel de notificações do ColorOS é uma opção separada, em Estilo do painel de Configurações rápidas</string>
     <string name="liquid_glass_refraction_title">Refração</string>
     <string name="liquid_glass_refraction_summary">Quanto a borda do vidro distorce o que está logo atrás dela</string>
     <string name="liquid_glass_slider_style_title">Cores dos controles deslizantes</string>

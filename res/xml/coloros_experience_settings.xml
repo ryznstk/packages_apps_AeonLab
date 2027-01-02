@@ -55,6 +55,13 @@
             android:summary="@string/coloros_experience_lockscreen_glass_summary"
             android:persistent="false" />
 
+        <!-- Notification pile, which the switch for all parts leaves alone -->
+        <androidx.preference.SwitchPreferenceCompat
+            android:key="cos_notification_pile"
+            android:title="@string/coloros_experience_notification_pile_title"
+            android:summary="@string/coloros_experience_notification_pile_summary"
+            android:persistent="false" />
+
     </org.synkaeon.settings.preferences.SectionPreferenceCategory>
 
 </PreferenceScreen>

@@ -129,6 +129,9 @@ public class CustomSeekBarPreference extends SliderPreference {
             }
             if (interval > 0) setSliderIncrement(interval);
 
+            // SliderPreference only reads the minimum from the namespace of the app
+            setMin(attrs.getAttributeIntValue(ANDROIDNS, "min", getMin()));
+
             // Guard against improper slider increment
             int min = getMin();
             int max = getMax();

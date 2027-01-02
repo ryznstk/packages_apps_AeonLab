@@ -15,6 +15,8 @@ import android.graphics.RectF
 import android.graphics.drawable.Drawable
 import androidx.annotation.ColorInt
 import androidx.core.graphics.ColorUtils
+import com.android.settingslib.look.R as LookR
+import com.android.settingslib.look.SettingsLook
 import com.android.settingslib.widget.theme.R as ThemeR
 
 /**
@@ -105,6 +107,12 @@ internal class ExpressiveContainerDrawable(
 
         private fun Context.dp(value: Float) = value * resources.displayMetrics.density
 
+        /** The corner of the cards in the look of Settings, or [stock] without one. */
+        fun Context.cardCorner(stock: Float): Float {
+            val corner = SettingsLook.sizeOf(this, LookR.attr.settingsLookCorner, -1)
+            return if (corner < 0) dp(stock) else corner.toFloat()
+        }
+
         /** A picker tile: rounder when it is the chosen one. */
         fun tile(context: Context) = ExpressiveContainerDrawable(
             restColor = context.getColor(ThemeR.color.settingslib_materialColorSurfaceBright),
@@ -118,9 +126,9 @@ internal class ExpressiveContainerDrawable(
         fun feature(context: Context) = ExpressiveContainerDrawable(
             restColor = context.getColor(ThemeR.color.settingslib_materialColorSurfaceBright),
             selectedColor = context.getColor(ThemeR.color.settingslib_materialColorPrimaryContainer),
-            restRadius = context.dp(28f),
-            selectedRadius = context.dp(28f),
-            pressedRadius = context.dp(14f),
+            restRadius = context.cardCorner(28f),
+            selectedRadius = context.cardCorner(28f),
+            pressedRadius = minOf(context.dp(14f), context.cardCorner(28f)),
         )
 
         /** A filter chip: a pill that squares off when it is the chosen one. */

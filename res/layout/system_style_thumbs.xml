@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: Synkaeon
+     SPDX-License-Identifier: Apache-2.0
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:baselineAligned="false"
+    android:orientation="horizontal"
+    android:paddingStart="16dp"
+    android:paddingTop="4dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="8dp">
+
+    <LinearLayout
+        style="@style/QsStylePreviewThumbItem">
+
+        <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
+            android:id="@+id/system_style_thumb_stock"
+            style="@style/QsStylePreviewThumb"
+            android:layout_height="@dimen/qs_style_preview_thumb_height" />
+
+        <TextView
+            android:id="@+id/system_style_thumb_stock_title"
+            style="@style/QsStylePreviewThumbTitle"
+            android:text="@string/system_style_stock" />
+    </LinearLayout>
+
+    <LinearLayout
+        style="@style/QsStylePreviewThumbItem">
+
+        <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
+            android:id="@+id/system_style_thumb_hyperos"
+            style="@style/QsStylePreviewThumb"
+            android:layout_height="@dimen/qs_style_preview_thumb_height" />
+
+        <TextView
+            android:id="@+id/system_style_thumb_hyperos_title"
+            style="@style/QsStylePreviewThumbTitle"
+            android:text="@string/qs_panel_style_hyperos" />
+    </LinearLayout>
+
+    <LinearLayout
+        style="@style/QsStylePreviewThumbItem">
+
+        <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
+            android:id="@+id/system_style_thumb_oneui"
+            style="@style/QsStylePreviewThumb"
+            android:layout_height="@dimen/qs_style_preview_thumb_height" />
+
+        <TextView
+            android:id="@+id/system_style_thumb_oneui_title"
+            style="@style/QsStylePreviewThumbTitle"
+            android:text="@string/qs_panel_style_oneui" />
+    </LinearLayout>
+
+    <LinearLayout
+        style="@style/QsStylePreviewThumbItem">
+
+        <org.synkaeon.settings.fragments.quicksettings.QsStylePreviewView
+            android:id="@+id/system_style_thumb_coloros"
+            style="@style/QsStylePreviewThumb"
+            android:layout_height="@dimen/qs_style_preview_thumb_height" />
+
+        <TextView
+            android:id="@+id/system_style_thumb_coloros_title"
+            style="@style/QsStylePreviewThumbTitle"
+            android:text="@string/qs_panel_style_coloros" />
+    </LinearLayout>
+</LinearLayout>

@@ -23,6 +23,18 @@
     <com.android.settingslib.widget.UntitledPreferenceCategory
         android:key="top_level_aeonlab_category">
 
+        <!-- System style -->
+        <org.synkaeon.settings.preferences.CategoryCardPreference
+            android:key="system_style"
+            android:title="@string/system_style_title"
+            android:summary="@string/system_style_summary"
+            android:icon="@drawable/ic_system_style"
+            settings:keywords="@string/keywords_system_style"
+            settings:accentColor="@color/homepage_purple_bg"
+            settings:onAccentColor="@color/homepage_purple_fg"
+            settings:morphShape="cookie7"
+            android:fragment="org.synkaeon.settings.fragments.themes.SystemStyleSettings"/>
+
         <!-- Themes -->
         <org.synkaeon.settings.preferences.CategoryCardPreference
             android:key="themes"
@@ -99,6 +111,17 @@
             settings:onAccentColor="@color/homepage_yellow_fg"
             settings:morphShape="cookie12"
             android:fragment="org.synkaeon.settings.fragments.miscellaneous.Miscellaneous"/>
+
+        <!-- Changed by you -->
+        <org.synkaeon.settings.preferences.CategoryCardPreference
+            android:key="changed_options"
+            android:title="@string/changed_options_title"
+            android:summary="@string/changed_options_summary"
+            android:icon="@drawable/ic_changed_options"
+            settings:accentColor="@color/homepage_cyan_bg"
+            settings:onAccentColor="@color/homepage_cyan_fg"
+            settings:morphShape="cookie4"
+            android:fragment="org.synkaeon.settings.fragments.ChangedOptions"/>
 
         <!-- Backup and restore -->
         <org.synkaeon.settings.preferences.CategoryCardPreference

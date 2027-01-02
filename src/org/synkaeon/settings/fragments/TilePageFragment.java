@@ -18,14 +18,13 @@ import androidx.recyclerview.widget.GridLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.android.settings.R;
-import com.android.settings.SettingsPreferenceFragment;
 
 import org.synkaeon.settings.preferences.FeatureTiles;
 import org.synkaeon.settings.preferences.GridTile;
 import org.synkaeon.settings.widget.FeatureTileView;
 
 /** A page of Aeon Lab that shows its features as tiles in two columns. */
-public abstract class TilePageFragment extends SettingsPreferenceFragment {
+public abstract class TilePageFragment extends AeonLabPageFragment {
 
     @Override
     protected RecyclerView.Adapter onCreateAdapter(PreferenceScreen preferenceScreen) {

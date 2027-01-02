@@ -20,12 +20,15 @@ import androidx.preference.Preference
 import androidx.preference.SwitchPreferenceCompat
 import com.android.internal.logging.nano.MetricsProto
 import com.android.settings.R
-import com.android.settings.SettingsPreferenceFragment
+import com.android.settings.search.BaseSearchIndexProvider
+import com.android.settingslib.search.SearchIndexable
+import org.synkaeon.settings.fragments.AeonLabPageFragment
 import org.synkaeon.settings.fragments.themes.ShadeStyleLock
 import org.synkaeon.settings.utils.DeviceUtils
 import org.json.JSONArray
 
-class DynamicBar : SettingsPreferenceFragment() {
+@SearchIndexable
+class DynamicBar : AeonLabPageFragment() {
 
     private val resolver: ContentResolver
         get() = requireContext().contentResolver
@@ -222,6 +225,16 @@ class DynamicBar : SettingsPreferenceFragment() {
     }
 
     companion object {
+        @JvmField
+        val SEARCH_INDEX_DATA_PROVIDER = object : BaseSearchIndexProvider(R.xml.dynamic_bar) {
+            override fun getNonIndexableKeys(context: Context): List<String> {
+                val keys = super.getNonIndexableKeys(context).toMutableList()
+                if (!DeviceUtils.hasVibrator(context)) keys += SETTINGS_KEY_HAPTICS
+                if (!hasCenterCutout(context)) keys += SETTINGS_KEY_CENTER_ISLAND
+                return keys
+            }
+        }
+
         private const val SETTINGS_KEY_ENABLED = Settings.Secure.AX_DYNAMIC_BAR_ENABLED
         private const val SETTINGS_KEY_KEYGUARD_ENABLED =
             Settings.Secure.AX_DYNAMIC_BAR_KEYGUARD_ENABLED

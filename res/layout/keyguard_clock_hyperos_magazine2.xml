@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+<!-- The sizes are 1/0.9 of what is to be seen, as the lock screen draws its clocks at 0.9 -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <TextClock
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:firstBaselineToTopHeight="28dp"
+        android:fontFamily="@font/PlayfairDisplay"
+        android:fontFeatureSettings="lnum"
+        android:format12Hour="M/d"
+        android:format24Hour="M/d"
+        android:includeFontPadding="false"
+        android:layout_marginStart="85.5dp"
+        android:layout_marginTop="-1.5dp"
+        android:singleLine="true"
+        android:tag="axes='wght' 600;aod='wght' 400"
+        android:textColor="@android:color/white"
+        android:textSize="23.5dp"
+        android:textStyle="italic" />
+
+    <TextClock
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:firstBaselineToTopHeight="49dp"
+        android:fontFamily="@font/PlayfairDisplay"
+        android:fontFeatureSettings="lnum"
+        android:format12Hour="hh:mm"
+        android:format24Hour="HH:mm"
+        android:includeFontPadding="false"
+        android:layout_marginStart="55.5dp"
+        android:layout_marginTop="10.5dp"
+        android:singleLine="true"
+        android:tag="axes='wght' 600;aod='wght' 400"
+        android:textColor="@android:color/white"
+        android:textSize="41dp"
+        android:textStyle="italic" />
+
+    <TextClock
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:firstBaselineToTopHeight="16dp"
+        android:fontFamily="@font/PlayfairDisplay"
+        android:fontFeatureSettings="lnum"
+        android:format12Hour="EEE"
+        android:format24Hour="EEE"
+        android:includeFontPadding="false"
+        android:layout_marginStart="92dp"
+        android:layout_marginTop="57dp"
+        android:singleLine="true"
+        android:tag="axes='wght' 600;aod='wght' 400"
+        android:textAllCaps="true"
+        android:textColor="@android:color/white"
+        android:textSize="13.5dp"
+        android:textStyle="italic" />
+
+</FrameLayout>

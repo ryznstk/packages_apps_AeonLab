@@ -47,6 +47,11 @@
                         android:layout_height="match_parent"
                         android:background="@android:color/transparent" />
 
+                    <org.synkaeon.settings.fragments.lockscreen.SystemLockScreenView
+                        android:id="@+id/system_lock_screen"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent" />
+
                     <TextView
                         android:id="@+id/clock_name"
                         android:layout_width="match_parent"

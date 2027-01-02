@@ -56,7 +56,13 @@ object ClockUtils {
      *
      * Retired ids: 18 (Text clock, replaced by the Words clock plugin).
      */
-    class ClockDef(val id: Int, val layout: Int, val name: String)
+    class ClockDef(
+        val id: Int,
+        val layout: Int,
+        val name: String,
+        /** It does not grow while there is room for more. */
+        val fixedSize: Boolean = false,
+    )
 
     val CLOCKS: List<ClockDef> = listOf(
         ClockDef(0, R.layout.keyguard_clock_default, "Default Clock"),
@@ -142,8 +148,8 @@ object ClockUtils {
         ClockDef(81, R.layout.keyguard_clock_taller3, "Taller 3"),
         ClockDef(82, R.layout.keyguard_clock_modak, "Modak"),
         ClockDef(83, R.layout.keyguard_clock_galada, "Galada"),
-        ClockDef(84, R.layout.keyguard_clock_cos1, "COS 1"),
-        ClockDef(85, R.layout.keyguard_clock_cos2, "COS 2"),
+        ClockDef(84, R.layout.keyguard_clock_cos1, "COS 1", fixedSize = true),
+        ClockDef(85, R.layout.keyguard_clock_cos2, "COS 2", fixedSize = true),
         ClockDef(86, R.layout.keyguard_clock_neu, "Neu"),
         ClockDef(87, R.layout.keyguard_clock_neu2, "Neu2"),
         ClockDef(88, R.layout.keyguard_clock_neu3, "Neu3"),
@@ -151,16 +157,28 @@ object ClockUtils {
         ClockDef(90, R.layout.keyguard_clock_space_age, "Space age"),
         ClockDef(91, R.layout.keyguard_clock_polyline, "Poly line"),
         ClockDef(92, R.layout.keyguard_clock_oppo, "Big clock"),
-        ClockDef(93, R.layout.keyguard_clock_hyperos_art2, "HyperOS Art 2"),
-        ClockDef(94, R.layout.keyguard_clock_hyperos_art4, "HyperOS Art 4"),
-        ClockDef(95, R.layout.keyguard_clock_hyperos_duo, "HyperOS Duo"),
-        ClockDef(96, R.layout.keyguard_clock_hyperos_tall, "HyperOS Tall"),
-        ClockDef(97, R.layout.keyguard_clock_hyperos_tall2, "HyperOS Tall 2"),
-        ClockDef(98, R.layout.keyguard_clock_hyperos_tall3, "HyperOS Tall 3"),
-        ClockDef(99, R.layout.keyguard_clock_hyperos_stack, "HyperOS Stack"),
-        ClockDef(100, R.layout.keyguard_clock_graffiti_art, "Graffiti Art"),
-        ClockDef(101, R.layout.keyguard_clock_graffiti_stack, "Graffiti Stack"),
-        ClockDef(102, R.layout.keyguard_clock_graffiti_compact, "Graffiti Compact"),
+        ClockDef(93, R.layout.keyguard_clock_hyperos_stack, "HyperOS Stacked", fixedSize = true),
+        ClockDef(94, R.layout.keyguard_clock_hyperos_magazine, "HyperOS Magazine", fixedSize = true),
+        ClockDef(95, R.layout.keyguard_clock_hyperos_magazine2, "HyperOS Magazine 2", fixedSize = true),
+        ClockDef(96, R.layout.keyguard_clock_hyperos_frame, "HyperOS Frame", fixedSize = true),
+        ClockDef(97, R.layout.keyguard_clock_hyperos_poster, "HyperOS Poster", fixedSize = true),
+        ClockDef(98, R.layout.keyguard_clock_coloros, "ColorOS", fixedSize = true),
+        ClockDef(99, R.layout.keyguard_clock_coloros_stack, "ColorOS Stacked", fixedSize = true),
+        ClockDef(100, R.layout.keyguard_clock_coloros_start, "ColorOS Start", fixedSize = true),
+        ClockDef(101, R.layout.keyguard_clock_oneui, "One UI", fixedSize = true),
+        ClockDef(102, R.layout.keyguard_clock_oneui_stack, "One UI Stacked", fixedSize = true),
+        ClockDef(103, R.layout.keyguard_clock_oneui_stretch, "One UI Stretched", fixedSize = true),
+        ClockDef(104, R.layout.keyguard_clock_oneui_typo, "One UI Text", fixedSize = true),
+        ClockDef(105, R.layout.keyguard_clock_oneui_small, "One UI Small", fixedSize = true),
+        ClockDef(106, R.layout.keyguard_clock_hyperos_art2, "HyperOS Art 2"),
+        ClockDef(107, R.layout.keyguard_clock_hyperos_art4, "HyperOS Art 4"),
+        ClockDef(108, R.layout.keyguard_clock_hyperos_duo, "HyperOS Duo"),
+        ClockDef(109, R.layout.keyguard_clock_hyperos_tall, "HyperOS Tall"),
+        ClockDef(110, R.layout.keyguard_clock_hyperos_tall2, "HyperOS Tall 2"),
+        ClockDef(111, R.layout.keyguard_clock_hyperos_tall3, "HyperOS Tall 3"),
+        ClockDef(112, R.layout.keyguard_clock_graffiti_art, "Graffiti Art"),
+        ClockDef(113, R.layout.keyguard_clock_graffiti_stack, "Graffiti Stack"),
+        ClockDef(114, R.layout.keyguard_clock_graffiti_compact, "Graffiti Compact"),
     )
 
     /** Position of the clock with this id in [CLOCKS], or -1 for an unknown or retired id. */

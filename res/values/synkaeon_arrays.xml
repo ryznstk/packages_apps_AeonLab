@@ -192,9 +192,9 @@
     </string-array>
 
     <string-array name="status_bar_quick_qs_pulldown_values_rtl" translatable="false">
-        <item>2</item>
-        <item>1</item>
         <item>0</item>
+        <item>1</item>
+        <item>2</item>
         <item>3</item>
     </string-array>
 
@@ -218,9 +218,9 @@
     </string-array>
 
     <string-array name="status_bar_clock_position_values_rtl" translatable="false">
-        <item>2</item>
-        <item>1</item>
         <item>0</item>
+        <item>1</item>
+        <item>2</item>
     </string-array>
 
     <string-array name="status_bar_clock_position_entries_notch" translatable="false">
@@ -239,8 +239,8 @@
     </string-array>
 
     <string-array name="status_bar_clock_position_values_notch_rtl" translatable="false">
-        <item>2</item>
         <item>0</item>
+        <item>2</item>
     </string-array>
 
     <string-array name="status_bar_am_pm_entries" translatable="false">
@@ -487,8 +487,6 @@
     <string-array name="network_traffic_units_values" translatable="false">
         <item>0</item>
         <item>1</item>
-        <item>2</item>
-        <item>3</item>
     </string-array>
 
     <!-- Notifications/Edge light -->
@@ -866,6 +864,7 @@
         <item>@string/ls_media_art_filter_tint</item>
         <item>@string/ls_media_art_filter_invert</item>
         <item>@string/ls_media_art_filter_grayblur</item>
+        <item>@string/ls_media_art_filter_pixelation</item>
     </string-array>
 
     <string-array name="ls_media_art_filter_values" translatable="false">
@@ -876,6 +875,7 @@
         <item>4</item>
         <item>5</item>
         <item>6</item>
+        <item>7</item>
     </string-array>
 
     <!-- QS Tiles Shape -->
@@ -1120,6 +1120,21 @@
     </string-array>
 
     <!-- Custom clock style -->
+    <string-array name="lockscreen_clock_color_entries" translatable="false">
+        <item>@string/lockscreen_clock_color_auto</item>
+        <item>@string/lockscreen_clock_color_white</item>
+        <item>@string/accent_color</item>
+        <item>@string/custom_color</item>
+    </string-array>
+
+    <string-array name="lockscreen_clock_color_values" translatable="false">
+        <item>auto</item>
+        <item>default</item>
+        <item>accent</item>
+        <item>custom</item>
+    </string-array>
+
+    <!-- Also for the info widgets -->
     <string-array name="lockscreen_custom_clock_color_mode_entries" translatable="false">
         <item>@string/default_value</item>
         <item>@string/accent_color</item>
@@ -1141,6 +1156,7 @@
         <item>@string/qs_panel_style_myui</item>
         <item>@string/qs_panel_style_harmony</item>
         <item>@string/qs_panel_style_oneui</item>
+        <item>@string/qs_panel_style_hyperos</item>
         <item>@string/qs_panel_style_axion</item>
     </string-array>
 
@@ -1153,6 +1169,7 @@
         <item>6</item>
         <item>7</item>
         <item>8</item>
+        <item>9</item>
     </string-array>
 
     <string-array name="qs_remix_style_entries" translatable="false">
@@ -1215,6 +1232,7 @@
         <item>@string/volume_panel_style_nothingos</item>
         <item>@string/volume_panel_style_motorola</item>
         <item>@string/volume_panel_style_plasma</item>
+        <item>@string/volume_panel_style_hyperos</item>
     </string-array>
 
     <string-array name="volume_panel_style_values" translatable="false">
@@ -1226,6 +1244,19 @@
         <item>5</item>
         <item>6</item>
         <item>7</item>
+        <item>8</item>
+    </string-array>
+
+    <string-array name="qs_coloros_tile_colors_entries" translatable="false">
+        <item>@string/qs_coloros_tile_colors_follow_shade</item>
+        <item>@string/qs_coloros_tile_colors_blue</item>
+        <item>@string/qs_coloros_tile_colors_colorful</item>
+    </string-array>
+
+    <string-array name="qs_coloros_tile_colors_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
     </string-array>
 
     <string-array name="qs_nothing_color_style_entries" translatable="false">
@@ -1636,6 +1667,56 @@
     </string-array>
  
     <!-- Lockscreen widget style  -->
+    <string-array name="lockscreen_shortcut_style_entries" translatable="false">
+        <item>@string/default_value</item>
+        <item>ColorOS</item>
+        <item>One UI</item>
+        <item>@string/lockscreen_shortcut_style_icon</item>
+    </string-array>
+
+    <string-array name="lockscreen_shortcut_style_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+
+    <!-- The page adds the clocks -->
+    <string-array name="aod_clock_entries" translatable="false">
+        <item>@string/aod_clock_same</item>
+    </string-array>
+
+    <string-array name="aod_clock_values" translatable="false">
+        <item>-1</item>
+    </string-array>
+
+    <!-- The page leaves out what the device cannot do -->
+    <string-array name="aod_show_mode_entries" translatable="false">
+        <item>@string/aod_show_mode_always</item>
+        <item>@string/aod_show_mode_tap_or_lift</item>
+        <item>@string/aod_show_mode_notifications</item>
+    </string-array>
+
+    <string-array name="aod_show_mode_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+    </string-array>
+
+    <string-array name="lockscreen_notification_layout_entries" translatable="false">
+        <item>@string/lockscreen_notification_layout_cards</item>
+        <item>@string/lockscreen_notification_layout_pile</item>
+        <item>@string/lockscreen_notification_layout_icons</item>
+        <item>@string/lockscreen_notification_layout_number</item>
+    </string-array>
+
+    <string-array name="lockscreen_notification_layout_values" translatable="false">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+
     <string-array name="lockscreen_widgets_style_entries">
         <item>@string/lockscreen_widgets_style1</item>
         <item>@string/lockscreen_widgets_style2</item>
@@ -1811,5 +1892,38 @@
         <item>2</item>
         <item>3</item>
         <item>4</item>
+    </string-array>
+
+    <!-- Look of the notification cards, heads-ups and toasts, the values of SystemStyle in SystemUI -->
+    <string-array name="notification_look_entries" translatable="false">
+        <item>@string/notification_look_follow</item>
+        <item>@string/notification_look_stock</item>
+        <item>@string/notification_look_coloros</item>
+        <item>@string/notification_look_oneui</item>
+        <item>@string/notification_look_hyperos</item>
+    </string-array>
+
+    <string-array name="notification_look_values" translatable="false">
+        <item>-1</item>
+        <item>0</item>
+        <item>2</item>
+        <item>7</item>
+        <item>8</item>
+    </string-array>
+
+    <!-- The look of a part that can follow the system style. The values are those of qs_panel_style -->
+    <string-array name="system_style_part_entries" translatable="false">
+        <item>@string/system_style_follow</item>
+        <item>@string/system_style_stock</item>
+        <item>@string/qs_panel_style_hyperos</item>
+        <item>@string/qs_panel_style_oneui</item>
+        <item>@string/qs_panel_style_coloros</item>
+    </string-array>
+    <string-array name="system_style_part_values" translatable="false">
+        <item>-1</item>
+        <item>0</item>
+        <item>8</item>
+        <item>7</item>
+        <item>2</item>
     </string-array>
 </resources>
