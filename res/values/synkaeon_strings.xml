@@ -2222,4 +2222,13 @@
     <string name="default_launcher_reboot_message">The recents provider and permissions update on the next boot. Reboot now?</string>
     <string name="default_launcher_reboot_now">Reboot now</string>
     <string name="default_launcher_footer">Launchers marked Quickstep expose TouchInteractionService and RecentsActivity and can fully replace recents and gesture animations without root modules. On Android 17 (API 37), make sure your launcher build supports API 37 QuickSwitch (e.g. Lawnchair PR #7668).</string>
+
+    <!-- QS Header Clock Style -->
+    <string name="qs_header_clock_style_title">Header clock style</string>
+    <string name="qs_header_clock_style_default">Default</string>
+    <string name="qs_header_clock_style_chip">Chip</string>
+    <string name="qs_header_clock_style_oos">OxygenOS</string>
+    <string name="qs_header_clock_style_analog">Analog</string>
+    <string name="qs_header_clock_style_simple">Simple</string>
+    <string name="qs_header_clock_size_title">Header clock size</string>
 </resources>

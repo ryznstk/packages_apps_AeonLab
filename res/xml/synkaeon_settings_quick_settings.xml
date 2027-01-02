@@ -29,6 +29,25 @@
             android:fragment="org.synkaeon.settings.fragments.quicksettings.QsHeaderImageSettings"
             android:defaultValue="false" />
 
+        <!-- QS Header Clock Style -->
+        <org.synkaeon.settings.preferences.SystemSettingListPreference
+            android:key="qs_header_clock_style"
+            android:title="@string/qs_header_clock_style_title"
+            android:summary="%s"
+            android:entries="@array/qs_header_clock_style_entries"
+            android:entryValues="@array/qs_header_clock_style_values"
+            android:defaultValue="0" />
+
+        <!-- QS Header Clock Size -->
+        <org.synkaeon.settings.preferences.SystemSettingSeekBarPreference
+            android:key="qs_header_clock_size"
+            android:title="@string/qs_header_clock_size_title"
+            android:defaultValue="100"
+            android:max="150"
+            settings:min="60"
+            settings:interval="5"
+            settings:units="%" />
+
         <!-- Single Tone QS -->
         <!--<org.synkaeon.settings.preferences.SystemSettingSwitchPreference
             android:key="single_qs_tone_enabled"
